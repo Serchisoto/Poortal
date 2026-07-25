@@ -136,12 +136,13 @@ export async function createBookingFromCart({ items, guestEmail, guestName }: Cr
       },
     })
 
-    // Decrement available spots in the slot
+    // Decrement available spots in the slot (raw — Prisma stale model)
     if (item.availabilityId) {
-      await prisma.experience_availability.updateMany({
-        where: { id: item.availabilityId },
-        data: { booked_spots: { increment: item.quantity } },
-      })
+      await prisma.$executeRaw`
+        UPDATE experience_availability
+        SET booked_spots = booked_spots + ${item.quantity}
+        WHERE id = ${item.availabilityId}::uuid
+      `
     }
   }
 

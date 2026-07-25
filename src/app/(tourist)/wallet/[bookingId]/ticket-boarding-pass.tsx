@@ -75,13 +75,11 @@ function TicketCard({ ticket }: { ticket: TicketWithDetails }) {
         </div>
       )}
 
-      {/* Serrated edge effect */}
-      <div className="flex items-center mx-4">
-        <div className="h-px flex-1 border-t border-dashed border-border" />
-      </div>
-      <div className="absolute left-0 right-0 flex justify-between px-[-8px]" style={{ top: ticket.experience.cover_image_url ? '128px' : '0' }}>
-        <div className="w-4 h-4 rounded-full bg-background border border-border -ml-2" />
-        <div className="w-4 h-4 rounded-full bg-background border border-border -mr-2" />
+      {/* Serrated notches */}
+      <div className="relative flex items-center">
+        <div className="absolute left-0 w-4 h-4 rounded-full bg-background border border-border -translate-x-1/2" />
+        <div className="flex-1 mx-5 border-t border-dashed border-border" />
+        <div className="absolute right-0 w-4 h-4 rounded-full bg-background border border-border translate-x-1/2" />
       </div>
 
       {/* Ticket body */}
@@ -129,10 +127,11 @@ function TicketCard({ ticket }: { ticket: TicketWithDetails }) {
           )}
         </div>
 
-        {/* Divider */}
-        <div className="border-t border-dashed border-border relative">
-          <div className="absolute left-[-20px] top-[-8px] w-4 h-4 rounded-full bg-background border border-border" />
-          <div className="absolute right-[-20px] top-[-8px] w-4 h-4 rounded-full bg-background border border-border" />
+        {/* Dashed divider with notches */}
+        <div className="relative flex items-center">
+          <div className="absolute left-0 w-4 h-4 rounded-full bg-background border border-border -translate-x-[calc(100%+20px)]" />
+          <div className="flex-1 border-t border-dashed border-border" />
+          <div className="absolute right-0 w-4 h-4 rounded-full bg-background border border-border translate-x-[calc(100%+20px)]" />
         </div>
 
         {/* QR Code */}
@@ -170,11 +169,11 @@ interface Props {
 
 export function TicketBoardingPass({ booking, isJustConfirmed }: Props) {
   const router = useRouter()
-  const [showConfetti, setShowConfetti] = useState(isJustConfirmed)
+  const [showBanner, setShowBanner] = useState(isJustConfirmed)
 
   useEffect(() => {
     if (isJustConfirmed) {
-      const t = setTimeout(() => setShowConfetti(false), 4000)
+      const t = setTimeout(() => setShowBanner(false), 5000)
       return () => clearTimeout(t)
     }
   }, [isJustConfirmed])
@@ -199,13 +198,13 @@ export function TicketBoardingPass({ booking, isJustConfirmed }: Props) {
   return (
     <div className="bg-background min-h-screen pb-24">
       {/* Confirmation banner */}
-      {showConfetti && (
+      {showBanner && (
         <div className="bg-emerald-500 text-white text-center py-3 px-4 animate-in slide-in-from-top duration-500">
           <div className="flex items-center justify-center gap-2">
             <CheckCircle2 className="h-4 w-4" strokeWidth={2.5} />
             <span className="text-sm font-bold">Reserva confirmada</span>
           </div>
-          <p className="text-xs text-emerald-100 mt-0.5">Tu ticket esta listo para usar</p>
+          <p className="text-xs text-emerald-100 mt-0.5">Tu ticket está listo para usar</p>
         </div>
       )}
 
@@ -233,7 +232,7 @@ export function TicketBoardingPass({ booking, isJustConfirmed }: Props) {
         </button>
       </div>
 
-      {/* Booking summary line */}
+      {/* Booking summary */}
       <div className="flex items-center justify-between px-6 pb-3">
         <span className="text-xs text-muted-foreground">
           {booking.tickets.length} ticket{booking.tickets.length !== 1 ? 's' : ''}
