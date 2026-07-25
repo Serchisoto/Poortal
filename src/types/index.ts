@@ -56,3 +56,24 @@ export type CollectionWithExperiences = DestinationCollection & {
 
 // Search result type
 export type ExperienceSearchResult = Database['public']['Functions']['search_experiences']['Returns'][number]
+
+// Advanced flow configuration stored as JSONB in categories.advanced_config
+export interface AdvancedConfig {
+  askDate?: boolean       // show date picker step
+  askPax?: boolean        // show people picker step
+  dateLabel?: string      // label for the date step
+  paxLabel?: string       // label for the people step
+  subcategoryPrompt?: string // heading shown on subcategory select step
+}
+
+// Full category with dynamic fields (flow_type, is_coming_soon, advanced_config)
+export type CategoryFull = Category & {
+  flow_type: 'basic' | 'advanced'
+  is_coming_soon: boolean
+  advanced_config: AdvancedConfig
+}
+
+// Subcategory with optional icon field
+export type SubcategoryFull = Subcategory & {
+  icon: string | null
+}

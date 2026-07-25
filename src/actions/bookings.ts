@@ -88,15 +88,16 @@ export async function createBookingFromCart({ items, guestEmail, guestName }: Cr
   const bookingNumber = `POORTAL-${crypto.randomUUID().substring(0, 8).toUpperCase()}`
   const guestToken = crypto.randomUUID()
 
+  // Auto-confirm — no payment gateway yet, so we immediately move to confirmed
   const booking = await prisma.bookings.create({
     data: {
       booking_number: bookingNumber,
       user_id: profileId,
       guest_email: session?.user ? null : guestEmail?.trim().toLowerCase(),
       guest_token: guestToken,
-      status: 'pending_payment',
+      status: 'confirmed',
       total_amount: total,
-      platform_fee: 0,
+      platform_fee: subtotal * 0.15,
       currency: items[0].currency,
     },
     select: { id: true },
@@ -111,7 +112,7 @@ export async function createBookingFromCart({ items, guestEmail, guestName }: Cr
         experience_id: item.experienceId,
         availability_id: item.availabilityId,
         provider_id: item.providerId,
-        status: 'pending',
+        status: 'confirmed',
         quantity: item.quantity,
         unit_price: item.unitPrice,
         subtotal: lineTotal,
@@ -134,6 +135,15 @@ export async function createBookingFromCart({ items, guestEmail, guestName }: Cr
         quantity: item.quantity,
       },
     })
+
+    // Decrement available spots in the slot (raw — Prisma stale model)
+    if (item.availabilityId) {
+      await prisma.$executeRaw`
+        UPDATE experience_availability
+        SET booked_spots = booked_spots + ${item.quantity}
+        WHERE id = ${item.availabilityId}::uuid
+      `
+    }
   }
 
   if (!session?.user) {

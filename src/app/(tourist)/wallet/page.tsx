@@ -1,205 +1,163 @@
-import { Ticket } from 'lucide-react'
+import { cookies } from 'next/headers'
 import Link from 'next/link'
-import { headers, cookies } from 'next/headers'
+import Image from 'next/image'
 import { auth } from '@/lib/auth'
+import { headers } from 'next/headers'
+import { getBookingsByProfile, getBookingsByGuestTokens, type BookingWithTickets } from '@/queries/wallet'
 import prisma from '@/lib/prisma'
-import { WalletTickets } from './wallet-tickets'
+import { ROUTES } from '@/lib/constants'
+import { Wallet, ChevronRight, Clock, CheckCircle2, XCircle } from 'lucide-react'
 
-export const metadata = { title: 'Mi Wallet' }
+export const metadata = { title: 'Wallet — Poortal' }
 
-interface Props {
-  searchParams: Promise<{ confirmed?: string }>
+const MONTH_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+function formatDate(dateStr: string) {
+  const d = new Date(dateStr + 'T00:00:00')
+  return `${d.getDate()} ${MONTH_LABELS[d.getMonth()]} ${d.getFullYear()}`
 }
 
-export default async function WalletPage({ searchParams }: Props) {
-  const { confirmed } = await searchParams
-  const session = await auth.api.getSession({ headers: await headers() })
-
-  if (!session?.user) {
-    const cookieStore = await cookies()
-    const raw = cookieStore.get('guest_tokens')?.value
-    const guestTokens: string[] = raw ? JSON.parse(raw) : []
-
-    if (guestTokens.length > 0) {
-      const bookings = await prisma.bookings.findMany({
-        where: { guest_token: { in: guestTokens } },
-        select: {
-          booking_items: {
-            select: {
-              tickets: {
-                select: {
-                  id: true,
-                  qr_code: true,
-                  status: true,
-                  service_date: true,
-                  service_time: true,
-                  quantity: true,
-                  experiences: { select: { title: true } },
-                  provider_profiles: { select: { business_name: true } },
-                },
-              },
-            },
-          },
-        },
-      })
-
-      const guestTickets = bookings
-        .flatMap((b) => b.booking_items.map((i) => i.tickets))
-        .filter((t): t is NonNullable<typeof t> => t !== null)
-        .map((t) => ({
-          ...t,
-          service_date: t.service_date.toISOString().split('T')[0],
-          service_time: t.service_time
-            ? `${t.service_time.getUTCHours().toString().padStart(2, '0')}:${t.service_time.getUTCMinutes().toString().padStart(2, '0')}:${t.service_time.getUTCSeconds().toString().padStart(2, '0')}`
-            : null,
-        }))
-
-      return (
-        <div className="bg-background pb-20">
-          {confirmed === '1' && (
-            <div className="bg-primary text-white px-6 py-4">
-              <div className="max-w-lg mx-auto flex items-center gap-3">
-                <svg className="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-                <div>
-                  <p className="font-bold text-sm">¡Reserva confirmada!</p>
-                  <p className="text-xs text-white/80">Tus tickets ya están listos aquí abajo.</p>
-                </div>
-              </div>
-            </div>
-          )}
-          <div className="md:hidden container mx-auto max-w-md px-6 pt-4">
-            <WalletTickets tickets={guestTickets} />
-          </div>
-          <div className="hidden md:block container mx-auto max-w-6xl px-8 pt-8">
-            <div className="border-b bg-white">
-              <div className="max-w-6xl mx-auto px-8 py-8">
-                <h1 className="text-3xl font-bold text-slate-800">My Wallet</h1>
-                <p className="text-slate-500 mt-1">All your booked experiences in one place</p>
-              </div>
-            </div>
-            <div className="pt-8">
-              <WalletTickets tickets={guestTickets} />
-            </div>
-          </div>
-          {/* Soft invite to register */}
-          <div className="container mx-auto max-w-md px-6 mt-8">
-            <div className="bg-primary/10 border border-primary/10 rounded-2xl p-5 flex flex-col gap-3">
-              <p className="text-sm font-semibold text-foreground">¿Quieres guardar tus tickets para siempre?</p>
-              <p className="text-xs text-primary">Crea una cuenta gratis y accede a tus reservaciones desde cualquier dispositivo.</p>
-              <div className="flex gap-2">
-                <Link
-                  href="/register"
-                  className="flex-1 text-center bg-primary text-white rounded-xl py-2.5 text-xs font-semibold active:scale-95 transition-transform"
-                >
-                  Crear cuenta
-                </Link>
-                <Link
-                  href="/login?redirectTo=/wallet"
-                  className="flex-1 text-center border border-primary/30 text-primary rounded-xl py-2.5 text-xs font-semibold active:scale-95 transition-transform"
-                >
-                  Ya tengo cuenta
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      )
-    }
-
+function StatusBadge({ status }: { status: string }) {
+  if (status === 'confirmed' || status === 'completed') {
     return (
-      <>
-        <div className="flex flex-col items-center justify-center min-h-[60vh] px-6 text-center">
-          <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mb-6">
-            <Ticket className="h-9 w-9 text-primary/60" />
-          </div>
-          <h2 className="text-xl font-bold text-slate-800 mb-2">Tu wallet está vacío</h2>
-          <p className="text-sm text-slate-500 mb-8 max-w-xs">
-            Crea una cuenta para guardar tus tickets, ver tu historial y acceder a tus reservaciones desde cualquier dispositivo.
-          </p>
-          <div className="flex flex-col gap-3 w-full max-w-xs">
-            <Link
-              href="/register"
-              className="block text-center bg-primary text-white rounded-2xl py-3.5 text-sm font-semibold active:scale-95 transition-transform"
-            >
-              Crear cuenta gratis
-            </Link>
-            <Link
-              href="/login?redirectTo=/wallet"
-              className="block text-center border border-slate-200 text-slate-700 rounded-2xl py-3.5 text-sm font-semibold active:scale-95 transition-transform"
-            >
-              Ya tengo cuenta
-            </Link>
-          </div>
-        </div>
-      </>
+      <span className="flex items-center gap-1 text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">
+        <CheckCircle2 className="h-3 w-3" />
+        {status === 'completed' ? 'Completado' : 'Confirmado'}
+      </span>
     )
   }
+  if (status === 'cancelled' || status === 'refunded') {
+    return (
+      <span className="flex items-center gap-1 text-[10px] font-bold text-red-500 bg-red-50 px-2 py-0.5 rounded-full">
+        <XCircle className="h-3 w-3" />
+        Cancelado
+      </span>
+    )
+  }
+  return (
+    <span className="flex items-center gap-1 text-[10px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">
+      <Clock className="h-3 w-3" />
+      Pendiente
+    </span>
+  )
+}
 
-  const profile = await prisma.profiles.findFirst({
-    where: { user_id: session.user.id },
-    select: { id: true },
-  })
+export default async function WalletPage() {
+  const session = await auth.api.getSession({ headers: await headers() })
+  const cookieStore = await cookies()
 
-  const ticketRows = profile
-    ? await prisma.tickets.findMany({
-        where: { user_id: profile.id },
-        select: {
-          id: true,
-          qr_code: true,
-          status: true,
-          service_date: true,
-          service_time: true,
-          quantity: true,
-          experiences: { select: { title: true } },
-          provider_profiles: { select: { business_name: true } },
-        },
-        orderBy: { created_at: 'desc' },
-      })
-    : []
+  let bookings: BookingWithTickets[] = []
 
-  const tickets = ticketRows.map((t) => ({
-    ...t,
-    service_date: t.service_date.toISOString().split('T')[0],
-    service_time: t.service_time
-      ? `${t.service_time.getUTCHours().toString().padStart(2, '0')}:${t.service_time.getUTCMinutes().toString().padStart(2, '0')}:${t.service_time.getUTCSeconds().toString().padStart(2, '0')}`
-      : null,
-  }))
+  if (session?.user) {
+    const profile = await prisma.profiles.findFirst({
+      where: { user_id: session.user.id },
+      select: { id: true },
+    })
+    if (profile) {
+      bookings = await getBookingsByProfile(profile.id)
+    }
+  } else {
+    const raw = cookieStore.get('guest_tokens')?.value
+    const tokens: string[] = raw ? JSON.parse(raw) : []
+    bookings = await getBookingsByGuestTokens(tokens)
+  }
 
   return (
-    <div className="bg-background pb-20">
-      {confirmed === '1' && (
-        <div className="bg-primary text-white px-6 py-4">
-          <div className="max-w-lg mx-auto flex items-center gap-3">
-            <svg className="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-            <div>
-              <p className="font-bold text-sm">¡Reserva confirmada!</p>
-              <p className="text-xs text-white/80">Tus tickets ya están listos aquí abajo.</p>
+    <div className="bg-background min-h-screen pb-24">
+      {/* Header */}
+      <div className="flex items-center justify-between px-6 pt-6 pb-4 bg-background sticky top-0 z-10 border-b border-border/50">
+        <div className="flex items-center gap-2">
+          <Wallet className="h-5 w-5 text-primary" strokeWidth={2} />
+          <h1 className="text-base font-bold text-foreground tracking-wide uppercase">Wallet</h1>
+        </div>
+        <span className="text-xs text-muted-foreground">{bookings.length} reservas</span>
+      </div>
+
+      <main className="container mx-auto max-w-md px-4 mt-4 flex flex-col gap-3">
+        {bookings.length === 0 ? (
+          <div className="flex flex-col items-center justify-center py-20 gap-4 text-center">
+            <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center">
+              <Wallet className="h-7 w-7 text-muted-foreground" strokeWidth={1.5} />
             </div>
+            <div>
+              <p className="font-semibold text-foreground">Sin reservas todavía</p>
+              <p className="text-xs text-muted-foreground mt-1">
+                Tus tickets aparecerán aquí después de reservar.
+              </p>
+            </div>
+            <Link
+              href={ROUTES.home}
+              className="bg-primary text-primary-foreground rounded-full px-8 py-3 text-sm font-semibold active:scale-95 transition-transform"
+            >
+              Explorar experiencias
+            </Link>
           </div>
-        </div>
-      )}
+        ) : (
+          bookings.map((booking) => {
+            const firstTicket = booking.tickets[0]
+            const img = firstTicket?.experience?.cover_image_url
+            const fmt = (n: number) =>
+              new Intl.NumberFormat('es-MX', {
+                style: 'currency',
+                currency: booking.currency,
+                minimumFractionDigits: 0,
+              }).format(n)
 
-      {/* Desktop page hero */}
-      <div className="hidden md:block border-b bg-white">
-        <div className="container mx-auto max-w-6xl px-8 py-8">
-          <h1 className="text-3xl font-bold text-slate-800">My Wallet</h1>
-          <p className="text-slate-500 mt-1">All your booked experiences in one place</p>
-        </div>
-      </div>
+            return (
+              <Link
+                key={booking.id}
+                href={ROUTES.walletTicket(booking.id)}
+                className="flex bg-card border border-border rounded-2xl shadow-sm overflow-hidden active:scale-[0.98] transition-transform"
+              >
+                {/* Image thumbnail */}
+                <div className="w-24 h-24 shrink-0 relative bg-muted">
+                  {img ? (
+                    <Image
+                      src={img}
+                      alt={firstTicket?.experience?.title || ''}
+                      fill
+                      className="object-cover"
+                      sizes="96px"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-muted" />
+                  )}
+                </div>
 
-      {/* Mobile content */}
-      <div className="md:hidden container mx-auto max-w-md px-6 pt-4">
-        <WalletTickets tickets={tickets} />
-      </div>
+                {/* Content */}
+                <div className="flex-1 px-4 py-3 flex flex-col justify-between min-w-0">
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="text-sm font-bold text-foreground line-clamp-1 flex-1">
+                      {firstTicket?.experience?.title || 'Experiencia'}
+                    </p>
+                    <StatusBadge status={booking.status} />
+                  </div>
 
-      {/* Desktop content */}
-      <div className="hidden md:block container mx-auto max-w-6xl px-8 pt-8">
-        <WalletTickets tickets={tickets} />
-      </div>
+                  {firstTicket?.service_date && (
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      {formatDate(firstTicket.service_date)}
+                      {firstTicket.service_time && ` · ${firstTicket.service_time}`}
+                    </p>
+                  )}
+
+                  <div className="flex items-center justify-between mt-2">
+                    <div>
+                      <span className="text-[10px] text-muted-foreground">{booking.booking_number}</span>
+                      <p className="text-xs font-bold text-primary">{fmt(booking.total_amount)}</p>
+                    </div>
+                    <div className="flex items-center gap-1 text-muted-foreground">
+                      <span className="text-[10px]">
+                        {booking.tickets.length} ticket{booking.tickets.length !== 1 ? 's' : ''}
+                      </span>
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </div>
+                  </div>
+                </div>
+              </Link>
+            )
+          })
+        )}
+      </main>
     </div>
   )
 }

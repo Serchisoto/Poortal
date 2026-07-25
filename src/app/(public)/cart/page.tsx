@@ -69,7 +69,9 @@ export default function CartPage() {
     }
 
     clearCart()
-    router.push('/wallet?confirmed=1')
+    const params = new URLSearchParams({ confirmed: '1', booking: result.bookingId })
+    if (result.guestToken) params.set('token', result.guestToken)
+    router.push(`/wallet/${result.bookingId}?${params.toString()}`)
   }
 
   async function handleConfirm() {

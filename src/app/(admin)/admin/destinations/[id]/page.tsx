@@ -4,9 +4,10 @@ import prisma from '@/lib/prisma'
 import { getCollectionsByDestinationAdmin } from '@/queries/collections'
 import { getDestinationInfoCategories } from '@/queries/destination_info'
 import { getDestinationCategories } from '@/queries/destinations'
+import { getAllCategoriesWithSubs } from '@/queries/categories'
+import { DestinationCategoriesClient } from '@/components/admin/destination-categories-client'
 import { DestinationCollectionsClient } from '@/components/admin/destination-collections-client'
 import { DestinationInfoClient } from '@/components/admin/destination-info-client'
-import { DestinationCategoriesClient } from '@/components/admin/destination-categories-client'
 import { DestinationCoverClient } from '@/components/admin/destination-cover-client'
 import type { Destination } from '@/types'
 import {
@@ -17,7 +18,7 @@ import {
 } from "@/components/ui/tabs"
 
 export const metadata: Metadata = {
-  title: 'Colecciones del destino',
+  title: 'Configuración del destino',
 }
 
 interface Props {
@@ -38,6 +39,8 @@ export default async function AdminDestinationCollectionsPage({ params }: Props)
     getDestinationCategories(id),
   ])
 
+  // Load ALL categories with subcategories via raw SQL (includes new columns)
+  const allCategories = await getAllCategoriesWithSubs()
   const enabledSlugs = enabledCategories.map((c) => c.slug)
 
   return (
@@ -45,14 +48,14 @@ export default async function AdminDestinationCollectionsPage({ params }: Props)
       <div>
         <h1 className="text-xl font-bold tracking-tight">{dest.name}</h1>
         <p className="mt-0.5 text-sm text-muted-foreground">
-          Gestiona las colecciones curadas y la informacion local de este destino
+          Gestiona la configuración, categorías y contenido de este destino
         </p>
       </div>
 
       <Tabs defaultValue="cover" className="w-full">
         <TabsList className="w-full mb-4">
           <TabsTrigger value="cover" className="flex-1">Portada</TabsTrigger>
-          <TabsTrigger value="categories" className="flex-1">Categorias</TabsTrigger>
+          <TabsTrigger value="categories" className="flex-1">Categorías</TabsTrigger>
           <TabsTrigger value="collections" className="flex-1">Colecciones</TabsTrigger>
           <TabsTrigger value="info" className="flex-1">Info Local</TabsTrigger>
         </TabsList>
@@ -69,6 +72,7 @@ export default async function AdminDestinationCollectionsPage({ params }: Props)
           <DestinationCategoriesClient
             destinationId={id}
             enabledSlugs={enabledSlugs}
+            allCategories={allCategories}
           />
         </TabsContent>
 
