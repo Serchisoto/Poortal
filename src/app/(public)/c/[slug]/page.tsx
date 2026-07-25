@@ -22,6 +22,8 @@ export default async function CategoryPage({ params }: Props) {
   const category = await getCategoryBySlug(slug)
   if (!category || !category.is_active) notFound()
 
+  console.log('[v0] category:', category.slug, 'flow:', category.flow_type, 'coming_soon:', category.is_coming_soon, 'type:', typeof category.is_coming_soon)
+
   const subcategories = await getSubcategories(category.id)
 
   if (category.is_coming_soon) {

@@ -148,10 +148,10 @@ export async function createSubcategoryAction(data: {
 export async function updateSubcategoryAction(
   id: string,
   data: {
-    name?: string
-    slug?: string
-    description?: string
-    icon?: string
+  name?: string
+  slug?: string
+  description?: string | null
+    icon?: string | null
     is_active?: boolean
     sort_order?: number
   }
