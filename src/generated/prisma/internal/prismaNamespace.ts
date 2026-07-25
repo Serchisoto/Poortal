@@ -2607,6 +2607,9 @@ export const CategoriesScalarFieldEnum = {
   icon: 'icon',
   sort_order: 'sort_order',
   is_active: 'is_active',
+  flow_type: 'flow_type',
+  is_coming_soon: 'is_coming_soon',
+  advanced_config: 'advanced_config',
   created_at: 'created_at',
   updated_at: 'updated_at'
 } as const
@@ -2916,6 +2919,7 @@ export const SubcategoriesScalarFieldEnum = {
   name: 'name',
   slug: 'slug',
   description: 'description',
+  icon: 'icon',
   sort_order: 'sort_order',
   is_active: 'is_active',
   created_at: 'created_at',

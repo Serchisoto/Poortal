@@ -40,6 +40,7 @@ export type SubcategoriesMinAggregateOutputType = {
   name: string | null
   slug: string | null
   description: string | null
+  icon: string | null
   sort_order: number | null
   is_active: boolean | null
   created_at: Date | null
@@ -52,6 +53,7 @@ export type SubcategoriesMaxAggregateOutputType = {
   name: string | null
   slug: string | null
   description: string | null
+  icon: string | null
   sort_order: number | null
   is_active: boolean | null
   created_at: Date | null
@@ -64,6 +66,7 @@ export type SubcategoriesCountAggregateOutputType = {
   name: number
   slug: number
   description: number
+  icon: number
   sort_order: number
   is_active: number
   created_at: number
@@ -86,6 +89,7 @@ export type SubcategoriesMinAggregateInputType = {
   name?: true
   slug?: true
   description?: true
+  icon?: true
   sort_order?: true
   is_active?: true
   created_at?: true
@@ -98,6 +102,7 @@ export type SubcategoriesMaxAggregateInputType = {
   name?: true
   slug?: true
   description?: true
+  icon?: true
   sort_order?: true
   is_active?: true
   created_at?: true
@@ -110,6 +115,7 @@ export type SubcategoriesCountAggregateInputType = {
   name?: true
   slug?: true
   description?: true
+  icon?: true
   sort_order?: true
   is_active?: true
   created_at?: true
@@ -209,6 +215,7 @@ export type SubcategoriesGroupByOutputType = {
   name: string
   slug: string
   description: string | null
+  icon: string | null
   sort_order: number
   is_active: boolean
   created_at: Date
@@ -244,6 +251,7 @@ export type subcategoriesWhereInput = {
   name?: Prisma.StringFilter<"subcategories"> | string
   slug?: Prisma.StringFilter<"subcategories"> | string
   description?: Prisma.StringNullableFilter<"subcategories"> | string | null
+  icon?: Prisma.StringNullableFilter<"subcategories"> | string | null
   sort_order?: Prisma.IntFilter<"subcategories"> | number
   is_active?: Prisma.BoolFilter<"subcategories"> | boolean
   created_at?: Prisma.DateTimeFilter<"subcategories"> | Date | string
@@ -258,6 +266,7 @@ export type subcategoriesOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  icon?: Prisma.SortOrderInput | Prisma.SortOrder
   sort_order?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -275,6 +284,7 @@ export type subcategoriesWhereUniqueInput = Prisma.AtLeast<{
   category_id?: Prisma.UuidFilter<"subcategories"> | string
   name?: Prisma.StringFilter<"subcategories"> | string
   description?: Prisma.StringNullableFilter<"subcategories"> | string | null
+  icon?: Prisma.StringNullableFilter<"subcategories"> | string | null
   sort_order?: Prisma.IntFilter<"subcategories"> | number
   is_active?: Prisma.BoolFilter<"subcategories"> | boolean
   created_at?: Prisma.DateTimeFilter<"subcategories"> | Date | string
@@ -289,6 +299,7 @@ export type subcategoriesOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  icon?: Prisma.SortOrderInput | Prisma.SortOrder
   sort_order?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -309,6 +320,7 @@ export type subcategoriesScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"subcategories"> | string
   slug?: Prisma.StringWithAggregatesFilter<"subcategories"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"subcategories"> | string | null
+  icon?: Prisma.StringNullableWithAggregatesFilter<"subcategories"> | string | null
   sort_order?: Prisma.IntWithAggregatesFilter<"subcategories"> | number
   is_active?: Prisma.BoolWithAggregatesFilter<"subcategories"> | boolean
   created_at?: Prisma.DateTimeWithAggregatesFilter<"subcategories"> | Date | string
@@ -320,6 +332,7 @@ export type subcategoriesCreateInput = {
   name: string
   slug: string
   description?: string | null
+  icon?: string | null
   sort_order?: number
   is_active?: boolean
   created_at?: Date | string
@@ -334,6 +347,7 @@ export type subcategoriesUncheckedCreateInput = {
   name: string
   slug: string
   description?: string | null
+  icon?: string | null
   sort_order?: number
   is_active?: boolean
   created_at?: Date | string
@@ -346,6 +360,7 @@ export type subcategoriesUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -360,6 +375,7 @@ export type subcategoriesUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -373,6 +389,7 @@ export type subcategoriesCreateManyInput = {
   name: string
   slug: string
   description?: string | null
+  icon?: string | null
   sort_order?: number
   is_active?: boolean
   created_at?: Date | string
@@ -384,6 +401,7 @@ export type subcategoriesUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -396,6 +414,7 @@ export type subcategoriesUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -423,6 +442,7 @@ export type subcategoriesCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  icon?: Prisma.SortOrder
   sort_order?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -439,6 +459,7 @@ export type subcategoriesMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  icon?: Prisma.SortOrder
   sort_order?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -451,6 +472,7 @@ export type subcategoriesMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  icon?: Prisma.SortOrder
   sort_order?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -524,6 +546,7 @@ export type subcategoriesCreateWithoutCategoriesInput = {
   name: string
   slug: string
   description?: string | null
+  icon?: string | null
   sort_order?: number
   is_active?: boolean
   created_at?: Date | string
@@ -536,6 +559,7 @@ export type subcategoriesUncheckedCreateWithoutCategoriesInput = {
   name: string
   slug: string
   description?: string | null
+  icon?: string | null
   sort_order?: number
   is_active?: boolean
   created_at?: Date | string
@@ -578,6 +602,7 @@ export type subcategoriesScalarWhereInput = {
   name?: Prisma.StringFilter<"subcategories"> | string
   slug?: Prisma.StringFilter<"subcategories"> | string
   description?: Prisma.StringNullableFilter<"subcategories"> | string | null
+  icon?: Prisma.StringNullableFilter<"subcategories"> | string | null
   sort_order?: Prisma.IntFilter<"subcategories"> | number
   is_active?: Prisma.BoolFilter<"subcategories"> | boolean
   created_at?: Prisma.DateTimeFilter<"subcategories"> | Date | string
@@ -589,6 +614,7 @@ export type subcategoriesCreateWithoutExperiencesInput = {
   name: string
   slug: string
   description?: string | null
+  icon?: string | null
   sort_order?: number
   is_active?: boolean
   created_at?: Date | string
@@ -602,6 +628,7 @@ export type subcategoriesUncheckedCreateWithoutExperiencesInput = {
   name: string
   slug: string
   description?: string | null
+  icon?: string | null
   sort_order?: number
   is_active?: boolean
   created_at?: Date | string
@@ -629,6 +656,7 @@ export type subcategoriesUpdateWithoutExperiencesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -642,6 +670,7 @@ export type subcategoriesUncheckedUpdateWithoutExperiencesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -653,6 +682,7 @@ export type subcategoriesCreateManyCategoriesInput = {
   name: string
   slug: string
   description?: string | null
+  icon?: string | null
   sort_order?: number
   is_active?: boolean
   created_at?: Date | string
@@ -664,6 +694,7 @@ export type subcategoriesUpdateWithoutCategoriesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -676,6 +707,7 @@ export type subcategoriesUncheckedUpdateWithoutCategoriesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -688,6 +720,7 @@ export type subcategoriesUncheckedUpdateManyWithoutCategoriesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -731,6 +764,7 @@ export type subcategoriesSelect<ExtArgs extends runtime.Types.Extensions.Interna
   name?: boolean
   slug?: boolean
   description?: boolean
+  icon?: boolean
   sort_order?: boolean
   is_active?: boolean
   created_at?: boolean
@@ -746,6 +780,7 @@ export type subcategoriesSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   name?: boolean
   slug?: boolean
   description?: boolean
+  icon?: boolean
   sort_order?: boolean
   is_active?: boolean
   created_at?: boolean
@@ -759,6 +794,7 @@ export type subcategoriesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   name?: boolean
   slug?: boolean
   description?: boolean
+  icon?: boolean
   sort_order?: boolean
   is_active?: boolean
   created_at?: boolean
@@ -772,13 +808,14 @@ export type subcategoriesSelectScalar = {
   name?: boolean
   slug?: boolean
   description?: boolean
+  icon?: boolean
   sort_order?: boolean
   is_active?: boolean
   created_at?: boolean
   updated_at?: boolean
 }
 
-export type subcategoriesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "category_id" | "name" | "slug" | "description" | "sort_order" | "is_active" | "created_at" | "updated_at", ExtArgs["result"]["subcategories"]>
+export type subcategoriesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "category_id" | "name" | "slug" | "description" | "icon" | "sort_order" | "is_active" | "created_at" | "updated_at", ExtArgs["result"]["subcategories"]>
 export type subcategoriesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   experiences?: boolean | Prisma.subcategories$experiencesArgs<ExtArgs>
   categories?: boolean | Prisma.categoriesDefaultArgs<ExtArgs>
@@ -803,6 +840,7 @@ export type $subcategoriesPayload<ExtArgs extends runtime.Types.Extensions.Inter
     name: string
     slug: string
     description: string | null
+    icon: string | null
     sort_order: number
     is_active: boolean
     created_at: Date
@@ -1237,6 +1275,7 @@ export interface subcategoriesFieldRefs {
   readonly name: Prisma.FieldRef<"subcategories", 'String'>
   readonly slug: Prisma.FieldRef<"subcategories", 'String'>
   readonly description: Prisma.FieldRef<"subcategories", 'String'>
+  readonly icon: Prisma.FieldRef<"subcategories", 'String'>
   readonly sort_order: Prisma.FieldRef<"subcategories", 'Int'>
   readonly is_active: Prisma.FieldRef<"subcategories", 'Boolean'>
   readonly created_at: Prisma.FieldRef<"subcategories", 'DateTime'>

@@ -42,6 +42,8 @@ export type CategoriesMinAggregateOutputType = {
   icon: string | null
   sort_order: number | null
   is_active: boolean | null
+  flow_type: string | null
+  is_coming_soon: boolean | null
   created_at: Date | null
   updated_at: Date | null
 }
@@ -54,6 +56,8 @@ export type CategoriesMaxAggregateOutputType = {
   icon: string | null
   sort_order: number | null
   is_active: boolean | null
+  flow_type: string | null
+  is_coming_soon: boolean | null
   created_at: Date | null
   updated_at: Date | null
 }
@@ -66,6 +70,9 @@ export type CategoriesCountAggregateOutputType = {
   icon: number
   sort_order: number
   is_active: number
+  flow_type: number
+  is_coming_soon: number
+  advanced_config: number
   created_at: number
   updated_at: number
   _all: number
@@ -88,6 +95,8 @@ export type CategoriesMinAggregateInputType = {
   icon?: true
   sort_order?: true
   is_active?: true
+  flow_type?: true
+  is_coming_soon?: true
   created_at?: true
   updated_at?: true
 }
@@ -100,6 +109,8 @@ export type CategoriesMaxAggregateInputType = {
   icon?: true
   sort_order?: true
   is_active?: true
+  flow_type?: true
+  is_coming_soon?: true
   created_at?: true
   updated_at?: true
 }
@@ -112,6 +123,9 @@ export type CategoriesCountAggregateInputType = {
   icon?: true
   sort_order?: true
   is_active?: true
+  flow_type?: true
+  is_coming_soon?: true
+  advanced_config?: true
   created_at?: true
   updated_at?: true
   _all?: true
@@ -211,6 +225,9 @@ export type CategoriesGroupByOutputType = {
   icon: string | null
   sort_order: number
   is_active: boolean
+  flow_type: string
+  is_coming_soon: boolean
+  advanced_config: runtime.JsonValue
   created_at: Date
   updated_at: Date
   _count: CategoriesCountAggregateOutputType | null
@@ -246,6 +263,9 @@ export type categoriesWhereInput = {
   icon?: Prisma.StringNullableFilter<"categories"> | string | null
   sort_order?: Prisma.IntFilter<"categories"> | number
   is_active?: Prisma.BoolFilter<"categories"> | boolean
+  flow_type?: Prisma.StringFilter<"categories"> | string
+  is_coming_soon?: Prisma.BoolFilter<"categories"> | boolean
+  advanced_config?: Prisma.JsonFilter<"categories">
   created_at?: Prisma.DateTimeFilter<"categories"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"categories"> | Date | string
   destination_categories?: Prisma.Destination_categoriesListRelationFilter
@@ -262,6 +282,9 @@ export type categoriesOrderByWithRelationInput = {
   icon?: Prisma.SortOrderInput | Prisma.SortOrder
   sort_order?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
+  flow_type?: Prisma.SortOrder
+  is_coming_soon?: Prisma.SortOrder
+  advanced_config?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   destination_categories?: Prisma.destination_categoriesOrderByRelationAggregateInput
@@ -281,6 +304,9 @@ export type categoriesWhereUniqueInput = Prisma.AtLeast<{
   icon?: Prisma.StringNullableFilter<"categories"> | string | null
   sort_order?: Prisma.IntFilter<"categories"> | number
   is_active?: Prisma.BoolFilter<"categories"> | boolean
+  flow_type?: Prisma.StringFilter<"categories"> | string
+  is_coming_soon?: Prisma.BoolFilter<"categories"> | boolean
+  advanced_config?: Prisma.JsonFilter<"categories">
   created_at?: Prisma.DateTimeFilter<"categories"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"categories"> | Date | string
   destination_categories?: Prisma.Destination_categoriesListRelationFilter
@@ -297,6 +323,9 @@ export type categoriesOrderByWithAggregationInput = {
   icon?: Prisma.SortOrderInput | Prisma.SortOrder
   sort_order?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
+  flow_type?: Prisma.SortOrder
+  is_coming_soon?: Prisma.SortOrder
+  advanced_config?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   _count?: Prisma.categoriesCountOrderByAggregateInput
@@ -317,6 +346,9 @@ export type categoriesScalarWhereWithAggregatesInput = {
   icon?: Prisma.StringNullableWithAggregatesFilter<"categories"> | string | null
   sort_order?: Prisma.IntWithAggregatesFilter<"categories"> | number
   is_active?: Prisma.BoolWithAggregatesFilter<"categories"> | boolean
+  flow_type?: Prisma.StringWithAggregatesFilter<"categories"> | string
+  is_coming_soon?: Prisma.BoolWithAggregatesFilter<"categories"> | boolean
+  advanced_config?: Prisma.JsonWithAggregatesFilter<"categories">
   created_at?: Prisma.DateTimeWithAggregatesFilter<"categories"> | Date | string
   updated_at?: Prisma.DateTimeWithAggregatesFilter<"categories"> | Date | string
 }
@@ -329,6 +361,9 @@ export type categoriesCreateInput = {
   icon?: string | null
   sort_order?: number
   is_active?: boolean
+  flow_type?: string
+  is_coming_soon?: boolean
+  advanced_config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
   updated_at?: Date | string
   destination_categories?: Prisma.destination_categoriesCreateNestedManyWithoutCategoriesInput
@@ -345,6 +380,9 @@ export type categoriesUncheckedCreateInput = {
   icon?: string | null
   sort_order?: number
   is_active?: boolean
+  flow_type?: string
+  is_coming_soon?: boolean
+  advanced_config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
   updated_at?: Date | string
   destination_categories?: Prisma.destination_categoriesUncheckedCreateNestedManyWithoutCategoriesInput
@@ -361,6 +399,9 @@ export type categoriesUpdateInput = {
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  flow_type?: Prisma.StringFieldUpdateOperationsInput | string
+  is_coming_soon?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advanced_config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   destination_categories?: Prisma.destination_categoriesUpdateManyWithoutCategoriesNestedInput
@@ -377,6 +418,9 @@ export type categoriesUncheckedUpdateInput = {
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  flow_type?: Prisma.StringFieldUpdateOperationsInput | string
+  is_coming_soon?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advanced_config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   destination_categories?: Prisma.destination_categoriesUncheckedUpdateManyWithoutCategoriesNestedInput
@@ -393,6 +437,9 @@ export type categoriesCreateManyInput = {
   icon?: string | null
   sort_order?: number
   is_active?: boolean
+  flow_type?: string
+  is_coming_soon?: boolean
+  advanced_config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
   updated_at?: Date | string
 }
@@ -405,6 +452,9 @@ export type categoriesUpdateManyMutationInput = {
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  flow_type?: Prisma.StringFieldUpdateOperationsInput | string
+  is_coming_soon?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advanced_config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -417,6 +467,9 @@ export type categoriesUncheckedUpdateManyInput = {
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  flow_type?: Prisma.StringFieldUpdateOperationsInput | string
+  is_coming_soon?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advanced_config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -429,6 +482,9 @@ export type categoriesCountOrderByAggregateInput = {
   icon?: Prisma.SortOrder
   sort_order?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
+  flow_type?: Prisma.SortOrder
+  is_coming_soon?: Prisma.SortOrder
+  advanced_config?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
@@ -445,6 +501,8 @@ export type categoriesMaxOrderByAggregateInput = {
   icon?: Prisma.SortOrder
   sort_order?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
+  flow_type?: Prisma.SortOrder
+  is_coming_soon?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
@@ -457,6 +515,8 @@ export type categoriesMinOrderByAggregateInput = {
   icon?: Prisma.SortOrder
   sort_order?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
+  flow_type?: Prisma.SortOrder
+  is_coming_soon?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
@@ -541,6 +601,9 @@ export type categoriesCreateWithoutDestination_categoriesInput = {
   icon?: string | null
   sort_order?: number
   is_active?: boolean
+  flow_type?: string
+  is_coming_soon?: boolean
+  advanced_config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
   updated_at?: Date | string
   experiences?: Prisma.experiencesCreateNestedManyWithoutCategoriesInput
@@ -556,6 +619,9 @@ export type categoriesUncheckedCreateWithoutDestination_categoriesInput = {
   icon?: string | null
   sort_order?: number
   is_active?: boolean
+  flow_type?: string
+  is_coming_soon?: boolean
+  advanced_config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
   updated_at?: Date | string
   experiences?: Prisma.experiencesUncheckedCreateNestedManyWithoutCategoriesInput
@@ -587,6 +653,9 @@ export type categoriesUpdateWithoutDestination_categoriesInput = {
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  flow_type?: Prisma.StringFieldUpdateOperationsInput | string
+  is_coming_soon?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advanced_config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   experiences?: Prisma.experiencesUpdateManyWithoutCategoriesNestedInput
@@ -602,6 +671,9 @@ export type categoriesUncheckedUpdateWithoutDestination_categoriesInput = {
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  flow_type?: Prisma.StringFieldUpdateOperationsInput | string
+  is_coming_soon?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advanced_config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   experiences?: Prisma.experiencesUncheckedUpdateManyWithoutCategoriesNestedInput
@@ -617,6 +689,9 @@ export type categoriesCreateWithoutExperiencesInput = {
   icon?: string | null
   sort_order?: number
   is_active?: boolean
+  flow_type?: string
+  is_coming_soon?: boolean
+  advanced_config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
   updated_at?: Date | string
   destination_categories?: Prisma.destination_categoriesCreateNestedManyWithoutCategoriesInput
@@ -632,6 +707,9 @@ export type categoriesUncheckedCreateWithoutExperiencesInput = {
   icon?: string | null
   sort_order?: number
   is_active?: boolean
+  flow_type?: string
+  is_coming_soon?: boolean
+  advanced_config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
   updated_at?: Date | string
   destination_categories?: Prisma.destination_categoriesUncheckedCreateNestedManyWithoutCategoriesInput
@@ -663,6 +741,9 @@ export type categoriesUpdateWithoutExperiencesInput = {
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  flow_type?: Prisma.StringFieldUpdateOperationsInput | string
+  is_coming_soon?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advanced_config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   destination_categories?: Prisma.destination_categoriesUpdateManyWithoutCategoriesNestedInput
@@ -678,6 +759,9 @@ export type categoriesUncheckedUpdateWithoutExperiencesInput = {
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  flow_type?: Prisma.StringFieldUpdateOperationsInput | string
+  is_coming_soon?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advanced_config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   destination_categories?: Prisma.destination_categoriesUncheckedUpdateManyWithoutCategoriesNestedInput
@@ -693,6 +777,9 @@ export type categoriesCreateWithoutProvider_profilesInput = {
   icon?: string | null
   sort_order?: number
   is_active?: boolean
+  flow_type?: string
+  is_coming_soon?: boolean
+  advanced_config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
   updated_at?: Date | string
   destination_categories?: Prisma.destination_categoriesCreateNestedManyWithoutCategoriesInput
@@ -708,6 +795,9 @@ export type categoriesUncheckedCreateWithoutProvider_profilesInput = {
   icon?: string | null
   sort_order?: number
   is_active?: boolean
+  flow_type?: string
+  is_coming_soon?: boolean
+  advanced_config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
   updated_at?: Date | string
   destination_categories?: Prisma.destination_categoriesUncheckedCreateNestedManyWithoutCategoriesInput
@@ -739,6 +829,9 @@ export type categoriesUpdateWithoutProvider_profilesInput = {
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  flow_type?: Prisma.StringFieldUpdateOperationsInput | string
+  is_coming_soon?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advanced_config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   destination_categories?: Prisma.destination_categoriesUpdateManyWithoutCategoriesNestedInput
@@ -754,6 +847,9 @@ export type categoriesUncheckedUpdateWithoutProvider_profilesInput = {
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  flow_type?: Prisma.StringFieldUpdateOperationsInput | string
+  is_coming_soon?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advanced_config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   destination_categories?: Prisma.destination_categoriesUncheckedUpdateManyWithoutCategoriesNestedInput
@@ -769,6 +865,9 @@ export type categoriesCreateWithoutSubcategoriesInput = {
   icon?: string | null
   sort_order?: number
   is_active?: boolean
+  flow_type?: string
+  is_coming_soon?: boolean
+  advanced_config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
   updated_at?: Date | string
   destination_categories?: Prisma.destination_categoriesCreateNestedManyWithoutCategoriesInput
@@ -784,6 +883,9 @@ export type categoriesUncheckedCreateWithoutSubcategoriesInput = {
   icon?: string | null
   sort_order?: number
   is_active?: boolean
+  flow_type?: string
+  is_coming_soon?: boolean
+  advanced_config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Date | string
   updated_at?: Date | string
   destination_categories?: Prisma.destination_categoriesUncheckedCreateNestedManyWithoutCategoriesInput
@@ -815,6 +917,9 @@ export type categoriesUpdateWithoutSubcategoriesInput = {
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  flow_type?: Prisma.StringFieldUpdateOperationsInput | string
+  is_coming_soon?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advanced_config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   destination_categories?: Prisma.destination_categoriesUpdateManyWithoutCategoriesNestedInput
@@ -830,6 +935,9 @@ export type categoriesUncheckedUpdateWithoutSubcategoriesInput = {
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  flow_type?: Prisma.StringFieldUpdateOperationsInput | string
+  is_coming_soon?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  advanced_config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   destination_categories?: Prisma.destination_categoriesUncheckedUpdateManyWithoutCategoriesNestedInput
@@ -903,6 +1011,9 @@ export type categoriesSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   icon?: boolean
   sort_order?: boolean
   is_active?: boolean
+  flow_type?: boolean
+  is_coming_soon?: boolean
+  advanced_config?: boolean
   created_at?: boolean
   updated_at?: boolean
   destination_categories?: boolean | Prisma.categories$destination_categoriesArgs<ExtArgs>
@@ -920,6 +1031,9 @@ export type categoriesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   icon?: boolean
   sort_order?: boolean
   is_active?: boolean
+  flow_type?: boolean
+  is_coming_soon?: boolean
+  advanced_config?: boolean
   created_at?: boolean
   updated_at?: boolean
 }, ExtArgs["result"]["categories"]>
@@ -932,6 +1046,9 @@ export type categoriesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   icon?: boolean
   sort_order?: boolean
   is_active?: boolean
+  flow_type?: boolean
+  is_coming_soon?: boolean
+  advanced_config?: boolean
   created_at?: boolean
   updated_at?: boolean
 }, ExtArgs["result"]["categories"]>
@@ -944,11 +1061,14 @@ export type categoriesSelectScalar = {
   icon?: boolean
   sort_order?: boolean
   is_active?: boolean
+  flow_type?: boolean
+  is_coming_soon?: boolean
+  advanced_config?: boolean
   created_at?: boolean
   updated_at?: boolean
 }
 
-export type categoriesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "description" | "icon" | "sort_order" | "is_active" | "created_at" | "updated_at", ExtArgs["result"]["categories"]>
+export type categoriesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "description" | "icon" | "sort_order" | "is_active" | "flow_type" | "is_coming_soon" | "advanced_config" | "created_at" | "updated_at", ExtArgs["result"]["categories"]>
 export type categoriesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   destination_categories?: boolean | Prisma.categories$destination_categoriesArgs<ExtArgs>
   experiences?: boolean | Prisma.categories$experiencesArgs<ExtArgs>
@@ -975,6 +1095,9 @@ export type $categoriesPayload<ExtArgs extends runtime.Types.Extensions.Internal
     icon: string | null
     sort_order: number
     is_active: boolean
+    flow_type: string
+    is_coming_soon: boolean
+    advanced_config: runtime.JsonValue
     created_at: Date
     updated_at: Date
   }, ExtArgs["result"]["categories"]>
@@ -1411,6 +1534,9 @@ export interface categoriesFieldRefs {
   readonly icon: Prisma.FieldRef<"categories", 'String'>
   readonly sort_order: Prisma.FieldRef<"categories", 'Int'>
   readonly is_active: Prisma.FieldRef<"categories", 'Boolean'>
+  readonly flow_type: Prisma.FieldRef<"categories", 'String'>
+  readonly is_coming_soon: Prisma.FieldRef<"categories", 'Boolean'>
+  readonly advanced_config: Prisma.FieldRef<"categories", 'Json'>
   readonly created_at: Prisma.FieldRef<"categories", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"categories", 'DateTime'>
 }

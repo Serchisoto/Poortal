@@ -7,16 +7,22 @@ import type { ExperienceSearchResult } from '@/types'
 export async function searchExperiencesAction(params: {
   q?: string
   category?: string
+  categorySlug?: string
+  subcategoryId?: string
   sort?: string
+  date?: string
+  pax?: number
 }): Promise<ExperienceSearchResult[]> {
   let categoryId: string | undefined = undefined
 
-  if (params.category) {
-    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(params.category)
+  // Support both category (slug or id) and categorySlug params
+  const catParam = params.categorySlug ?? params.category
+  if (catParam) {
+    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(catParam)
     if (isUuid) {
-      categoryId = params.category
+      categoryId = catParam
     } else {
-      const cat = await getCategoryBySlug(params.category)
+      const cat = await getCategoryBySlug(catParam)
       if (cat) categoryId = cat.id
     }
   }
@@ -24,6 +30,7 @@ export async function searchExperiencesAction(params: {
   return searchExperiences({
     searchQuery: params.q,
     categoryId,
+    subcategoryId: params.subcategoryId,
     sortBy: params.sort,
   })
 }

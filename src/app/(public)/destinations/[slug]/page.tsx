@@ -26,8 +26,8 @@ export default async function DestinationPage({
 
   if (!destination) notFound()
 
-  const categories = await getDestinationCategories(destination.id)
-  const enabledSlugs = categories.length > 0 ? categories.map((c) => c.slug) : undefined
+  // Get categories enabled for this destination, preserving sort order and all fields
+  const rawCategories = await getDestinationCategories(destination.id)
 
   return (
     <div className="bg-background pb-24">
@@ -75,7 +75,7 @@ export default async function DestinationPage({
 
       {/* Categories */}
       <main className="mx-auto w-full max-w-md md:max-w-xl lg:max-w-2xl">
-        <CategoryGrid enabledSlugs={enabledSlugs} />
+        <CategoryGrid categories={rawCategories as unknown as import('@/types').CategoryFull[]} />
       </main>
     </div>
   )
