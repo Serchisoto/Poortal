@@ -4,11 +4,12 @@ import prisma from '@/lib/prisma'
 import { getCollectionsByDestinationAdmin } from '@/queries/collections'
 import { getDestinationInfoCategories } from '@/queries/destination_info'
 import { getDestinationCategories } from '@/queries/destinations'
+import { getAllCategoriesWithSubs } from '@/queries/categories'
 import { DestinationCategoriesClient } from '@/components/admin/destination-categories-client'
 import { DestinationCollectionsClient } from '@/components/admin/destination-collections-client'
 import { DestinationInfoClient } from '@/components/admin/destination-info-client'
 import { DestinationCoverClient } from '@/components/admin/destination-cover-client'
-import type { Destination, CategoryFull, SubcategoryFull } from '@/types'
+import type { Destination } from '@/types'
 import {
   Tabs,
   TabsContent,
@@ -38,18 +39,8 @@ export default async function AdminDestinationCollectionsPage({ params }: Props)
     getDestinationCategories(id),
   ])
 
-  // Load ALL categories with their subcategories for the builder
-  const allCategoryRows = await prisma.categories.findMany({
-    orderBy: { sort_order: 'asc' },
-    include: {
-      subcategories: {
-        where: { is_active: true },
-        orderBy: { sort_order: 'asc' },
-      },
-    },
-  })
-
-  const allCategories = allCategoryRows as unknown as (CategoryFull & { subcategories: SubcategoryFull[] })[]
+  // Load ALL categories with subcategories via raw SQL (includes new columns)
+  const allCategories = await getAllCategoriesWithSubs()
   const enabledSlugs = enabledCategories.map((c) => c.slug)
 
   return (

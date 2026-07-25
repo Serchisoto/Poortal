@@ -17,12 +17,14 @@ export async function getDestinationBySlug(slug: string): Promise<Destination | 
 }
 
 export async function getDestinationCategories(destinationId: string): Promise<CategoryFull[]> {
-  const rows = await prisma.destination_categories.findMany({
-    where: { destination_id: destinationId },
-    include: { categories: true },
-    orderBy: { categories: { sort_order: 'asc' } },
-  })
-  return rows
-    .map((dc) => dc.categories)
-    .filter((c) => c && c.is_active) as unknown as CategoryFull[]
+  return prisma.$queryRaw<CategoryFull[]>`
+    SELECT c.id, c.name, c.slug, c.description, c.icon, c.sort_order,
+           c.is_active, c.flow_type, c.is_coming_soon, c.advanced_config,
+           c.created_at, c.updated_at
+    FROM categories c
+    JOIN destination_categories dc ON dc.category_id = c.id
+    WHERE dc.destination_id = ${destinationId}
+      AND c.is_active = true
+    ORDER BY c.sort_order ASC
+  `
 }
