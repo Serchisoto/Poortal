@@ -38,22 +38,25 @@ export async function createCategoryAction(data: {
   const existing = await prisma.categories.findFirst({ where: { slug: data.slug } })
   if (existing) return { error: 'Ya existe una categoría con ese slug.' }
 
-  const category = await prisma.categories.create({
-    data: {
-      name: data.name,
-      slug: data.slug,
-      description: data.description ?? null,
-      icon: data.icon ?? null,
-      flow_type: data.flow_type,
-      advanced_config: (data.advanced_config ?? {}) as object,
-      sort_order: data.sort_order ?? 0,
-      is_active: true,
-      is_coming_soon: false,
-    },
-  })
+  // Use raw INSERT to include new columns the Prisma runtime model doesn't know about
+  const rows = await prisma.$queryRaw<{ id: string }[]>`
+    INSERT INTO categories (name, slug, description, icon, flow_type, advanced_config, sort_order, is_active, is_coming_soon)
+    VALUES (
+      ${data.name},
+      ${data.slug},
+      ${data.description ?? null},
+      ${data.icon ?? null},
+      ${data.flow_type},
+      ${JSON.stringify(data.advanced_config ?? {})}::jsonb,
+      ${data.sort_order ?? 0},
+      true,
+      false
+    )
+    RETURNING id
+  `
 
   revalidateAll()
-  return { id: category.id }
+  return { id: rows[0]?.id }
 }
 
 export async function updateCategoryAction(
@@ -72,7 +75,6 @@ export async function updateCategoryAction(
 ): Promise<{ error?: string }> {
   if (!(await verifyAdmin())) return { error: 'Sin permisos.' }
 
-  // Check slug uniqueness if changing slug
   if (data.slug) {
     const existing = await prisma.categories.findFirst({
       where: { slug: data.slug, NOT: { id } },
@@ -80,21 +82,30 @@ export async function updateCategoryAction(
     if (existing) return { error: 'Ya existe una categoría con ese slug.' }
   }
 
-  await prisma.categories.update({
-    where: { id },
-    data: {
-      ...(data.name !== undefined && { name: data.name }),
-      ...(data.slug !== undefined && { slug: data.slug }),
-      ...(data.description !== undefined && { description: data.description }),
-      ...(data.icon !== undefined && { icon: data.icon }),
-      ...(data.flow_type !== undefined && { flow_type: data.flow_type }),
-      ...(data.is_active !== undefined && { is_active: data.is_active }),
-      ...(data.is_coming_soon !== undefined && { is_coming_soon: data.is_coming_soon }),
-      ...(data.advanced_config !== undefined && { advanced_config: data.advanced_config as object }),
-      ...(data.sort_order !== undefined && { sort_order: data.sort_order }),
-      updated_at: new Date(),
-    },
-  })
+  // Build SET clause dynamically to avoid touching columns we don't want to change
+  const sets: string[] = []
+  const vals: unknown[] = []
+  let i = 1
+
+  if (data.name !== undefined)          { sets.push(`name = $${i++}`)           ; vals.push(data.name) }
+  if (data.slug !== undefined)          { sets.push(`slug = $${i++}`)           ; vals.push(data.slug) }
+  if (data.description !== undefined)   { sets.push(`description = $${i++}`)    ; vals.push(data.description) }
+  if (data.icon !== undefined)          { sets.push(`icon = $${i++}`)           ; vals.push(data.icon) }
+  if (data.flow_type !== undefined)     { sets.push(`flow_type = $${i++}`)      ; vals.push(data.flow_type) }
+  if (data.is_active !== undefined)     { sets.push(`is_active = $${i++}`)      ; vals.push(data.is_active) }
+  if (data.is_coming_soon !== undefined){ sets.push(`is_coming_soon = $${i++}`) ; vals.push(data.is_coming_soon) }
+  if (data.advanced_config !== undefined){sets.push(`advanced_config = $${i++}::jsonb`); vals.push(JSON.stringify(data.advanced_config)) }
+  if (data.sort_order !== undefined)    { sets.push(`sort_order = $${i++}`)     ; vals.push(data.sort_order) }
+
+  sets.push(`updated_at = now()`)
+
+  if (sets.length === 1) return {} // only updated_at, nothing to do
+
+  vals.push(id)
+  await prisma.$executeRawUnsafe(
+    `UPDATE categories SET ${sets.join(', ')} WHERE id = $${i}`,
+    ...vals
+  )
 
   revalidateAll()
   return {}
@@ -103,7 +114,6 @@ export async function updateCategoryAction(
 export async function deleteCategoryAction(id: string): Promise<{ error?: string }> {
   if (!(await verifyAdmin())) return { error: 'Sin permisos.' }
 
-  // Check if category has experiences
   const expCount = await prisma.experiences.count({ where: { category_id: id } })
   if (expCount > 0) {
     return { error: `No se puede eliminar: hay ${expCount} experiencia(s) usando esta categoría.` }
@@ -129,28 +139,31 @@ export async function createSubcategoryAction(data: {
   const existing = await prisma.subcategories.findFirst({ where: { slug: data.slug } })
   if (existing) return { error: 'Ya existe una subcategoría con ese slug.' }
 
-  const sub = await prisma.subcategories.create({
-    data: {
-      category_id: data.category_id,
-      name: data.name,
-      slug: data.slug,
-      description: data.description ?? null,
-      icon: data.icon ?? null,
-      sort_order: data.sort_order ?? 0,
-      is_active: true,
-    },
-  })
+  // Use raw INSERT to include the `icon` column the Prisma runtime model doesn't know about
+  const rows = await prisma.$queryRaw<{ id: string }[]>`
+    INSERT INTO subcategories (category_id, name, slug, description, icon, sort_order, is_active)
+    VALUES (
+      ${data.category_id}::uuid,
+      ${data.name},
+      ${data.slug},
+      ${data.description ?? null},
+      ${data.icon ?? null},
+      ${data.sort_order ?? 0},
+      true
+    )
+    RETURNING id
+  `
 
   revalidateAll()
-  return { id: sub.id }
+  return { id: rows[0]?.id }
 }
 
 export async function updateSubcategoryAction(
   id: string,
   data: {
-  name?: string
-  slug?: string
-  description?: string | null
+    name?: string
+    slug?: string
+    description?: string | null
     icon?: string | null
     is_active?: boolean
     sort_order?: number
@@ -158,18 +171,24 @@ export async function updateSubcategoryAction(
 ): Promise<{ error?: string }> {
   if (!(await verifyAdmin())) return { error: 'Sin permisos.' }
 
-  await prisma.subcategories.update({
-    where: { id },
-    data: {
-      ...(data.name !== undefined && { name: data.name }),
-      ...(data.slug !== undefined && { slug: data.slug }),
-      ...(data.description !== undefined && { description: data.description }),
-      ...(data.icon !== undefined && { icon: data.icon }),
-      ...(data.is_active !== undefined && { is_active: data.is_active }),
-      ...(data.sort_order !== undefined && { sort_order: data.sort_order }),
-      updated_at: new Date(),
-    },
-  })
+  const sets: string[] = []
+  const vals: unknown[] = []
+  let i = 1
+
+  if (data.name !== undefined)        { sets.push(`name = $${i++}`)        ; vals.push(data.name) }
+  if (data.slug !== undefined)        { sets.push(`slug = $${i++}`)        ; vals.push(data.slug) }
+  if (data.description !== undefined) { sets.push(`description = $${i++}`) ; vals.push(data.description) }
+  if (data.icon !== undefined)        { sets.push(`icon = $${i++}`)        ; vals.push(data.icon) }
+  if (data.is_active !== undefined)   { sets.push(`is_active = $${i++}`)   ; vals.push(data.is_active) }
+  if (data.sort_order !== undefined)  { sets.push(`sort_order = $${i++}`)  ; vals.push(data.sort_order) }
+
+  sets.push(`updated_at = now()`)
+  vals.push(id)
+
+  await prisma.$executeRawUnsafe(
+    `UPDATE subcategories SET ${sets.join(', ')} WHERE id = $${i}::uuid`,
+    ...vals
+  )
 
   revalidateAll()
   return {}
@@ -188,7 +207,7 @@ export async function deleteSubcategoryAction(id: string): Promise<{ error?: str
   return {}
 }
 
-// ─── DESTINATION CATEGORY TOGGLE (kept for backward compat) ──────────────────
+// ─── DESTINATION CATEGORY TOGGLE ─────────────────────────────────────────────
 
 export async function toggleDestinationCategoryAction(
   destinationId: string,
