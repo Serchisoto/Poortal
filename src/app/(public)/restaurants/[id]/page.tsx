@@ -72,7 +72,7 @@ export default async function RestaurantDetailPage({
                 {/* Primary Action Button */}
                 <div className="flex justify-center -mt-2">
                     <Link
-                        href={`/restaurants/${id}/book`}
+                        href={`/experience/${id}/book`}
                         className="flex items-center justify-center gap-2 bg-teal-800 text-white rounded-full px-10 py-3.5 active:scale-95 transition-transform shadow-md w-[80%]"
                     >
                         <Ticket className="h-5 w-5" />

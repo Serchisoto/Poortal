@@ -77,7 +77,7 @@ export default async function TourDetailPage({
                 {/* Primary Action Button (Book) */}
                 <div className="flex justify-center -mt-10 mb-6 relative z-10 w-full">
                     <Link
-                        href={`/tours/${id}/book`}
+                        href={`/experience/${id}/book`}
                         className="flex items-center justify-center gap-2 bg-primary text-white rounded-full px-10 py-3.5 active:scale-95 transition-transform shadow-lg w-[80%]"
                     >
                         {/* Custom SVG closest to the exact ticket icon in mockup */}
