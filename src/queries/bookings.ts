@@ -7,6 +7,7 @@ export type BookingItemWithDetails = BookingItem & {
     profiles: { full_name: string | null; email: string; phone: string | null } | null
   }
   experiences: { id: string; title: string; slug: string } | null
+  booking_item_lines: { label: string; quantity: number }[]
 }
 
 export async function getProviderBookingItems(
@@ -37,6 +38,10 @@ export async function getProviderBookingItems(
       },
       experiences: {
         select: { id: true, title: true, slug: true },
+      },
+      booking_item_lines: {
+        select: { label: true, quantity: true },
+        orderBy: { created_at: 'asc' },
       },
     },
     orderBy: { created_at: 'desc' },

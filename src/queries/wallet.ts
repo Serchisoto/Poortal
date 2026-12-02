@@ -7,6 +7,8 @@ export type TicketWithDetails = {
   service_date: string
   service_time: string | null
   quantity: number
+  /** Desglose por boleto, p. ej. "2 × Adulto, 1 × Niño" */
+  breakdown: string | null
   created_at: string
   experience: {
     id: string
@@ -47,6 +49,7 @@ type TicketRow = {
   exp_duration: number | null
   cover_url: string | null
   provider_name: string | null
+  breakdown: string | null
 }
 
 async function fetchTicketsForBooking(bookingId: string): Promise<TicketWithDetails[]> {
@@ -65,7 +68,12 @@ async function fetchTicketsForBooking(bookingId: string): Promise<TicketWithDeta
         ORDER BY is_cover DESC, sort_order ASC
         LIMIT 1
       ) AS cover_url,
-      pp.business_name    AS provider_name
+      pp.business_name    AS provider_name,
+      (
+        SELECT string_agg(l.quantity || ' × ' || l.label, ', ' ORDER BY l.created_at)
+        FROM booking_item_lines l
+        WHERE l.booking_item_id = bi.id
+      ) AS breakdown
     FROM tickets t
     JOIN booking_items bi ON bi.id = t.booking_item_id
     JOIN experiences e ON e.id = t.experience_id
@@ -95,6 +103,7 @@ async function fetchTicketsForBooking(bookingId: string): Promise<TicketWithDeta
       cover_image_url: r.cover_url ?? null,
     },
     provider: r.provider_name ? { business_name: r.provider_name } : null,
+    breakdown: r.breakdown ?? null,
   }))
 }
 

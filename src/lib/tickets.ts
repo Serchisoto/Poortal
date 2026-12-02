@@ -331,3 +331,9 @@ export async function releaseBookingItemInventory(tx: Prisma.TransactionClient, 
     `
   }
 }
+
+/** "2 × Adulto, 1 × Niño" a partir del desglose; null si no hay líneas. */
+export function formatTicketLines(lines: { label: string; quantity: number }[] | null | undefined): string | null {
+  if (!lines || lines.length === 0) return null
+  return lines.map((l) => `${l.quantity} × ${l.label}`).join(', ')
+}

@@ -5,9 +5,10 @@ import { revalidatePath } from 'next/cache'
 import { auth } from '@/lib/auth'
 import { getProviderByAuthUserId } from '@/queries/providers'
 import prisma from '@/lib/prisma'
+import { formatTicketLines } from '@/lib/tickets'
 
 export type ValidateResult =
-  | { status: 'valid'; ticketId: string; touristName: string | null; touristEmail: string; experienceTitle: string; serviceDate: string; quantity: number }
+  | { status: 'valid'; ticketId: string; touristName: string | null; touristEmail: string; experienceTitle: string; serviceDate: string; quantity: number; breakdown: string | null }
   | { status: 'already_used'; scannedAt: Date }
   | { status: 'wrong_date'; serviceDate: string }
   | { status: 'cancelled' }
@@ -28,6 +29,9 @@ export async function validateTicketAction(qrCode: string): Promise<ValidateResu
       include: {
         experiences: { select: { title: true } },
         profiles: { select: { full_name: true, email: true } },
+        booking_items: {
+          select: { booking_item_lines: { select: { label: true, quantity: true }, orderBy: { created_at: 'asc' } } },
+        },
       },
     })
 
@@ -61,6 +65,7 @@ export async function validateTicketAction(qrCode: string): Promise<ValidateResu
       experienceTitle: ticket.experiences.title,
       serviceDate: serviceDay,
       quantity: ticket.quantity,
+      breakdown: formatTicketLines(ticket.booking_items?.booking_item_lines),
     }
   } catch (err) {
     return { status: 'error', message: err instanceof Error ? err.message : 'Error inesperado' }
