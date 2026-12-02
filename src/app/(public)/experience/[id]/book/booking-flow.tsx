@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { ChevronLeft, ChevronRight, Info, Minus, Plus } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useCartStore } from '@/stores/cart-store'
+import type { SlotWithOptionsDTO, TicketTypeDTO } from '@/lib/tickets'
 
 interface ExperienceInfo {
   id: string
@@ -20,15 +21,7 @@ interface ExperienceInfo {
   subcategoryName: string | null
 }
 
-interface AvailabilitySlot {
-  id: string
-  date: string
-  start_time: string
-  end_time: string | null
-  total_spots: number
-  booked_spots: number
-  price_override: number | null
-}
+type AvailabilitySlot = SlotWithOptionsDTO
 
 const DAY_LABELS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']
 const MONTH_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -36,9 +29,11 @@ const MONTH_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'S
 export function BookingFlow({
   experience,
   availability,
+  catalog,
 }: {
   experience: ExperienceInfo
   availability: AvailabilitySlot[]
+  catalog: TicketTypeDTO[]
 }) {
   const router = useRouter()
   const addItem = useCartStore((s) => s.addItem)
@@ -59,15 +54,46 @@ export function BookingFlow({
   const [selectedSlot, setSelectedSlot] = useState<AvailabilitySlot | null>(
     dates[0] ? slotsByDate[dates[0]][0] : null
   )
-  const [quantity, setQuantity] = useState(1)
+  const [quantities, setQuantities] = useState<Record<string, number>>({})
+  const [activeTypeId, setActiveTypeId] = useState<string>(catalog[0]?.id ?? '')
 
   const timeSlotsForDate = selectedDate ? slotsByDate[selectedDate] || [] : []
+  const activeType = catalog.find((t) => t.id === activeTypeId) ?? catalog[0]
 
-  const effectivePrice = selectedSlot?.price_override ?? experience.priceAmount
-  const total = experience.pricingType === 'per_person' ? effectivePrice * quantity : effectivePrice
-  const availableSpots = selectedSlot
-    ? selectedSlot.total_spots - selectedSlot.booked_spots
-    : experience.maxCapacity
+  const optionBySub = useMemo(
+    () => new Map((selectedSlot?.options ?? []).map((o) => [o.subcategoryId, o])),
+    [selectedSlot]
+  )
+  const subById = useMemo(
+    () => new Map(catalog.flatMap((t) => t.subcategories.map((s) => [s.id, { sub: s, type: t }] as const))),
+    [catalog]
+  )
+
+  const totalQty = Object.values(quantities).reduce((a, b) => a + b, 0)
+  const slotRemaining = selectedSlot?.remaining ?? 0
+
+  const priceOf = (subId: string) => optionBySub.get(subId)?.price ?? subById.get(subId)?.sub.base_price ?? 0
+
+  const total = Object.entries(quantities).reduce((acc, [subId, q]) => acc + priceOf(subId) * q, 0)
+
+  function maxFor(subId: string) {
+    const sub = subById.get(subId)?.sub
+    const current = quantities[subId] ?? 0
+    const own = optionBySub.get(subId)?.remaining
+    const sharedLeft = slotRemaining - (totalQty - current)
+    return Math.max(0, Math.min(own ?? Infinity, sharedLeft, sub?.max_per_order ?? Infinity))
+  }
+
+  function changeQty(subId: string, delta: number) {
+    const sub = subById.get(subId)?.sub
+    const current = quantities[subId] ?? 0
+    let next = current + delta
+    const min = sub?.min_per_order ?? 0
+    if (delta > 0 && current === 0 && min > 1) next = min
+    if (delta < 0 && next < min) next = 0
+    next = Math.max(0, Math.min(maxFor(subId), next))
+    setQuantities((q) => ({ ...q, [subId]: next }))
+  }
 
   const formattedTotal = new Intl.NumberFormat('es-MX', {
     style: 'currency',
@@ -79,11 +105,26 @@ export function BookingFlow({
     setSelectedDate(date)
     const slots = slotsByDate[date] || []
     setSelectedSlot(slots[0] || null)
-    setQuantity(1)
+    setQuantities({})
+  }
+
+  function handleSelectSlot(slot: AvailabilitySlot) {
+    setSelectedSlot(slot)
+    setQuantities({})
   }
 
   function handleContinue() {
-    if (!selectedSlot) return
+    if (!selectedSlot || totalQty === 0) return
+    const lines = Object.entries(quantities)
+      .filter(([, q]) => q > 0)
+      .map(([subId, q]) => {
+        const info = subById.get(subId)!
+        const label =
+          catalog.length > 1 || info.type.name_es !== 'General'
+            ? `${info.type.name_es} · ${info.sub.name_es}`
+            : info.sub.name_es
+        return { subcategoryId: subId, label, quantity: q, unitPrice: priceOf(subId) }
+      })
     addItem({
       experienceId: experience.id,
       availabilityId: selectedSlot.id,
@@ -92,18 +133,20 @@ export function BookingFlow({
       coverImageUrl: experience.coverImageUrl,
       providerName: experience.providerName,
       providerId: experience.providerId,
-      quantity,
-      unitPrice: effectivePrice,
+      quantity: totalQty,
+      unitPrice: totalQty > 0 ? total / totalQty : 0,
       currency: experience.priceCurrency,
       serviceDate: selectedSlot.date,
       serviceTime: selectedSlot.start_time,
       pricingType: experience.pricingType,
+      lines,
     })
     router.push('/cart')
   }
 
   function formatTime(time: string) {
-    const [h, m] = time.split(':').map(Number)
+    const hhmm = time.includes('T') ? time.slice(11, 16) : time
+    const [h, m] = hhmm.split(':').map(Number)
     const ampm = h >= 12 ? 'pm' : 'am'
     const h12 = h % 12 || 12
     return `${h12}:${m.toString().padStart(2, '0')} ${ampm}`
@@ -174,7 +217,7 @@ export function BookingFlow({
             {timeSlotsForDate.map((slot) => (
               <button
                 key={slot.id}
-                onClick={() => setSelectedSlot(slot)}
+                onClick={() => handleSelectSlot(slot)}
                 className={cn(
                   'rounded-md px-4 py-2 text-sm font-semibold transition-colors',
                   selectedSlot?.id === slot.id
@@ -188,70 +231,96 @@ export function BookingFlow({
           </div>
         )}
 
-        {/* Subcategory tabs (if available) */}
-        {experience.subcategoryName && (
+        {/* Tipos de boleto */}
+        {catalog.length > 1 && (
           <div className="flex gap-2">
-            <button className="flex-1 py-3 text-xs font-semibold rounded-md bg-primary text-primary-foreground shadow-sm">
-              {experience.subcategoryName.toUpperCase()}
-            </button>
+            {catalog.map((t) => (
+              <button
+                key={t.id}
+                onClick={() => setActiveTypeId(t.id)}
+                className={cn(
+                  'flex-1 py-3 text-xs font-semibold rounded-md shadow-sm transition-colors',
+                  activeType?.id === t.id
+                    ? 'bg-primary text-primary-foreground'
+                    : 'border border-border text-muted-foreground'
+                )}
+              >
+                {t.name_es.toUpperCase()}
+              </button>
+            ))}
           </div>
         )}
+        {activeType?.description_es && (
+          <p className="text-xs text-muted-foreground -mt-3">{activeType.description_es}</p>
+        )}
 
-        {/* Ticket row */}
-        {selectedSlot && (
+        {/* Subcategorías */}
+        {selectedSlot && activeType && (
           <div className="flex flex-col gap-3">
-            {Array.from({ length: Math.min(experience.pricingType === 'per_person' ? 1 : 1, 1) }).map((_, i) => {
-              const price = selectedSlot.price_override ?? experience.priceAmount
+            {activeType.subcategories.map((sub) => {
+              const q = quantities[sub.id] ?? 0
+              const opt = optionBySub.get(sub.id)
+              const soldOut = (opt?.remaining ?? slotRemaining) === 0 || slotRemaining === 0
+              const ageHint =
+                sub.min_age != null || sub.max_age != null
+                  ? `${sub.min_age ?? 0}${sub.max_age != null ? `–${sub.max_age}` : '+'} años`
+                  : null
               const formatted = new Intl.NumberFormat('es-MX', {
                 style: 'currency',
                 currency: experience.priceCurrency,
                 minimumFractionDigits: 2,
-              }).format(price)
+              }).format(priceOf(sub.id))
 
               return (
                 <div
-                  key={i}
-                  className="flex items-center justify-between px-4 py-3 rounded-full border border-border shadow-sm bg-background"
+                  key={sub.id}
+                  className={cn(
+                    'flex items-center justify-between px-4 py-3 rounded-full border border-border shadow-sm bg-background',
+                    soldOut && 'opacity-50'
+                  )}
                 >
                   <div className="flex items-center gap-3">
                     <div className="bg-primary rounded-full h-6 w-6 flex items-center justify-center shrink-0">
                       <Info className="text-primary-foreground h-3.5 w-3.5" strokeWidth={3} />
                     </div>
                     <div className="flex flex-col">
-                      <span className="text-[10px] text-primary font-bold leading-tight">
-                        {experience.pricingType === 'per_person' ? 'Regular Ticket' : 'Group Ticket'}
-                      </span>
+                      <span className="text-[10px] text-primary font-bold leading-tight">{sub.name_es}</span>
                       <span className="text-[10px] text-muted-foreground font-medium leading-tight mb-0.5">
-                        {experience.subcategoryName || 'General'}
+                        {soldOut
+                          ? 'Agotado'
+                          : [ageHint, opt?.remaining != null ? `${opt.remaining} disponibles` : null]
+                              .filter(Boolean)
+                              .join(' · ') || activeType.name_es}
                       </span>
                       <span className="font-bold text-foreground text-sm">{formatted}</span>
                     </div>
                   </div>
 
-                  {experience.pricingType === 'per_person' ? (
-                    <div className="flex items-center gap-4 pr-1">
-                      <button
-                        onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                        className="p-1 active:scale-95 text-foreground"
-                      >
-                        <Minus className="h-5 w-5" strokeWidth={3} />
-                      </button>
-                      {quantity > 0 && (
-                        <span className="font-bold text-sm w-4 text-center">{quantity}</span>
-                      )}
-                      <button
-                        onClick={() => setQuantity((q) => Math.min(availableSpots, q + 1))}
-                        className="bg-primary text-primary-foreground rounded-full p-1.5 shadow-sm active:scale-95"
-                      >
-                        <Plus className="h-5 w-5" strokeWidth={3} />
-                      </button>
-                    </div>
-                  ) : (
-                    <span className="text-xs text-muted-foreground">x1</span>
-                  )}
+                  <div className="flex items-center gap-4 pr-1">
+                    <button
+                      onClick={() => changeQty(sub.id, -1)}
+                      disabled={q === 0}
+                      aria-label={`Quitar ${sub.name_es}`}
+                      className="p-1 active:scale-95 text-foreground disabled:opacity-30"
+                    >
+                      <Minus className="h-5 w-5" strokeWidth={3} />
+                    </button>
+                    <span className="font-bold text-sm w-4 text-center">{q}</span>
+                    <button
+                      onClick={() => changeQty(sub.id, 1)}
+                      disabled={soldOut || q >= maxFor(sub.id)}
+                      aria-label={`Agregar ${sub.name_es}`}
+                      className="bg-primary text-primary-foreground rounded-full p-1.5 shadow-sm active:scale-95 disabled:opacity-30"
+                    >
+                      <Plus className="h-5 w-5" strokeWidth={3} />
+                    </button>
+                  </div>
                 </div>
               )
             })}
+            <p className="text-[11px] text-muted-foreground text-center">
+              {slotRemaining} {slotRemaining === 1 ? 'lugar disponible' : 'lugares disponibles'} en este horario
+            </p>
           </div>
         )}
       </main>
@@ -265,10 +334,10 @@ export function BookingFlow({
           </div>
           <button
             onClick={handleContinue}
-            disabled={!selectedSlot}
+            disabled={!selectedSlot || totalQty === 0}
             className={cn(
               'flex items-center gap-1 text-primary-foreground rounded-xl px-5 py-2.5 text-sm font-semibold active:scale-95 transition-all',
-              selectedSlot ? 'bg-primary' : 'bg-muted text-muted-foreground'
+              selectedSlot && totalQty > 0 ? 'bg-primary' : 'bg-muted text-muted-foreground'
             )}
           >
             continue

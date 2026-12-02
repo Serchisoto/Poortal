@@ -4,6 +4,9 @@ import { revalidatePath } from 'next/cache'
 import { auth } from '@/lib/auth'
 import { headers } from 'next/headers'
 import prisma from '@/lib/prisma'
+import { releaseBookingItemInventory } from '@/lib/tickets'
+
+const OPEN_STATUSES = ['pending', 'confirmed'] as const
 
 export type BookingActionResult = { success?: string; error?: string }
 
@@ -79,16 +82,20 @@ export async function rejectBookingItemAction(
   const isOwner = await verifyBookingItemOwnership(bookingItemId, providerId)
   if (!isOwner) return { error: 'No tienes permiso para esta reserva.' }
 
-  await prisma.$transaction([
-    prisma.booking_items.update({
-      where: { id: bookingItemId },
+  const done = await prisma.$transaction(async (tx) => {
+    const updated = await tx.booking_items.updateMany({
+      where: { id: bookingItemId, status: { in: [...OPEN_STATUSES] } },
       data: { status: 'rejected', provider_message: message, responded_at: new Date() },
-    }),
-    prisma.tickets.updateMany({
+    })
+    if (updated.count !== 1) return false
+    await tx.tickets.updateMany({
       where: { booking_item_id: bookingItemId },
       data: { status: 'cancelled' },
-    }),
-  ])
+    })
+    await releaseBookingItemInventory(tx, bookingItemId)
+    return true
+  })
+  if (!done) return { error: 'La reserva ya no está activa.' }
 
   revalidatePath('/provider/bookings')
   return { success: 'Reserva rechazada.' }
@@ -118,16 +125,18 @@ export async function cancelBookingItemAction(
   })
   if (!item) return { error: 'Reserva no encontrada.' }
 
-  await prisma.$transaction([
-    prisma.booking_items.update({
-      where: { id: bookingItemId },
+  const done = await prisma.$transaction(async (tx) => {
+    const updated = await tx.booking_items.updateMany({
+      where: { id: bookingItemId, status: { in: [...OPEN_STATUSES] } },
       data: { status: 'cancelled', provider_message: reason, responded_at: new Date() },
-    }),
-    prisma.tickets.updateMany({
+    })
+    if (updated.count !== 1) return false
+    await tx.tickets.updateMany({
       where: { booking_item_id: bookingItemId },
       data: { status: 'cancelled' },
-    }),
-    prisma.cancellations.create({
+    })
+    await releaseBookingItemInventory(tx, bookingItemId)
+    await tx.cancellations.create({
       data: {
         booking_id: item.booking_id,
         booking_item_id: bookingItemId,
@@ -139,8 +148,10 @@ export async function cancelBookingItemAction(
         refund_percentage: 100,
         refund_amount: item.subtotal,
       },
-    }),
-  ])
+    })
+    return true
+  })
+  if (!done) return { error: 'La reserva ya no está activa.' }
 
   revalidatePath('/provider/bookings')
   revalidatePath('/provider/cancellations')

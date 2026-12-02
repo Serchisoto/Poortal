@@ -77,7 +77,11 @@ export const ModelName = {
   provider_profiles: 'provider_profiles',
   reviews: 'reviews',
   subcategories: 'subcategories',
-  tickets: 'tickets'
+  tickets: 'tickets',
+  ticket_types: 'ticket_types',
+  ticket_subcategories: 'ticket_subcategories',
+  slot_inventory: 'slot_inventory',
+  booking_item_lines: 'booking_item_lines'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -563,6 +567,68 @@ export const TicketsScalarFieldEnum = {
 } as const
 
 export type TicketsScalarFieldEnum = (typeof TicketsScalarFieldEnum)[keyof typeof TicketsScalarFieldEnum]
+
+
+export const Ticket_typesScalarFieldEnum = {
+  id: 'id',
+  experience_id: 'experience_id',
+  name_es: 'name_es',
+  name_en: 'name_en',
+  description_es: 'description_es',
+  description_en: 'description_en',
+  sort_order: 'sort_order',
+  is_active: 'is_active',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Ticket_typesScalarFieldEnum = (typeof Ticket_typesScalarFieldEnum)[keyof typeof Ticket_typesScalarFieldEnum]
+
+
+export const Ticket_subcategoriesScalarFieldEnum = {
+  id: 'id',
+  ticket_type_id: 'ticket_type_id',
+  name_es: 'name_es',
+  name_en: 'name_en',
+  base_price: 'base_price',
+  min_age: 'min_age',
+  max_age: 'max_age',
+  min_per_order: 'min_per_order',
+  max_per_order: 'max_per_order',
+  sort_order: 'sort_order',
+  is_active: 'is_active',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Ticket_subcategoriesScalarFieldEnum = (typeof Ticket_subcategoriesScalarFieldEnum)[keyof typeof Ticket_subcategoriesScalarFieldEnum]
+
+
+export const Slot_inventoryScalarFieldEnum = {
+  id: 'id',
+  availability_id: 'availability_id',
+  subcategory_id: 'subcategory_id',
+  stock: 'stock',
+  booked: 'booked',
+  price_override: 'price_override',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Slot_inventoryScalarFieldEnum = (typeof Slot_inventoryScalarFieldEnum)[keyof typeof Slot_inventoryScalarFieldEnum]
+
+
+export const Booking_item_linesScalarFieldEnum = {
+  id: 'id',
+  booking_item_id: 'booking_item_id',
+  subcategory_id: 'subcategory_id',
+  label: 'label',
+  quantity: 'quantity',
+  unit_price: 'unit_price',
+  created_at: 'created_at'
+} as const
+
+export type Booking_item_linesScalarFieldEnum = (typeof Booking_item_linesScalarFieldEnum)[keyof typeof Booking_item_linesScalarFieldEnum]
 
 
 export const SortOrder = {

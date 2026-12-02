@@ -423,7 +423,11 @@ export const ModelName = {
   provider_profiles: 'provider_profiles',
   reviews: 'reviews',
   subcategories: 'subcategories',
-  tickets: 'tickets'
+  tickets: 'tickets',
+  ticket_types: 'ticket_types',
+  ticket_subcategories: 'ticket_subcategories',
+  slot_inventory: 'slot_inventory',
+  booking_item_lines: 'booking_item_lines'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -439,7 +443,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "booking_items" | "bookings" | "cancellations" | "categories" | "collection_experiences" | "destination_categories" | "destination_collections" | "destination_info_categories" | "destination_info_items" | "destination_recommendations" | "destinations" | "experience_availability" | "experience_images" | "experiences" | "notifications" | "payments" | "platform_credits" | "profiles" | "provider_documents" | "provider_profiles" | "reviews" | "subcategories" | "tickets"
+    modelProps: "user" | "session" | "account" | "verification" | "booking_items" | "bookings" | "cancellations" | "categories" | "collection_experiences" | "destination_categories" | "destination_collections" | "destination_info_categories" | "destination_info_items" | "destination_recommendations" | "destinations" | "experience_availability" | "experience_images" | "experiences" | "notifications" | "payments" | "platform_credits" | "profiles" | "provider_documents" | "provider_profiles" | "reviews" | "subcategories" | "tickets" | "ticket_types" | "ticket_subcategories" | "slot_inventory" | "booking_item_lines"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2441,6 +2445,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ticket_types: {
+      payload: Prisma.$ticket_typesPayload<ExtArgs>
+      fields: Prisma.ticket_typesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ticket_typesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ticket_typesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ticket_typesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ticket_typesPayload>
+        }
+        findFirst: {
+          args: Prisma.ticket_typesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ticket_typesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ticket_typesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ticket_typesPayload>
+        }
+        findMany: {
+          args: Prisma.ticket_typesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ticket_typesPayload>[]
+        }
+        create: {
+          args: Prisma.ticket_typesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ticket_typesPayload>
+        }
+        createMany: {
+          args: Prisma.ticket_typesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ticket_typesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ticket_typesPayload>[]
+        }
+        delete: {
+          args: Prisma.ticket_typesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ticket_typesPayload>
+        }
+        update: {
+          args: Prisma.ticket_typesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ticket_typesPayload>
+        }
+        deleteMany: {
+          args: Prisma.ticket_typesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ticket_typesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ticket_typesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ticket_typesPayload>[]
+        }
+        upsert: {
+          args: Prisma.ticket_typesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ticket_typesPayload>
+        }
+        aggregate: {
+          args: Prisma.Ticket_typesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTicket_types>
+        }
+        groupBy: {
+          args: Prisma.ticket_typesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Ticket_typesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ticket_typesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Ticket_typesCountAggregateOutputType> | number
+        }
+      }
+    }
+    ticket_subcategories: {
+      payload: Prisma.$ticket_subcategoriesPayload<ExtArgs>
+      fields: Prisma.ticket_subcategoriesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ticket_subcategoriesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ticket_subcategoriesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ticket_subcategoriesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ticket_subcategoriesPayload>
+        }
+        findFirst: {
+          args: Prisma.ticket_subcategoriesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ticket_subcategoriesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ticket_subcategoriesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ticket_subcategoriesPayload>
+        }
+        findMany: {
+          args: Prisma.ticket_subcategoriesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ticket_subcategoriesPayload>[]
+        }
+        create: {
+          args: Prisma.ticket_subcategoriesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ticket_subcategoriesPayload>
+        }
+        createMany: {
+          args: Prisma.ticket_subcategoriesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ticket_subcategoriesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ticket_subcategoriesPayload>[]
+        }
+        delete: {
+          args: Prisma.ticket_subcategoriesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ticket_subcategoriesPayload>
+        }
+        update: {
+          args: Prisma.ticket_subcategoriesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ticket_subcategoriesPayload>
+        }
+        deleteMany: {
+          args: Prisma.ticket_subcategoriesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ticket_subcategoriesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ticket_subcategoriesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ticket_subcategoriesPayload>[]
+        }
+        upsert: {
+          args: Prisma.ticket_subcategoriesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ticket_subcategoriesPayload>
+        }
+        aggregate: {
+          args: Prisma.Ticket_subcategoriesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTicket_subcategories>
+        }
+        groupBy: {
+          args: Prisma.ticket_subcategoriesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Ticket_subcategoriesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ticket_subcategoriesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Ticket_subcategoriesCountAggregateOutputType> | number
+        }
+      }
+    }
+    slot_inventory: {
+      payload: Prisma.$slot_inventoryPayload<ExtArgs>
+      fields: Prisma.slot_inventoryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.slot_inventoryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$slot_inventoryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.slot_inventoryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$slot_inventoryPayload>
+        }
+        findFirst: {
+          args: Prisma.slot_inventoryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$slot_inventoryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.slot_inventoryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$slot_inventoryPayload>
+        }
+        findMany: {
+          args: Prisma.slot_inventoryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$slot_inventoryPayload>[]
+        }
+        create: {
+          args: Prisma.slot_inventoryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$slot_inventoryPayload>
+        }
+        createMany: {
+          args: Prisma.slot_inventoryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.slot_inventoryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$slot_inventoryPayload>[]
+        }
+        delete: {
+          args: Prisma.slot_inventoryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$slot_inventoryPayload>
+        }
+        update: {
+          args: Prisma.slot_inventoryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$slot_inventoryPayload>
+        }
+        deleteMany: {
+          args: Prisma.slot_inventoryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.slot_inventoryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.slot_inventoryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$slot_inventoryPayload>[]
+        }
+        upsert: {
+          args: Prisma.slot_inventoryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$slot_inventoryPayload>
+        }
+        aggregate: {
+          args: Prisma.Slot_inventoryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSlot_inventory>
+        }
+        groupBy: {
+          args: Prisma.slot_inventoryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Slot_inventoryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.slot_inventoryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Slot_inventoryCountAggregateOutputType> | number
+        }
+      }
+    }
+    booking_item_lines: {
+      payload: Prisma.$booking_item_linesPayload<ExtArgs>
+      fields: Prisma.booking_item_linesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.booking_item_linesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$booking_item_linesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.booking_item_linesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$booking_item_linesPayload>
+        }
+        findFirst: {
+          args: Prisma.booking_item_linesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$booking_item_linesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.booking_item_linesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$booking_item_linesPayload>
+        }
+        findMany: {
+          args: Prisma.booking_item_linesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$booking_item_linesPayload>[]
+        }
+        create: {
+          args: Prisma.booking_item_linesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$booking_item_linesPayload>
+        }
+        createMany: {
+          args: Prisma.booking_item_linesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.booking_item_linesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$booking_item_linesPayload>[]
+        }
+        delete: {
+          args: Prisma.booking_item_linesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$booking_item_linesPayload>
+        }
+        update: {
+          args: Prisma.booking_item_linesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$booking_item_linesPayload>
+        }
+        deleteMany: {
+          args: Prisma.booking_item_linesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.booking_item_linesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.booking_item_linesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$booking_item_linesPayload>[]
+        }
+        upsert: {
+          args: Prisma.booking_item_linesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$booking_item_linesPayload>
+        }
+        aggregate: {
+          args: Prisma.Booking_item_linesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBooking_item_lines>
+        }
+        groupBy: {
+          args: Prisma.booking_item_linesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Booking_item_linesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.booking_item_linesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Booking_item_linesCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2947,6 +3247,68 @@ export const TicketsScalarFieldEnum = {
 } as const
 
 export type TicketsScalarFieldEnum = (typeof TicketsScalarFieldEnum)[keyof typeof TicketsScalarFieldEnum]
+
+
+export const Ticket_typesScalarFieldEnum = {
+  id: 'id',
+  experience_id: 'experience_id',
+  name_es: 'name_es',
+  name_en: 'name_en',
+  description_es: 'description_es',
+  description_en: 'description_en',
+  sort_order: 'sort_order',
+  is_active: 'is_active',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Ticket_typesScalarFieldEnum = (typeof Ticket_typesScalarFieldEnum)[keyof typeof Ticket_typesScalarFieldEnum]
+
+
+export const Ticket_subcategoriesScalarFieldEnum = {
+  id: 'id',
+  ticket_type_id: 'ticket_type_id',
+  name_es: 'name_es',
+  name_en: 'name_en',
+  base_price: 'base_price',
+  min_age: 'min_age',
+  max_age: 'max_age',
+  min_per_order: 'min_per_order',
+  max_per_order: 'max_per_order',
+  sort_order: 'sort_order',
+  is_active: 'is_active',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Ticket_subcategoriesScalarFieldEnum = (typeof Ticket_subcategoriesScalarFieldEnum)[keyof typeof Ticket_subcategoriesScalarFieldEnum]
+
+
+export const Slot_inventoryScalarFieldEnum = {
+  id: 'id',
+  availability_id: 'availability_id',
+  subcategory_id: 'subcategory_id',
+  stock: 'stock',
+  booked: 'booked',
+  price_override: 'price_override',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Slot_inventoryScalarFieldEnum = (typeof Slot_inventoryScalarFieldEnum)[keyof typeof Slot_inventoryScalarFieldEnum]
+
+
+export const Booking_item_linesScalarFieldEnum = {
+  id: 'id',
+  booking_item_id: 'booking_item_id',
+  subcategory_id: 'subcategory_id',
+  label: 'label',
+  quantity: 'quantity',
+  unit_price: 'unit_price',
+  created_at: 'created_at'
+} as const
+
+export type Booking_item_linesScalarFieldEnum = (typeof Booking_item_linesScalarFieldEnum)[keyof typeof Booking_item_linesScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -3467,6 +3829,10 @@ export type GlobalOmitConfig = {
   reviews?: Prisma.reviewsOmit
   subcategories?: Prisma.subcategoriesOmit
   tickets?: Prisma.ticketsOmit
+  ticket_types?: Prisma.ticket_typesOmit
+  ticket_subcategories?: Prisma.ticket_subcategoriesOmit
+  slot_inventory?: Prisma.slot_inventoryOmit
+  booking_item_lines?: Prisma.booking_item_linesOmit
 }
 
 /* Types for Logging */

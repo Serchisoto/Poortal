@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import { getExperienceById, getExperienceAvailability } from '@/queries/experiences'
 import { BookingFlow } from './booking-flow'
+import { getTicketCatalog } from '@/lib/tickets'
 
 export default async function ExperienceBookPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -8,7 +9,10 @@ export default async function ExperienceBookPage({ params }: { params: Promise<{
 
   if (!experience || experience.status !== 'active') notFound()
 
-  const availability = await getExperienceAvailability(id)
+  const [availability, catalog] = await Promise.all([
+    getExperienceAvailability(id),
+    getTicketCatalog(id),
+  ])
 
   return (
     <BookingFlow
@@ -30,6 +34,7 @@ export default async function ExperienceBookPage({ params }: { params: Promise<{
         subcategoryName: experience.subcategories?.name || null,
       }}
       availability={availability}
+      catalog={catalog}
     />
   )
 }

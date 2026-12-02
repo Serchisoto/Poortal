@@ -1,6 +1,9 @@
 'use client'
 
-import { useActionState, useState } from 'react'
+import { useActionState, useState, useTransition } from 'react'
+import { useRouter } from 'next/navigation'
+import { toast } from 'sonner'
+import { setSlotInventoryAction } from '@/actions/ticket-types'
 import {
   addAvailabilityAction,
   addRecurringAvailabilityAction,
@@ -17,7 +20,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
-import { Calendar, Clock, Plus, Repeat } from 'lucide-react'
+import { Calendar, ChevronDown, Clock, Plus, Repeat, Ticket } from 'lucide-react'
 
 interface AvailabilitySlot {
   id: string
@@ -26,13 +29,116 @@ interface AvailabilitySlot {
   end_time: string | null
   total_spots: number
   booked_spots: number
-  price_override: number | null
   is_blocked: boolean
+  inventory: { subcategoryId: string; stock: number | null; booked: number; priceOverride: number | null }[]
+}
+
+export interface InventorySubcategory {
+  id: string
+  label: string
+  basePrice: number
 }
 
 interface AvailabilityManagerProps {
   experienceId: string
   availability: AvailabilitySlot[]
+  subcategories: InventorySubcategory[]
+}
+
+/** Stock y precio opcional por boleto (inputs inv_stock_<id> / inv_price_<id>). */
+function InventoryFields({ subcategories }: { subcategories: InventorySubcategory[] }) {
+  if (subcategories.length === 0) return null
+  return (
+    <div className="space-y-2">
+      <Label>Por boleto (opcional)</Label>
+      <p className="text-xs text-muted-foreground">
+        Vacío = sin límite propio (solo el cupo total) y precio base.
+      </p>
+      <div className="space-y-2">
+        {subcategories.map((s) => (
+          <div key={s.id} className="grid grid-cols-[1fr_6rem_7rem] items-center gap-2 text-sm">
+            <span className="truncate">{s.label}</span>
+            <Input name={`inv_stock_${s.id}`} type="number" min={0} placeholder="Stock" aria-label={`Stock ${s.label}`} />
+            <Input
+              name={`inv_price_${s.id}`}
+              type="number"
+              min={0}
+              step="0.01"
+              placeholder={`$${s.basePrice}`}
+              aria-label={`Precio ${s.label}`}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function SlotInventoryEditor({
+  slot,
+  subcategories,
+}: {
+  slot: AvailabilitySlot
+  subcategories: InventorySubcategory[]
+}) {
+  const router = useRouter()
+  const [pending, startTransition] = useTransition()
+  const byId = new Map(slot.inventory.map((i) => [i.subcategoryId, i]))
+  const [values, setValues] = useState(() =>
+    Object.fromEntries(
+      subcategories.map((s) => {
+        const i = byId.get(s.id)
+        return [s.id, { stock: i?.stock?.toString() ?? '', price: i?.priceOverride?.toString() ?? '' }]
+      })
+    )
+  )
+
+  function save() {
+    const entries = subcategories.map((s) => ({
+      subcategoryId: s.id,
+      stock: values[s.id].stock === '' ? null : Number(values[s.id].stock),
+      priceOverride: values[s.id].price === '' ? null : Number(values[s.id].price),
+    }))
+    startTransition(async () => {
+      const r = await setSlotInventoryAction(slot.id, entries)
+      if (r.error) toast.error(r.error)
+      else {
+        toast.success(r.success ?? 'Guardado')
+        router.refresh()
+      }
+    })
+  }
+
+  return (
+    <div className="space-y-2 border-t bg-muted/30 p-3">
+      {subcategories.map((s) => (
+        <div key={s.id} className="grid grid-cols-[1fr_5rem_6rem_7rem] items-center gap-2 text-sm">
+          <span className="truncate">{s.label}</span>
+          <span className="text-xs text-muted-foreground">{byId.get(s.id)?.booked ?? 0} vendidos</span>
+          <Input
+            type="number"
+            min={0}
+            placeholder="Stock"
+            aria-label={`Stock ${s.label}`}
+            value={values[s.id].stock}
+            onChange={(e) => setValues((v) => ({ ...v, [s.id]: { ...v[s.id], stock: e.target.value } }))}
+          />
+          <Input
+            type="number"
+            min={0}
+            step="0.01"
+            placeholder={`$${s.basePrice}`}
+            aria-label={`Precio ${s.label}`}
+            value={values[s.id].price}
+            onChange={(e) => setValues((v) => ({ ...v, [s.id]: { ...v[s.id], price: e.target.value } }))}
+          />
+        </div>
+      ))}
+      <Button size="sm" onClick={save} disabled={pending}>
+        {pending ? 'Guardando...' : 'Guardar boletos de este horario'}
+      </Button>
+    </div>
+  )
 }
 
 const WEEKDAYS = [
@@ -104,7 +210,8 @@ function WeekdayPicker({
   )
 }
 
-export function AvailabilityManager({ experienceId, availability }: AvailabilityManagerProps) {
+export function AvailabilityManager({ experienceId, availability, subcategories }: AvailabilityManagerProps) {
+  const [openSlot, setOpenSlot] = useState<string | null>(null)
   const [mode, setMode] = useState<'single' | 'recurring'>('single')
   const [selectedDays, setSelectedDays] = useState<number[]>([1, 2, 3, 4, 5])
 
@@ -142,29 +249,35 @@ export function AvailabilityManager({ experienceId, availability }: Availability
           <div className="space-y-2">
             <h4 className="text-sm font-medium">Fechas programadas</h4>
             {availability.map((slot) => (
-              <div
-                key={slot.id}
-                className="flex items-center justify-between rounded-md border p-3 text-sm"
-              >
-                <div className="flex items-center gap-3">
-                  <Calendar className="h-4 w-4 text-muted-foreground" />
-                  <span className="font-medium">{formatDate(slot.date)}</span>
-                  <span className="flex items-center gap-1 text-muted-foreground">
-                    <Clock className="h-3.5 w-3.5" />
-                    {slot.start_time.slice(0, 5)}
-                    {slot.end_time && ` - ${slot.end_time.slice(0, 5)}`}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Badge variant={slot.booked_spots > 0 ? 'default' : 'secondary'}>
-                    {slot.booked_spots}/{slot.total_spots} reservados
-                  </Badge>
-                  {slot.price_override && (
-                    <Badge variant="outline">
-                      ${Number(slot.price_override).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+              <div key={slot.id} className="rounded-md border text-sm">
+                <div className="flex items-center justify-between p-3">
+                  <div className="flex items-center gap-3">
+                    <Calendar className="h-4 w-4 text-muted-foreground" />
+                    <span className="font-medium">{formatDate(slot.date)}</span>
+                    <span className="flex items-center gap-1 text-muted-foreground">
+                      <Clock className="h-3.5 w-3.5" />
+                      {slot.start_time.slice(0, 5)}
+                      {slot.end_time && ` - ${slot.end_time.slice(0, 5)}`}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Badge variant={slot.booked_spots > 0 ? 'default' : 'secondary'}>
+                      {slot.booked_spots}/{slot.total_spots} reservados
                     </Badge>
-                  )}
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => setOpenSlot(openSlot === slot.id ? null : slot.id)}
+                      aria-expanded={openSlot === slot.id}
+                    >
+                      <Ticket className="mr-1 h-3.5 w-3.5" />
+                      Boletos
+                      <ChevronDown className="ml-1 h-3.5 w-3.5" />
+                    </Button>
+                  </div>
                 </div>
+                {openSlot === slot.id && <SlotInventoryEditor slot={slot} subcategories={subcategories} />}
               </div>
             ))}
           </div>
@@ -232,13 +345,13 @@ export function AvailabilityManager({ experienceId, availability }: Availability
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="avail_end">Hora fin</Label>
                 <Input id="avail_end" name="end_time" type="time" />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="avail_spots">Lugares *</Label>
+                <Label htmlFor="avail_spots">Cupo total del horario *</Label>
                 <Input
                   id="avail_spots"
                   name="total_spots"
@@ -248,17 +361,9 @@ export function AvailabilityManager({ experienceId, availability }: Availability
                   required
                 />
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="avail_price">Precio especial</Label>
-                <Input
-                  id="avail_price"
-                  name="price_override"
-                  type="number"
-                  step="0.01"
-                  placeholder="Vacío = precio base"
-                />
-              </div>
             </div>
+
+            <InventoryFields subcategories={subcategories} />
 
             <Button type="submit" size="sm" disabled={singlePending}>
               {singlePending ? 'Agregando...' : 'Agregar Fecha'}
@@ -326,7 +431,7 @@ export function AvailabilityManager({ experienceId, availability }: Availability
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="rec_spots">Lugares por sesión *</Label>
+                <Label htmlFor="rec_spots">Cupo total por horario *</Label>
                 <Input
                   id="rec_spots"
                   name="total_spots"
@@ -336,17 +441,9 @@ export function AvailabilityManager({ experienceId, availability }: Availability
                   required
                 />
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="rec_price">Precio especial</Label>
-                <Input
-                  id="rec_price"
-                  name="price_override"
-                  type="number"
-                  step="0.01"
-                  placeholder="Vacío = precio base"
-                />
-              </div>
             </div>
+
+            <InventoryFields subcategories={subcategories} />
 
             <Button type="submit" size="sm" disabled={recurringPending || selectedDays.length === 0}>
               {recurringPending ? 'Generando fechas...' : 'Agregar fechas recurrentes'}

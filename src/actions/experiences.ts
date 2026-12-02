@@ -5,6 +5,7 @@ import { auth } from '@/lib/auth'
 import { headers } from 'next/headers'
 import prisma from '@/lib/prisma'
 import { experienceSchema, availabilitySchema } from '@/lib/validations/experience'
+import { ensureDefaultTicketType, syncExperienceFromPrice } from '@/lib/tickets'
 
 export type ExperienceActionState = {
   error?: string
@@ -92,6 +93,8 @@ export async function createExperienceAction(
     select: { id: true },
   })
 
+  await ensureDefaultTicketType(experience.id)
+
   redirect(`/provider/experiences/${experience.id}/edit`)
 }
 
@@ -163,12 +166,52 @@ export async function updateExperienceAction(
     },
   })
 
+  // Precio del formulario: si solo hay un boleto, es su precio base; si hay varios,
+  // el precio "desde" se deriva de los boletos.
+  await ensureDefaultTicketType(experienceId)
+  const subs = await prisma.ticket_subcategories.findMany({
+    where: { is_active: true, ticket_types: { experience_id: experienceId, is_active: true } },
+    select: { id: true },
+  })
+  if (subs.length === 1) {
+    await prisma.ticket_subcategories.update({
+      where: { id: subs[0].id },
+      data: { base_price: parsed.data.price_amount, updated_at: new Date() },
+    })
+  } else {
+    await syncExperienceFromPrice(experienceId)
+  }
+
   return { success: 'Experiencia actualizada correctamente.', experienceId }
 }
 
 function parseTimeToDate(timeStr: string): Date {
   const [h, m] = timeStr.split(':').map(Number)
   return new Date(Date.UTC(1970, 0, 1, h, m, 0))
+}
+
+/** Stock/precio por subcategoría desde campos inv_stock_<id> / inv_price_<id>. */
+async function parseInventoryFields(formData: FormData, experienceId: string) {
+  const subs = await prisma.ticket_subcategories.findMany({
+    where: { is_active: true, ticket_types: { experience_id: experienceId, is_active: true } },
+    select: { id: true },
+  })
+  const out: { subcategory_id: string; stock: number | null; price_override: number | null }[] = []
+  for (const { id } of subs) {
+    const stockRaw = (formData.get(`inv_stock_${id}`) as string | null)?.trim() ?? ''
+    const priceRaw = (formData.get(`inv_price_${id}`) as string | null)?.trim() ?? ''
+    const stock = stockRaw === '' ? null : parseInt(stockRaw, 10)
+    const price = priceRaw === '' ? null : parseFloat(priceRaw)
+    if ((stock != null && (isNaN(stock) || stock < 0)) || (price != null && (isNaN(price) || price < 0))) {
+      return { error: 'Revisa el stock y precio por boleto.' as const }
+    }
+    if (stock != null || price != null) out.push({ subcategory_id: id, stock, price_override: price })
+  }
+  return { entries: out }
+}
+
+async function providerOwnsExperience(providerId: string, experienceId: string) {
+  return (await prisma.experiences.count({ where: { id: experienceId, provider_id: providerId } })) === 1
 }
 
 export async function addAvailabilityAction(
@@ -190,6 +233,10 @@ export async function addAvailabilityAction(
 
   const provider = await getCurrentProvider()
   if (!provider) return { error: 'Debes iniciar sesion y tener un perfil de proveedor.' }
+  if (!(await providerOwnsExperience(provider.id, experienceId))) return { error: 'No autorizado.' }
+
+  const inv = await parseInventoryFields(formData, experienceId)
+  if ('error' in inv) return { error: inv.error }
 
   await prisma.experience_availability.create({
     data: {
@@ -198,7 +245,7 @@ export async function addAvailabilityAction(
       start_time: parseTimeToDate(parsed.data.start_time),
       end_time: parsed.data.end_time ? parseTimeToDate(parsed.data.end_time) : null,
       total_spots: parsed.data.total_spots,
-      price_override: parsed.data.price_override || null,
+      slot_inventory: inv.entries.length ? { create: inv.entries } : undefined,
     },
   })
 
@@ -208,6 +255,7 @@ export async function addAvailabilityAction(
 export async function submitExperienceForReviewAction(experienceId: string): Promise<ExperienceActionState> {
   const provider = await getCurrentProvider()
   if (!provider) return { error: 'Debes iniciar sesion.' }
+  if (!(await providerOwnsExperience(provider.id, experienceId))) return { error: 'No autorizado.' }
 
   await prisma.experiences.update({
     where: { id: experienceId },
@@ -228,7 +276,6 @@ export async function addRecurringAvailabilityAction(
   const startTime = formData.get('start_time') as string
   const endTime = (formData.get('end_time') as string) || null
   const totalSpotsRaw = formData.get('total_spots') as string
-  const priceOverrideRaw = formData.get('price_override') as string
 
   if (!experienceId || !dateFrom || !dateTo || !weekdays.length || !startTime || !totalSpotsRaw) {
     return { error: 'Completa todos los campos requeridos.' }
@@ -239,10 +286,12 @@ export async function addRecurringAvailabilityAction(
     return { error: 'Los lugares disponibles deben ser al menos 1.' }
   }
 
-  const priceOverride = priceOverrideRaw ? parseFloat(priceOverrideRaw) : null
-
   const provider = await getCurrentProvider()
   if (!provider) return { error: 'Debes iniciar sesion.' }
+  if (!(await providerOwnsExperience(provider.id, experienceId))) return { error: 'No autorizado.' }
+
+  const inv = await parseInventoryFields(formData, experienceId)
+  if ('error' in inv) return { error: inv.error }
 
   const dates: string[] = []
   const current = new Date(dateFrom + 'T12:00:00')
@@ -266,16 +315,20 @@ export async function addRecurringAvailabilityAction(
     return { error: 'El rango genera demasiadas fechas. Reduce el periodo o los dias.' }
   }
 
-  await prisma.experience_availability.createMany({
-    data: dates.map((date) => ({
-      experience_id: experienceId,
-      date: new Date(date + 'T12:00:00'),
-      start_time: parseTimeToDate(startTime),
-      end_time: endTime ? parseTimeToDate(endTime) : null,
-      total_spots: totalSpots,
-      price_override: priceOverride,
-    })),
-  })
+  await prisma.$transaction(
+    dates.map((date) =>
+      prisma.experience_availability.create({
+        data: {
+          experience_id: experienceId,
+          date: new Date(date + 'T12:00:00'),
+          start_time: parseTimeToDate(startTime),
+          end_time: endTime ? parseTimeToDate(endTime) : null,
+          total_spots: totalSpots,
+          slot_inventory: inv.entries.length ? { create: inv.entries } : undefined,
+        },
+      })
+    )
+  )
 
   return { success: `${dates.length} fechas agregadas correctamente.`, experienceId }
 }

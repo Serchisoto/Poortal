@@ -29,6 +29,14 @@ node scripts/seed-provider-account.mjs  # crea un proveedor
 node scripts/seed-experience.mjs        # crea experiencias
 ```
 
+### Migraciones de datos
+
+El schema se sincroniza con `pnpm db:push`. Los cambios que necesitan backfill traen un SQL idempotente en `prisma/sql/`; aplícalo una vez por ambiente **antes** de desplegar el código:
+
+```bash
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -1 -f prisma/sql/2026-12-f1-ticket-types.sql
+```
+
 ## Scripts
 
 | Script | Qué hace |

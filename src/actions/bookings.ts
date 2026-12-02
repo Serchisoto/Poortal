@@ -4,6 +4,14 @@ import { auth } from '@/lib/auth'
 import { headers, cookies } from 'next/headers'
 import prisma from '@/lib/prisma'
 import { sendBookingConfirmation } from '@/lib/email'
+import {
+  ensureDefaultTicketType,
+  getTicketCatalog,
+  InventoryError,
+  reserveSlotLines,
+  type PricedLine,
+  type TicketLineInput,
+} from '@/lib/tickets'
 
 interface CartItem {
   experienceId: string
@@ -15,6 +23,8 @@ interface CartItem {
   serviceDate: string
   serviceTime: string | null
   pricingType: 'per_person' | 'per_group' | 'flat_rate'
+  /** Desglose por subcategoría. Si falta, `quantity` va a la subcategoría por defecto. */
+  lines?: TicketLineInput[]
 }
 
 interface CreateBookingInput {
@@ -36,9 +46,10 @@ export async function createBookingFromCart({ items, guestEmail, guestName }: Cr
 
   const experienceIds = items.map((i) => i.experienceId)
   const existingExperiences = await prisma.experiences.findMany({
-    where: { id: { in: experienceIds } },
-    select: { id: true },
+    where: { id: { in: experienceIds }, status: 'active' },
+    select: { id: true, provider_id: true, price_currency: true },
   })
+  const expById = new Map(existingExperiences.map((e) => [e.id, e]))
   const foundIds = new Set(existingExperiences.map((e) => e.id))
   const missing = experienceIds.filter((id) => !foundIds.has(id))
   if (missing.length > 0) return { error: 'invalid_experiences' as const }
@@ -78,72 +89,103 @@ export async function createBookingFromCart({ items, guestEmail, guestName }: Cr
     }
   }
 
-  const subtotal = items.reduce((acc, item) => {
-    const lineTotal = item.pricingType === 'per_person' ? item.unitPrice * item.quantity : item.unitPrice
-    return acc + lineTotal
-  }, 0)
-  const iva = subtotal * 0.16
-  const total = subtotal + iva
+  // Líneas por ítem: si el cliente no manda desglose (flujos legacy), la cantidad
+  // va a la primera subcategoría activa. Los precios SIEMPRE salen de la BD.
+  const resolvedLines: TicketLineInput[][] = []
+  for (const item of items) {
+    if (item.lines && item.lines.length > 0) {
+      resolvedLines.push(item.lines)
+      continue
+    }
+    await ensureDefaultTicketType(item.experienceId)
+    const catalog = await getTicketCatalog(item.experienceId)
+    const first = catalog[0]?.subcategories[0]
+    if (!first) return { error: 'invalid_experiences' as const }
+    resolvedLines.push([{ subcategoryId: first.id, quantity: Math.max(1, item.quantity) }])
+  }
 
   const bookingNumber = `POORTAL-${crypto.randomUUID().substring(0, 8).toUpperCase()}`
   const guestToken = crypto.randomUUID()
 
-  // Auto-confirm — no payment gateway yet, so we immediately move to confirmed
-  const booking = await prisma.bookings.create({
-    data: {
-      booking_number: bookingNumber,
-      user_id: profileId,
-      guest_email: session?.user ? null : guestEmail?.trim().toLowerCase(),
-      guest_token: guestToken,
-      status: 'confirmed',
-      total_amount: total,
-      platform_fee: subtotal * 0.15,
-      currency: items[0].currency,
-    },
-    select: { id: true },
-  })
+  let total = 0
+  let firstQuantity = 0
+  let booking: { id: string }
+  try {
+    booking = await prisma.$transaction(async (tx) => {
+      const priced: { item: CartItem; lines: PricedLine[]; quantity: number; subtotal: number }[] = []
+      for (let i = 0; i < items.length; i++) {
+        const r = await reserveSlotLines(tx, {
+          experienceId: items[i].experienceId,
+          availabilityId: items[i].availabilityId,
+          lines: resolvedLines[i],
+        })
+        priced.push({ item: items[i], ...r })
+      }
 
-  for (const item of items) {
-    const lineTotal = item.pricingType === 'per_person' ? item.unitPrice * item.quantity : item.unitPrice
+      const subtotal = priced.reduce((acc, p) => acc + p.subtotal, 0)
+      const iva = subtotal * 0.16
+      total = subtotal + iva
+      firstQuantity = priced[0].quantity
 
-    const bookingItem = await prisma.booking_items.create({
-      data: {
-        booking_id: booking.id,
-        experience_id: item.experienceId,
-        availability_id: item.availabilityId,
-        provider_id: item.providerId,
-        status: 'confirmed',
-        quantity: item.quantity,
-        unit_price: item.unitPrice,
-        subtotal: lineTotal,
-        service_date: new Date(item.serviceDate),
-        service_time: parseServiceTime(item.serviceTime),
-      },
-      select: { id: true },
+      // Auto-confirm — sin pasarela de pago todavía (F2: Stripe)
+      const created = await tx.bookings.create({
+        data: {
+          booking_number: bookingNumber,
+          user_id: profileId,
+          guest_email: session?.user ? null : guestEmail?.trim().toLowerCase(),
+          guest_token: guestToken,
+          status: 'confirmed',
+          total_amount: total,
+          platform_fee: subtotal * 0.15,
+          currency: expById.get(items[0].experienceId)!.price_currency,
+        },
+        select: { id: true },
+      })
+
+      for (const p of priced) {
+        const bookingItem = await tx.booking_items.create({
+          data: {
+            booking_id: created.id,
+            experience_id: p.item.experienceId,
+            availability_id: p.item.availabilityId,
+            provider_id: expById.get(p.item.experienceId)!.provider_id,
+            status: 'confirmed',
+            quantity: p.quantity,
+            unit_price: p.quantity > 0 ? p.subtotal / p.quantity : 0,
+            subtotal: p.subtotal,
+            service_date: new Date(p.item.serviceDate),
+            service_time: parseServiceTime(p.item.serviceTime),
+            booking_item_lines: {
+              create: p.lines.map((l) => ({
+                subcategory_id: l.subcategoryId,
+                label: l.label,
+                quantity: l.quantity,
+                unit_price: l.unitPrice,
+              })),
+            },
+          },
+          select: { id: true },
+        })
+
+        await tx.tickets.create({
+          data: {
+            booking_item_id: bookingItem.id,
+            user_id: profileId,
+            experience_id: p.item.experienceId,
+            provider_id: expById.get(p.item.experienceId)!.provider_id,
+            qr_code: crypto.randomUUID(),
+            status: 'active',
+            service_date: new Date(p.item.serviceDate),
+            service_time: parseServiceTime(p.item.serviceTime),
+            quantity: p.quantity,
+          },
+        })
+      }
+      return created
     })
-
-    await prisma.tickets.create({
-      data: {
-        booking_item_id: bookingItem.id,
-        user_id: profileId,
-        experience_id: item.experienceId,
-        provider_id: item.providerId,
-        qr_code: crypto.randomUUID(),
-        status: 'active',
-        service_date: new Date(item.serviceDate),
-        service_time: parseServiceTime(item.serviceTime),
-        quantity: item.quantity,
-      },
-    })
-
-    // Decrement available spots in the slot (raw — Prisma stale model)
-    if (item.availabilityId) {
-      await prisma.$executeRaw`
-        UPDATE experience_availability
-        SET booked_spots = booked_spots + ${item.quantity}
-        WHERE id = ${item.availabilityId}::uuid
-      `
-    }
+  } catch (err) {
+    if (err instanceof InventoryError) return { error: err.code }
+    throw err
   }
 
   if (!session?.user) {
@@ -176,7 +218,7 @@ export async function createBookingFromCart({ items, guestEmail, guestName }: Cr
       experienceTitle: firstExp?.title ?? 'tu experiencia',
       serviceDate: items[0].serviceDate,
       serviceTime: items[0].serviceTime,
-      people: items[0].quantity,
+      people: firstQuantity,
       totalAmount: total,
       currency: items[0].currency,
     })

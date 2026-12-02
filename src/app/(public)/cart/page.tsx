@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ChevronLeft, Percent, X, Loader2, Mail } from 'lucide-react'
 import Image from 'next/image'
-import { useCartStore } from '@/stores/cart-store'
+import { useCartStore, cartItemTotal } from '@/stores/cart-store'
 import { createBookingFromCart } from '@/actions/bookings'
 import { useSession } from '@/lib/auth-client'
 
@@ -16,7 +16,8 @@ function formatDate(dateStr: string) {
 }
 
 function formatTime(time: string) {
-  const [h, m] = time.split(':').map(Number)
+  const hhmm = time.includes('T') ? time.slice(11, 16) : time
+    const [h, m] = hhmm.split(':').map(Number)
   const ampm = h >= 12 ? 'pm' : 'am'
   const h12 = h % 12 || 12
   return `${h12}:${m.toString().padStart(2, '0')} ${ampm}`
@@ -51,6 +52,7 @@ export default function CartPage() {
         serviceDate: item.serviceDate,
         serviceTime: item.serviceTime,
         pricingType: item.pricingType,
+        lines: item.lines?.map((l) => ({ subcategoryId: l.subcategoryId, quantity: l.quantity })),
       })),
       guestEmail: email,
       guestName: name,
@@ -62,6 +64,10 @@ export default function CartPage() {
       if (result.error === 'invalid_experiences') {
         clearCart()
         setErrorMsg('Algunas experiencias ya no están disponibles. Tu carrito fue vaciado.')
+      } else if (result.error === 'sold_out' || result.error === 'slot_unavailable') {
+        setErrorMsg('Ya no hay lugares suficientes en uno de los horarios. Ajusta tu carrito.')
+      } else if (result.error === 'order_limits' || result.error === 'invalid_lines') {
+        setErrorMsg('La selección de boletos no es válida. Revisa las cantidades.')
       } else {
         setErrorMsg('Hubo un error al procesar tu reserva. Intenta de nuevo.')
       }
@@ -106,11 +112,7 @@ export default function CartPage() {
       minimumFractionDigits: 2,
     }).format(amount)
 
-  const subtotal = items.reduce((acc, item) => {
-    const itemTotal =
-      item.pricingType === 'per_person' ? item.unitPrice * item.quantity : item.unitPrice
-    return acc + itemTotal
-  }, 0)
+  const subtotal = items.reduce((acc, item) => acc + cartItemTotal(item), 0)
 
   const iva = subtotal * 0.16
   const total = subtotal + iva
@@ -146,10 +148,7 @@ export default function CartPage() {
             {/* Left col: Cart Items */}
             <div className="flex flex-col gap-4 md:flex-1">
               {items.map((item) => {
-                const itemTotal =
-                  item.pricingType === 'per_person'
-                    ? item.unitPrice * item.quantity
-                    : item.unitPrice
+                const itemTotal = cartItemTotal(item)
 
                 return (
                   <div
@@ -193,7 +192,16 @@ export default function CartPage() {
                             <span className="text-xs text-slate-700 flex-1">{formatTime(item.serviceTime)}</span>
                           </div>
                         )}
-                        {item.pricingType === 'per_person' && (
+                        {item.lines && item.lines.length > 0 ? (
+                          item.lines.map((l) => (
+                            <div key={l.subcategoryId} className="flex items-center w-[90%] gap-2">
+                              <span className="text-xs font-bold text-slate-900 w-12 shrink-0">Qty</span>
+                              <span className="text-xs text-slate-700 flex-1">
+                                {l.label} × {l.quantity}
+                              </span>
+                            </div>
+                          ))
+                        ) : item.pricingType === 'per_person' && (
                           <div className="flex items-center w-[90%] gap-2">
                             <span className="text-xs font-bold text-slate-900 w-12 shrink-0">Qty</span>
                             <span className="text-xs text-slate-700 flex-1">× {item.quantity}</span>
