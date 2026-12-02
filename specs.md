@@ -365,7 +365,7 @@ Nuevas: `CRON_SECRET`, `QR_SIGNING_SECRET`, `STRIPE_CONNECT_WEBHOOK_SECRET`, `SE
 | Fase | Contenido | Dependencias |
 |------|-----------|--------------|
 | **F0 — Higiene** | README con setup, `.env.example`, quitar `.DS_Store` y `Landing`, CI (lint + typecheck), seeds | — |
-| **F1 — Boletos jerárquicos** | **F1a ✅:** schema + migración §6, gestor de tipos/subcategorías, inventario por slot, selector en el detalle, reserva atómica con precios del servidor. **F1b:** wizard de 6 pasos, desglose en wallet y órdenes del proveedor, flujos tours/nightlife con selector | F0 |
+| **F1 — Boletos jerárquicos** | **F1a ✅:** schema + migración §6, gestor de tipos/subcategorías, inventario por slot, selector en el detalle, reserva atómica con precios del servidor. **F1b:** ✅ desglose en wallet/órdenes/validador; ✅ flujo de reserva unificado (`/experience/[id]/book`) para tours, nightlife, rental, shows, restaurantes y spa; ⏳ wizard de 6 pasos | F0 |
 | **F2 — Pagos** | Stripe SDK, checkout, webhook, Connect onboarding, captura, reembolsos | F1 |
 | **F3 — Órdenes y jobs** | Ventana de 24 h, recordatorios, auto-accept, cancelaciones con reembolso real | F2 |
 | **F4 — Finanzas y admin** | Liquidaciones, conciliación, disputas, configuración, score, auditoría | F2 |

@@ -72,7 +72,7 @@ export default async function RentalDetailPage({
                 {/* Primary Action Button (Book) */}
                 <div className="flex justify-center -mt-2 mb-6 w-full">
                     <Link
-                        href={`/rental/${id}/book`}
+                        href={`/experience/${id}/book`}
                         className="flex items-center justify-center gap-2 bg-primary text-white rounded-md px-10 py-3 active:scale-95 transition-transform shadow-md w-[80%]"
                     >
                         {/* Custom Ticket SVG matching mockup */}
