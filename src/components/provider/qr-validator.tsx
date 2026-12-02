@@ -42,6 +42,9 @@ function ResultCard({ result }: { result: ValidateResult | null }) {
           <p><span className="text-muted-foreground">Experiencia:</span> <strong>{result.experienceTitle}</strong></p>
           <p><span className="text-muted-foreground">Fecha:</span> <strong>{result.serviceDate}</strong></p>
           <p><span className="text-muted-foreground">Lugares:</span> <strong>{result.quantity}</strong></p>
+          {result.breakdown && (
+            <p><span className="text-muted-foreground">Boletos:</span> <strong>{result.breakdown}</strong></p>
+          )}
         </div>
       </div>
     )

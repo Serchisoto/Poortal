@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge'
 import { BookingActions } from '@/components/provider/booking-actions'
 import { CalendarCheck, Clock, CheckCircle2, CircleCheck, XCircle, User, Calendar } from 'lucide-react'
 import type { BookingItemWithDetails } from '@/queries/bookings'
+import { formatTicketLines } from '@/lib/tickets'
 
 export const metadata = { title: 'Gestionar Reservas' }
 
@@ -62,7 +63,11 @@ function BookingCard({ item }: { item: BookingItemWithDetails }) {
         <div className="flex items-center gap-1.5 col-span-2">
           <CalendarCheck className="h-3.5 w-3.5" />
           <span>Reservado el {formatDate(booking?.created_at ?? item.created_at)}</span>
-          {item.quantity > 1 && <span>· {item.quantity} personas</span>}
+          {formatTicketLines(item.booking_item_lines) ? (
+            <span>· {formatTicketLines(item.booking_item_lines)}</span>
+          ) : (
+            item.quantity > 1 && <span>· {item.quantity} personas</span>
+          )}
         </div>
       </div>
 

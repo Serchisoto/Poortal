@@ -107,10 +107,12 @@ function TicketCard({ ticket }: { ticket: TicketWithDetails }) {
           </div>
 
           <div className="flex flex-col gap-0.5">
-            <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">Personas</span>
+            <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">Boletos</span>
             <div className="flex items-center gap-1">
               <Users className="h-3 w-3 text-primary shrink-0" />
-              <span className="text-xs font-semibold text-foreground">× {ticket.quantity}</span>
+              <span className="text-xs font-semibold text-foreground">
+                {ticket.breakdown ?? `× ${ticket.quantity}`}
+              </span>
             </div>
           </div>
 
