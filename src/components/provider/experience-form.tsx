@@ -1,6 +1,7 @@
 'use client'
 
 import { useActionState, useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import { createExperienceAction, updateExperienceAction, type ExperienceActionState } from '@/actions/experiences'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -28,9 +29,15 @@ interface ExperienceFormProps {
   destinations: Destination[]
   experience?: Experience | null
   initialImages?: Array<{ id: string; url: string; alt_text: string | null; sort_order: number; is_cover: boolean }>
+  /** Paso del wizard (1 básicos, 2 contenido, 3 logística, 6 políticas). Sin paso = todo visible. */
+  step?: 1 | 2 | 3 | 6
+  /** A dónde ir después de guardar con éxito */
+  nextHref?: string
 }
 
-export function ExperienceForm({ categories, destinations, experience, initialImages }: ExperienceFormProps) {
+export function ExperienceForm({ categories, destinations, experience, initialImages, step, nextHref }: ExperienceFormProps) {
+  const router = useRouter()
+  const show = (n: number) => step === undefined || step === n
   const isEdit = !!experience
   const action = isEdit ? updateExperienceAction : createExperienceAction
 
@@ -42,6 +49,10 @@ export function ExperienceForm({ categories, destinations, experience, initialIm
   const [selectedCancellation, setSelectedCancellation] = useState<string>(experience?.cancellation_policy || 'flexible')
   const [subcategories, setSubcategories] = useState<Subcategory[]>([])
   const [slug, setSlug] = useState(experience?.slug || '')
+
+  useEffect(() => {
+    if (state.success && nextHref) router.push(nextHref)
+  }, [state, nextHref, router])
 
   useEffect(() => {
     if (!selectedCategory) {
@@ -78,7 +89,7 @@ export function ExperienceForm({ categories, destinations, experience, initialIm
       )}
 
       {/* Basic Info */}
-      <Card>
+      <Card hidden={!show(1)}>
         <CardHeader>
           <CardTitle>Informacion basica</CardTitle>
           <CardDescription>Nombre, descripcion y clasificacion de tu experiencia.</CardDescription>
@@ -138,7 +149,7 @@ export function ExperienceForm({ categories, destinations, experience, initialIm
       </Card>
 
       {/* Classification */}
-      <Card>
+      <Card hidden={!show(1)}>
         <CardHeader>
           <CardTitle>Clasificacion</CardTitle>
           <CardDescription>Destino, categoria y subcategoria.</CardDescription>
@@ -194,9 +205,9 @@ export function ExperienceForm({ categories, destinations, experience, initialIm
       </Card>
 
       {/* Details */}
-      <Card>
+      <Card hidden={!show(3)}>
         <CardHeader>
-          <CardTitle>Detalles</CardTitle>
+          <CardTitle>Ubicación y logística</CardTitle>
           <CardDescription>Duracion, capacidad y punto de encuentro.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -248,13 +259,15 @@ export function ExperienceForm({ categories, destinations, experience, initialIm
       </Card>
 
       {/* Pricing */}
-      <Card>
+      <Card hidden={!show(1)}>
         <CardHeader>
-          <CardTitle>Precios y politica</CardTitle>
-          <CardDescription>Tipo de precio, monto y politica de cancelacion.</CardDescription>
+          <CardTitle>Precio base</CardTitle>
+          <CardDescription>
+            Crea el boleto inicial. Después podrás agregar tipos (VIP, Estándar) y subcategorías (Adulto, Niño).
+          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
               <Label>Tipo de precio *</Label>
               <input type="hidden" name="pricing_type" value={selectedPricingType} />
@@ -283,29 +296,38 @@ export function ExperienceForm({ categories, destinations, experience, initialIm
                 required
               />
             </div>
-
-            <div className="space-y-2">
-              <Label>Politica de cancelacion *</Label>
-              <input type="hidden" name="cancellation_policy" value={selectedCancellation} />
-              <Select value={selectedCancellation} onValueChange={setSelectedCancellation}>
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="flexible">Flexible</SelectItem>
-                  <SelectItem value="moderate">Moderada</SelectItem>
-                  <SelectItem value="strict">Estricta</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
           </div>
 
           <input type="hidden" name="price_currency" value="MXN" />
         </CardContent>
       </Card>
 
+      {/* Policies */}
+      <Card hidden={!show(6)}>
+        <CardHeader>
+          <CardTitle>Política de cancelación</CardTitle>
+          <CardDescription>Define cuánto se reembolsa si el turista cancela.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-2 sm:w-1/2">
+            <Label>Politica de cancelacion *</Label>
+            <input type="hidden" name="cancellation_policy" value={selectedCancellation} />
+            <Select value={selectedCancellation} onValueChange={setSelectedCancellation}>
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="flexible">Flexible — 100% hasta 48 h antes, 50% hasta 24 h</SelectItem>
+                <SelectItem value="moderate">Moderada — 100% hasta 5 días antes, 50% hasta 48 h</SelectItem>
+                <SelectItem value="strict">Estricta — 100% hasta 7 días antes</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </CardContent>
+      </Card>
+
       {/* Highlights & Includes */}
-      <Card>
+      <Card hidden={!show(2)}>
         <CardHeader>
           <CardTitle>Lo que incluye</CardTitle>
           <CardDescription>Agrega puntos destacados y que incluye/excluye la experiencia.</CardDescription>
@@ -339,7 +361,7 @@ export function ExperienceForm({ categories, destinations, experience, initialIm
       </Card>
 
       {/* Images */}
-      <Card>
+      <Card hidden={!show(2)}>
         <CardHeader>
           <CardTitle>Fotos</CardTitle>
           <CardDescription>
@@ -359,7 +381,11 @@ export function ExperienceForm({ categories, destinations, experience, initialIm
         <Button type="submit" disabled={isPending} className="flex-1">
           {isPending
             ? isEdit ? 'Guardando...' : 'Creando...'
-            : isEdit ? 'Guardar Cambios' : 'Crear Experiencia'}
+            : !isEdit
+              ? 'Crear y continuar'
+              : nextHref
+                ? 'Guardar y continuar'
+                : 'Guardar Cambios'}
         </Button>
       </div>
     </form>

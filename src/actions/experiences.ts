@@ -5,7 +5,7 @@ import { auth } from '@/lib/auth'
 import { headers } from 'next/headers'
 import prisma from '@/lib/prisma'
 import { experienceSchema, availabilitySchema } from '@/lib/validations/experience'
-import { ensureDefaultTicketType, syncExperienceFromPrice } from '@/lib/tickets'
+import { ensureDefaultTicketType, getExperienceChecklist, syncExperienceFromPrice } from '@/lib/tickets'
 
 export type ExperienceActionState = {
   error?: string
@@ -88,14 +88,15 @@ export async function createExperienceAction(
       price_amount: parsed.data.price_amount,
       price_currency: parsed.data.price_currency,
       cancellation_policy: parsed.data.cancellation_policy,
-      status: 'pending_review',
+      // Borrador hasta que el proveedor la envíe en el paso 6 del wizard
+      status: 'draft',
     },
     select: { id: true },
   })
 
   await ensureDefaultTicketType(experience.id)
 
-  redirect(`/provider/experiences/${experience.id}/edit`)
+  redirect(`/provider/experiences/${experience.id}/edit?step=2`)
 }
 
 export async function updateExperienceAction(
@@ -256,6 +257,11 @@ export async function submitExperienceForReviewAction(experienceId: string): Pro
   const provider = await getCurrentProvider()
   if (!provider) return { error: 'Debes iniciar sesion.' }
   if (!(await providerOwnsExperience(provider.id, experienceId))) return { error: 'No autorizado.' }
+
+  const missing = (await getExperienceChecklist(experienceId)).filter((c) => !c.done)
+  if (missing.length > 0) {
+    return { error: `Antes de enviar a revisión completa: ${missing.map((c) => c.label.toLowerCase()).join(', ')}.` }
+  }
 
   await prisma.experiences.update({
     where: { id: experienceId },
