@@ -1,4 +1,5 @@
 import prisma from '@/lib/prisma'
+import type { provider_status } from '@/generated/prisma/enums'
 import type { ProviderProfile } from '@/types'
 
 export async function getProviderByUserId(userId: string): Promise<ProviderProfile | null> {
@@ -35,7 +36,7 @@ export async function getProvidersByStatus(
   status: ProviderProfile['status']
 ): Promise<ProviderWithProfile[]> {
   const rows = await prisma.provider_profiles.findMany({
-    where: { status: status as any },
+    where: { status: status as provider_status },
     include: {
       profiles_provider_profiles_user_idToprofiles: {
         select: { full_name: true, email: true, avatar_url: true },

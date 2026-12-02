@@ -32,8 +32,25 @@ export type BookingWithTickets = {
 }
 
 // Use raw SQL to avoid Prisma runtime model limitations
+type TicketRow = {
+  id: string
+  qr_code: string
+  status: TicketWithDetails['status']
+  service_date: Date | string | null
+  service_time: Date | string | null
+  quantity: number | bigint
+  created_at: Date | string
+  exp_id: string | null
+  exp_title: string | null
+  exp_short_desc: string | null
+  exp_meeting: string | null
+  exp_duration: number | null
+  cover_url: string | null
+  provider_name: string | null
+}
+
 async function fetchTicketsForBooking(bookingId: string): Promise<TicketWithDetails[]> {
-  const rows = await prisma.$queryRaw<any[]>`
+  const rows = await prisma.$queryRaw<TicketRow[]>`
     SELECT
       t.id, t.qr_code, t.status, t.service_date, t.service_time,
       t.quantity, t.created_at,

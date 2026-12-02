@@ -42,7 +42,7 @@ export default function FoodExperienceDetailsPage() {
                     {/* Bot Greeting */}
                     <div className="flex items-center gap-2 self-start w-full mb-10 pl-2">
                         <span className="text-primary font-bold text-sm">Poortal:</span>
-                        <span className="text-slate-700 text-sm">Let's look for your perfect fit.</span>
+                        <span className="text-slate-700 text-sm">Let&apos;s look for your perfect fit.</span>
                     </div>
 
                     {/* PARTY SIZE */}

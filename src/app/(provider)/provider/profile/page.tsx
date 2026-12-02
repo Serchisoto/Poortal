@@ -246,7 +246,7 @@ export default async function ProviderProfilePage() {
               <div className="rounded-md bg-muted/50 px-4 py-3">
                 <p className="text-sm text-muted-foreground">
                   Para cambiar tu contraseña o habilitar autenticación de dos factores,
-                  usa la opción <strong>"Olvidé mi contraseña"</strong> en la pantalla de inicio de sesión.
+                  usa la opción <strong>&ldquo;Olvidé mi contraseña&rdquo;</strong> en la pantalla de inicio de sesión.
                 </p>
               </div>
             </CardContent>

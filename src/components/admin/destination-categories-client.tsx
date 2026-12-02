@@ -456,7 +456,7 @@ function CategoryCard({
                 <div className="flex items-center justify-between rounded-lg border px-3 py-2">
                   <div className="flex items-center gap-2">
                     <Clock className="h-4 w-4 text-muted-foreground" />
-                    <Label className="text-xs cursor-pointer">Mostrar "Próximamente"</Label>
+                    <Label className="text-xs cursor-pointer">Mostrar &ldquo;Próximamente&rdquo;</Label>
                   </div>
                   <Switch checked={isComingSoon} onCheckedChange={setIsComingSoon} />
                 </div>
