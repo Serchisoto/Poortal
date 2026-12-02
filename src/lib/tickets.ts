@@ -337,3 +337,30 @@ export function formatTicketLines(lines: { label: string; quantity: number }[] |
   if (!lines || lines.length === 0) return null
   return lines.map((l) => `${l.quantity} × ${l.label}`).join(', ')
 }
+
+export type ChecklistItem = { key: string; label: string; done: boolean; step: number }
+
+/** Requisitos para enviar una experiencia a revisión (wizard, paso 6). */
+export async function getExperienceChecklist(experienceId: string): Promise<ChecklistItem[]> {
+  const today = new Date(new Date().toISOString().split('T')[0])
+  const [exp, images, subs, slots] = await Promise.all([
+    prisma.experiences.findUnique({
+      where: { id: experienceId },
+      select: { title: true, description: true, meeting_point: true, category_id: true, destination_id: true },
+    }),
+    prisma.experience_images.count({ where: { experience_id: experienceId } }),
+    prisma.ticket_subcategories.count({
+      where: { is_active: true, ticket_types: { experience_id: experienceId, is_active: true } },
+    }),
+    prisma.experience_availability.count({
+      where: { experience_id: experienceId, is_blocked: false, date: { gte: today } },
+    }),
+  ])
+  return [
+    { key: 'basics', label: 'Datos básicos', done: !!exp?.title && !!exp?.description && !!exp?.category_id && !!exp?.destination_id, step: 1 },
+    { key: 'photos', label: 'Al menos una foto', done: images > 0, step: 2 },
+    { key: 'meeting', label: 'Punto de encuentro', done: !!exp?.meeting_point?.trim(), step: 3 },
+    { key: 'tickets', label: 'Al menos un boleto', done: subs > 0, step: 4 },
+    { key: 'slots', label: 'Al menos un horario futuro', done: slots > 0, step: 5 },
+  ]
+}

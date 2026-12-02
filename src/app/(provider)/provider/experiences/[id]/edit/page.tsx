@@ -10,7 +10,12 @@ import { ExperienceForm } from '@/components/provider/experience-form'
 import { AvailabilityManager } from '@/components/provider/availability-manager'
 import { ExperienceStatusCard } from '@/components/provider/experience-status-card'
 import { TicketTypesManager } from '@/components/provider/ticket-types-manager'
-import { getTicketCatalog } from '@/lib/tickets'
+import { getExperienceChecklist, getTicketCatalog } from '@/lib/tickets'
+import { ExperienceWizardNav, parseWizardStep } from '@/components/provider/experience-wizard-nav'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import Link from 'next/link'
+import { CheckCircle2, ChevronRight, Circle } from 'lucide-react'
 
 export const metadata = {
   title: 'Editar Experiencia',
@@ -18,10 +23,13 @@ export const metadata = {
 
 export default async function EditExperiencePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>
+  searchParams: Promise<{ step?: string }>
 }) {
   const { id } = await params
+  const step = parseWizardStep((await searchParams).step)
   const session = await auth.api.getSession({ headers: await headers() })
   if (!session?.user) redirect('/login')
 
@@ -61,6 +69,10 @@ export default async function EditExperiencePage({
     }),
     getTicketCatalog(id),
   ])
+  const checklist = await getExperienceChecklist(id)
+  const doneSteps = checklist.filter((c) => c.done).map((c) => c.step)
+  const baseHref = `/provider/experiences/${id}/edit`
+  const nextHref = (n: number) => `${baseHref}?step=${n}`
 
   const subcategories = catalog.flatMap((t) =>
     t.subcategories.map((s) => ({
@@ -95,36 +107,88 @@ export default async function EditExperiencePage({
         </p>
       </div>
 
+      <ExperienceWizardNav current={step} baseHref={baseHref} doneSteps={doneSteps} />
+
       <div className="space-y-8">
-        <ExperienceStatusCard
-          experienceId={id}
-          status={(experience as unknown as Experience).status}
-        />
+        {(step === 1 || step === 2 || step === 3 || step === 6) && (
+          <ExperienceForm
+            key={step}
+            step={step}
+            nextHref={step === 6 ? undefined : nextHref(step + 1)}
+            categories={categories}
+            destinations={destinations}
+            experience={experience as unknown as Experience}
+            initialImages={imageRows.map((img) => ({
+              id: img.id,
+              url: img.url,
+              alt_text: img.alt_text,
+              sort_order: img.sort_order,
+              is_cover: img.is_cover,
+            }))}
+          />
+        )}
 
-        <ExperienceForm
-          categories={categories}
-          destinations={destinations}
-          experience={experience as unknown as Experience}
-          initialImages={imageRows.map((img) => ({
-            id: img.id,
-            url: img.url,
-            alt_text: img.alt_text,
-            sort_order: img.sort_order,
-            is_cover: img.is_cover,
-          }))}
-        />
+        {step === 4 && (
+          <TicketTypesManager
+            experienceId={id}
+            catalog={catalog}
+            currency={experience.price_currency}
+          />
+        )}
 
-        <TicketTypesManager
-          experienceId={id}
-          catalog={catalog}
-          currency={experience.price_currency}
-        />
+        {step === 5 && (
+          <AvailabilityManager
+            experienceId={id}
+            availability={availability}
+            subcategories={subcategories}
+          />
+        )}
 
-        <AvailabilityManager
-          experienceId={id}
-          availability={availability}
-          subcategories={subcategories}
-        />
+        {(step === 4 || step === 5) && (
+          <div className="flex justify-end">
+            <Button asChild>
+              <Link href={nextHref(step + 1)}>
+                Continuar
+                <ChevronRight className="ml-1 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+        )}
+
+        {step === 6 && (
+          <>
+            <Card>
+              <CardHeader>
+                <CardTitle>Revisión</CardTitle>
+                <CardDescription>Completa estos puntos para enviar tu experiencia a aprobación.</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                {checklist.map((c) => (
+                  <Link
+                    key={c.key}
+                    href={nextHref(c.step)}
+                    className="flex items-center justify-between rounded-md border p-3 text-sm hover:bg-accent"
+                  >
+                    <span className="flex items-center gap-2">
+                      {c.done ? (
+                        <CheckCircle2 className="h-4 w-4 text-green-600" />
+                      ) : (
+                        <Circle className="h-4 w-4 text-muted-foreground" />
+                      )}
+                      {c.label}
+                    </span>
+                    <span className="text-xs text-muted-foreground">Paso {c.step}</span>
+                  </Link>
+                ))}
+              </CardContent>
+            </Card>
+
+            <ExperienceStatusCard
+              experienceId={id}
+              status={(experience as unknown as Experience).status}
+            />
+          </>
+        )}
       </div>
     </div>
   )

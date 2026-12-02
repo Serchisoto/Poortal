@@ -5,6 +5,7 @@ import { getProviderByAuthUserId } from '@/queries/providers'
 import { getCategories } from '@/queries/categories'
 import { getDestinations } from '@/queries/destinations'
 import { ExperienceForm } from '@/components/provider/experience-form'
+import { ExperienceWizardNav } from '@/components/provider/experience-wizard-nav'
 
 export const metadata = {
   title: 'Nueva Experiencia',
@@ -30,11 +31,14 @@ export default async function NewExperiencePage() {
       <div className="mb-6">
         <h1 className="text-3xl font-bold">Nueva Experiencia</h1>
         <p className="text-muted-foreground">
-          Completa los datos de tu experiencia. Podras agregar imagenes y disponibilidad despues.
+          Empieza con lo básico. Después agregarás fotos, boletos y horarios.
         </p>
       </div>
 
+      <ExperienceWizardNav current={1} />
+
       <ExperienceForm
+        step={1}
         categories={categories}
         destinations={destinations}
       />
