@@ -1,6 +1,6 @@
 # Poortal — Product Specs
 
-> **Versión:** 1.0 · **Fecha:** 2026-12-01 · **Owner:** Sergio Soto (ivolv lab)
+> **Versión:** 1.1 · **Fecha:** 2026-12-01 · **Owner:** Sergio Soto (ivolv lab)
 > **Estado:** Borrador para revisión
 > **Fuente:** auditoría del repo `Serchisoto/Poortal` (commit `a499950`) + PRD Provider Portal v3.0
 
@@ -141,14 +141,14 @@ Formato: `ID — requisito` + criterios de aceptación (CA).
 - **PAY-01 — Carrito multi-proveedor.** El carrito acepta ítems de distintos proveedores y experiencias.
   - CA: se crea **1 `booking`** con N `booking_items`; el stock queda en hold durante 15 min mientras se paga.
 - **PAY-02 — Checkout con Stripe.** El checkout usa Stripe Payment Element (tarjeta, OXXO, Apple/Google Pay) en MXN.
-  - CA: se crea un `PaymentIntent` con `capture_method=manual` (se autoriza y se captura al aceptar, ver PAY-04). Si es OXXO, se captura al pagar y aplica el reembolso de PAY-05.
+  - CA: se crea un `PaymentIntent` con captura automática (**se cobra al pagar**, decisión D1). Si el proveedor rechaza o la orden expira, se reembolsa con PAY-05.
   - CA: `booking.status`: `pending_payment → paid` cuando llega el webhook `payment_intent.amount_capturable_updated` / `succeeded`.
 - **PAY-03 — Webhook Stripe.** Corresponde a `/api/stripe/webhook`.
   - CA: verifica la firma; es idempotente (guarda `event.id`); maneja `payment_intent.*`, `charge.refunded`, `account.updated`, `transfer.*`, `payout.*` y `charge.dispute.*`.
   - CA: al recibir el pago, crea los registros `payments(type=charge)`, notifica al proveedor (in-app + email) y envía el recibo al turista.
-- **PAY-04 — Captura al aceptar.** Cuando el proveedor acepta, se captura el monto del ítem.
-  - CA: transfer al connected account = `subtotal − comisión`; se registran `payments(type=transfer)` y `payments(type=platform_fee)`.
-  - Nota: las autorizaciones de tarjeta caducan a los 7 días, así que las reservas con servicio a más de 7 días se capturan al momento del pago y un rechazo genera un reembolso. **Decisión pendiente** en §13.
+- **PAY-04 — Aceptación.** Cuando el proveedor acepta, el boleto QR se activa. **No se transfiere todavía** (ver FIN-03).
+  - CA: el cobro usa Stripe Connect *separate charges & transfers* con `transfer_group = booking_id`.
+  - CA: monto a transferir = `subtotal − comisión` (15% por defecto). **Poortal absorbe el fee de Stripe** dentro de su comisión (D3). Se registran `payments(type=platform_fee)` y, al transferir, `payments(type=transfer)`.
 - **PAY-05 — Reembolsos.** Se reembolsa automáticamente en estos casos: rechazo, expiración a 24 h (ORD-02), cancelación del turista según la política, o resolución de una disputa.
   - CA: se crea un `Refund` en Stripe (o se cancela el PaymentIntent si no se capturó); se guarda `stripe_refund_id` en `cancellations` y `payments(type=refund)`; se hace reverse transfer cuando aplique.
 - **PAY-06 — Políticas de cancelación.** `flexible | moderate | strict` según `CANCELLATION_RULES`.
@@ -175,7 +175,7 @@ Ejemplo: Tour a Chichén Itzá → Tipo "Estándar" / "VIP" → Subcategoría "A
 - **ORD-01 — Bandeja de órdenes pendientes.** Filtros por estado y fecha; muestra un contador de tiempo restante.
 - **ORD-02 — Ventana de 24 h.** Si el proveedor no responde en 24 h (configurable en admin), la orden pasa a `expired`, se reembolsa al 100% y se notifica a ambas partes.
   - CA: un job corre cada 5 min (Vercel Cron → `/api/cron/expire-orders`, protegido con `CRON_SECRET`); hay recordatorios a T−12 h y T−2 h.
-  - CA: si el servicio ocurre en menos de 24 h, la ventana se recorta a `service_time − 2 h`.
+  - CA (D5): la ventana es `min(pago + 24 h, service_time − 2 h)`. Si la reserva llega con menos de 2 h de anticipación, solo procede con `auto_accept`. El wizard recomienda activar `auto_accept`.
 - **ORD-03 — Aceptación automática opcional.** El proveedor puede activar `auto_accept` por experiencia.
 - **ORD-04 — Rechazo con motivo.** El motivo es obligatorio; el reembolso es automático (PAY-05).
 - **ORD-05 — Cancelación por proveedor.** El turista recibe reembolso al 100% + crédito de compensación; el evento cuenta en el score del proveedor.
@@ -202,8 +202,8 @@ Ejemplo: Tour a Chichén Itzá → Tipo "Estándar" / "VIP" → Subcategoría "A
 
 - **FIN-01 — Dashboard del proveedor.** Muestra ventas brutas, comisión, neto, pendiente de liquidar, pagado y reembolsos por periodo.
 - **FIN-02 — Liquidación.** Los payouts de Stripe son semanales o diarios según la configuración de la cuenta Express. Poortal registra `payout.paid` y lo muestra como liquidación.
-- **FIN-03 — Retención hasta el servicio.** La transferencia al proveedor se libera **después de `service_date`** (con `transfer_group` y un job diario), no al aceptar. Así se cubren no-shows y disputas. *(Reemplaza la transferencia inmediata de PAY-04 si se aprueba; §13.)*
-- **FIN-04 — Facturación.** Poortal emite CFDI por su comisión al proveedor; el proveedor factura al turista si este lo solicita. (Proveedor CFDI por definir, §13.)
+- **FIN-03 — Transferencia D+1.** La transferencia al proveedor se libera **un día después de `service_date`**, con un job diario (D2). Así se cubren no-shows y disputas. No se transfieren los ítems con disputa abierta.
+- **FIN-04 — Facturación (D4).** Poortal emite con **Facturapi** un CFDI **mensual** a cada proveedor por las comisiones del mes. El proveedor factura al turista cuando este lo pide (en el boleto se muestran sus datos de contacto fiscal).
 - **FIN-05 — Conciliación admin.** Vista de todos los cargos, transfers, refunds y payouts con filtros y exportación a CSV.
 
 ### 5.8 Admin
@@ -232,7 +232,7 @@ Los emails se envían con Resend y las plantillas son bilingües según el `loca
 
 - **I18N-01.** Usar `next-intl` con rutas `/{es|en}/…` y detección por `Accept-Language` + cookie.
 - **I18N-02.** Todos los textos de UI se mueven a catálogos `messages/{es,en}.json`. No quedan strings hardcodeados.
-- **I18N-03.** El contenido del proveedor (títulos, descripciones, nombres de boletos) tiene campos `_es` / `_en` (o tabla `translations`). Hay botón "traducir con IA" en el wizard (sugerencia editable).
+- **I18N-03.** El contenido del proveedor (títulos, descripciones, nombres de boletos) tiene campos `_es` / `_en` (o tabla `translations`). **La IA traduce automáticamente** al guardar y el proveedor revisa y edita (D6). El contenido traducido sin revisar se marca como `machine_translated`.
 - **I18N-04.** Fechas, moneda y números con `Intl` según el locale. El precio se cobra en MXN y se muestra un aproximado en USD.
 
 ---
@@ -340,6 +340,7 @@ Todos los crons validan `Authorization: Bearer ${CRON_SECRET}`.
 
 ## 9. Requisitos no funcionales
 
+- **Soporte (D7):** WhatsApp Business + email (link y botón en el wallet, el portal y el footer). El chat dentro de la app pasa a Fase 2.
 - **Seguridad:** verificación de rol en cada server action (no solo en `proxy.ts`); validación con Zod en todo input; firma HMAC en el QR; rate-limit en auth y checkout; no se guarda ningún dato de tarjeta (Stripe).
 - **Concurrencia:** inventario con transacciones y bloqueo de fila; webhooks idempotentes.
 - **Performance:** LCP < 2.5 s en 4G para home y detalle; imágenes optimizadas en GCS con `next/image`.
@@ -385,12 +386,16 @@ Nuevas: `CRON_SECRET`, `QR_SIGNING_SECRET`, `STRIPE_CONNECT_WEBHOOK_SECRET`, `SE
 
 ---
 
-## 13. Decisiones abiertas
+## 13. Decisiones tomadas (2026-12-01)
 
-1. **Captura vs. cobro inmediato:** ¿se usa autorización con captura al aceptar (solo si el servicio cae dentro de los 7 días) o se cobra siempre al pagar y se reembolsa si hay rechazo o expiración?
-2. **Momento del transfer:** ¿se transfiere al aceptar (PAY-04) o después del servicio (FIN-03)?
-3. **Comisión:** ¿15% plano o diferenciado por categoría? ¿Quién absorbe el fee de Stripe?
-4. **CFDI:** ¿qué proveedor de facturación se usa (Facturapi, etc.) y se factura por reserva o mensual?
-5. **Ventana de respuesta:** ¿24 h fijas o variables según la anticipación de la reserva?
-6. **Traducción de contenido:** ¿IA automática con revisión, o el proveedor captura ambos idiomas?
-7. **Soporte:** ¿WhatsApp Business, email o chat in-app?
+| # | Tema | Decisión | Trade-off aceptado |
+|---|------|----------|--------------------|
+| D1 | Cobro | Se cobra al pagar (captura automática); si hay rechazo o expiración se reembolsa automático | Stripe no devuelve su comisión en los reembolsos |
+| D2 | Pago al proveedor | Transfer D+1 después del servicio | El proveedor espera más su flujo de caja |
+| D3 | Comisión | 15% por defecto con override por categoría o proveedor; Poortal absorbe el fee de Stripe | Margen neto ~11% |
+| D4 | CFDI | Facturapi, factura mensual de comisiones al proveedor | — |
+| D5 | Ventana de respuesta | `min(24 h, service_time − 2 h)` + recomendar `auto_accept` | — |
+| D6 | Traducción de contenido | IA automática + revisión del proveedor | — |
+| D7 | Soporte | WhatsApp Business + email; chat in-app en Fase 2 | — |
+
+Pendiente: validar con un contador el tratamiento fiscal (retenciones de plataformas digitales, Art. 113-A LISR) antes de lanzar.
