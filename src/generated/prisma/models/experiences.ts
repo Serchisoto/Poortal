@@ -441,6 +441,7 @@ export type experiencesWhereInput = {
   destination_recommendations?: Prisma.Destination_recommendationsListRelationFilter
   experience_availability?: Prisma.Experience_availabilityListRelationFilter
   experience_images?: Prisma.Experience_imagesListRelationFilter
+  ticket_types?: Prisma.Ticket_typesListRelationFilter
   categories?: Prisma.XOR<Prisma.CategoriesScalarRelationFilter, Prisma.categoriesWhereInput>
   destinations?: Prisma.XOR<Prisma.DestinationsScalarRelationFilter, Prisma.destinationsWhereInput>
   provider_profiles?: Prisma.XOR<Prisma.Provider_profilesScalarRelationFilter, Prisma.provider_profilesWhereInput>
@@ -486,6 +487,7 @@ export type experiencesOrderByWithRelationInput = {
   destination_recommendations?: Prisma.destination_recommendationsOrderByRelationAggregateInput
   experience_availability?: Prisma.experience_availabilityOrderByRelationAggregateInput
   experience_images?: Prisma.experience_imagesOrderByRelationAggregateInput
+  ticket_types?: Prisma.ticket_typesOrderByRelationAggregateInput
   categories?: Prisma.categoriesOrderByWithRelationInput
   destinations?: Prisma.destinationsOrderByWithRelationInput
   provider_profiles?: Prisma.provider_profilesOrderByWithRelationInput
@@ -535,6 +537,7 @@ export type experiencesWhereUniqueInput = Prisma.AtLeast<{
   destination_recommendations?: Prisma.Destination_recommendationsListRelationFilter
   experience_availability?: Prisma.Experience_availabilityListRelationFilter
   experience_images?: Prisma.Experience_imagesListRelationFilter
+  ticket_types?: Prisma.Ticket_typesListRelationFilter
   categories?: Prisma.XOR<Prisma.CategoriesScalarRelationFilter, Prisma.categoriesWhereInput>
   destinations?: Prisma.XOR<Prisma.DestinationsScalarRelationFilter, Prisma.destinationsWhereInput>
   provider_profiles?: Prisma.XOR<Prisma.Provider_profilesScalarRelationFilter, Prisma.provider_profilesWhereInput>
@@ -652,6 +655,7 @@ export type experiencesCreateInput = {
   destination_recommendations?: Prisma.destination_recommendationsCreateNestedManyWithoutExperiencesInput
   experience_availability?: Prisma.experience_availabilityCreateNestedManyWithoutExperiencesInput
   experience_images?: Prisma.experience_imagesCreateNestedManyWithoutExperiencesInput
+  ticket_types?: Prisma.ticket_typesCreateNestedManyWithoutExperiencesInput
   categories: Prisma.categoriesCreateNestedOneWithoutExperiencesInput
   destinations: Prisma.destinationsCreateNestedOneWithoutExperiencesInput
   provider_profiles: Prisma.provider_profilesCreateNestedOneWithoutExperiencesInput
@@ -697,6 +701,7 @@ export type experiencesUncheckedCreateInput = {
   destination_recommendations?: Prisma.destination_recommendationsUncheckedCreateNestedManyWithoutExperiencesInput
   experience_availability?: Prisma.experience_availabilityUncheckedCreateNestedManyWithoutExperiencesInput
   experience_images?: Prisma.experience_imagesUncheckedCreateNestedManyWithoutExperiencesInput
+  ticket_types?: Prisma.ticket_typesUncheckedCreateNestedManyWithoutExperiencesInput
   reviews?: Prisma.reviewsUncheckedCreateNestedManyWithoutExperiencesInput
   tickets?: Prisma.ticketsUncheckedCreateNestedManyWithoutExperiencesInput
 }
@@ -734,6 +739,7 @@ export type experiencesUpdateInput = {
   destination_recommendations?: Prisma.destination_recommendationsUpdateManyWithoutExperiencesNestedInput
   experience_availability?: Prisma.experience_availabilityUpdateManyWithoutExperiencesNestedInput
   experience_images?: Prisma.experience_imagesUpdateManyWithoutExperiencesNestedInput
+  ticket_types?: Prisma.ticket_typesUpdateManyWithoutExperiencesNestedInput
   categories?: Prisma.categoriesUpdateOneRequiredWithoutExperiencesNestedInput
   destinations?: Prisma.destinationsUpdateOneRequiredWithoutExperiencesNestedInput
   provider_profiles?: Prisma.provider_profilesUpdateOneRequiredWithoutExperiencesNestedInput
@@ -779,6 +785,7 @@ export type experiencesUncheckedUpdateInput = {
   destination_recommendations?: Prisma.destination_recommendationsUncheckedUpdateManyWithoutExperiencesNestedInput
   experience_availability?: Prisma.experience_availabilityUncheckedUpdateManyWithoutExperiencesNestedInput
   experience_images?: Prisma.experience_imagesUncheckedUpdateManyWithoutExperiencesNestedInput
+  ticket_types?: Prisma.ticket_typesUncheckedUpdateManyWithoutExperiencesNestedInput
   reviews?: Prisma.reviewsUncheckedUpdateManyWithoutExperiencesNestedInput
   tickets?: Prisma.ticketsUncheckedUpdateManyWithoutExperiencesNestedInput
 }
@@ -1335,6 +1342,20 @@ export type experiencesUpdateOneRequiredWithoutTicketsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.experiencesUpdateToOneWithWhereWithoutTicketsInput, Prisma.experiencesUpdateWithoutTicketsInput>, Prisma.experiencesUncheckedUpdateWithoutTicketsInput>
 }
 
+export type experiencesCreateNestedOneWithoutTicket_typesInput = {
+  create?: Prisma.XOR<Prisma.experiencesCreateWithoutTicket_typesInput, Prisma.experiencesUncheckedCreateWithoutTicket_typesInput>
+  connectOrCreate?: Prisma.experiencesCreateOrConnectWithoutTicket_typesInput
+  connect?: Prisma.experiencesWhereUniqueInput
+}
+
+export type experiencesUpdateOneRequiredWithoutTicket_typesNestedInput = {
+  create?: Prisma.XOR<Prisma.experiencesCreateWithoutTicket_typesInput, Prisma.experiencesUncheckedCreateWithoutTicket_typesInput>
+  connectOrCreate?: Prisma.experiencesCreateOrConnectWithoutTicket_typesInput
+  upsert?: Prisma.experiencesUpsertWithoutTicket_typesInput
+  connect?: Prisma.experiencesWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.experiencesUpdateToOneWithWhereWithoutTicket_typesInput, Prisma.experiencesUpdateWithoutTicket_typesInput>, Prisma.experiencesUncheckedUpdateWithoutTicket_typesInput>
+}
+
 export type experiencesCreateWithoutBooking_itemsInput = {
   id?: string
   title: string
@@ -1367,6 +1388,7 @@ export type experiencesCreateWithoutBooking_itemsInput = {
   destination_recommendations?: Prisma.destination_recommendationsCreateNestedManyWithoutExperiencesInput
   experience_availability?: Prisma.experience_availabilityCreateNestedManyWithoutExperiencesInput
   experience_images?: Prisma.experience_imagesCreateNestedManyWithoutExperiencesInput
+  ticket_types?: Prisma.ticket_typesCreateNestedManyWithoutExperiencesInput
   categories: Prisma.categoriesCreateNestedOneWithoutExperiencesInput
   destinations: Prisma.destinationsCreateNestedOneWithoutExperiencesInput
   provider_profiles: Prisma.provider_profilesCreateNestedOneWithoutExperiencesInput
@@ -1411,6 +1433,7 @@ export type experiencesUncheckedCreateWithoutBooking_itemsInput = {
   destination_recommendations?: Prisma.destination_recommendationsUncheckedCreateNestedManyWithoutExperiencesInput
   experience_availability?: Prisma.experience_availabilityUncheckedCreateNestedManyWithoutExperiencesInput
   experience_images?: Prisma.experience_imagesUncheckedCreateNestedManyWithoutExperiencesInput
+  ticket_types?: Prisma.ticket_typesUncheckedCreateNestedManyWithoutExperiencesInput
   reviews?: Prisma.reviewsUncheckedCreateNestedManyWithoutExperiencesInput
   tickets?: Prisma.ticketsUncheckedCreateNestedManyWithoutExperiencesInput
 }
@@ -1463,6 +1486,7 @@ export type experiencesUpdateWithoutBooking_itemsInput = {
   destination_recommendations?: Prisma.destination_recommendationsUpdateManyWithoutExperiencesNestedInput
   experience_availability?: Prisma.experience_availabilityUpdateManyWithoutExperiencesNestedInput
   experience_images?: Prisma.experience_imagesUpdateManyWithoutExperiencesNestedInput
+  ticket_types?: Prisma.ticket_typesUpdateManyWithoutExperiencesNestedInput
   categories?: Prisma.categoriesUpdateOneRequiredWithoutExperiencesNestedInput
   destinations?: Prisma.destinationsUpdateOneRequiredWithoutExperiencesNestedInput
   provider_profiles?: Prisma.provider_profilesUpdateOneRequiredWithoutExperiencesNestedInput
@@ -1507,6 +1531,7 @@ export type experiencesUncheckedUpdateWithoutBooking_itemsInput = {
   destination_recommendations?: Prisma.destination_recommendationsUncheckedUpdateManyWithoutExperiencesNestedInput
   experience_availability?: Prisma.experience_availabilityUncheckedUpdateManyWithoutExperiencesNestedInput
   experience_images?: Prisma.experience_imagesUncheckedUpdateManyWithoutExperiencesNestedInput
+  ticket_types?: Prisma.ticket_typesUncheckedUpdateManyWithoutExperiencesNestedInput
   reviews?: Prisma.reviewsUncheckedUpdateManyWithoutExperiencesNestedInput
   tickets?: Prisma.ticketsUncheckedUpdateManyWithoutExperiencesNestedInput
 }
@@ -1544,6 +1569,7 @@ export type experiencesCreateWithoutCategoriesInput = {
   destination_recommendations?: Prisma.destination_recommendationsCreateNestedManyWithoutExperiencesInput
   experience_availability?: Prisma.experience_availabilityCreateNestedManyWithoutExperiencesInput
   experience_images?: Prisma.experience_imagesCreateNestedManyWithoutExperiencesInput
+  ticket_types?: Prisma.ticket_typesCreateNestedManyWithoutExperiencesInput
   destinations: Prisma.destinationsCreateNestedOneWithoutExperiencesInput
   provider_profiles: Prisma.provider_profilesCreateNestedOneWithoutExperiencesInput
   subcategories?: Prisma.subcategoriesCreateNestedOneWithoutExperiencesInput
@@ -1587,6 +1613,7 @@ export type experiencesUncheckedCreateWithoutCategoriesInput = {
   destination_recommendations?: Prisma.destination_recommendationsUncheckedCreateNestedManyWithoutExperiencesInput
   experience_availability?: Prisma.experience_availabilityUncheckedCreateNestedManyWithoutExperiencesInput
   experience_images?: Prisma.experience_imagesUncheckedCreateNestedManyWithoutExperiencesInput
+  ticket_types?: Prisma.ticket_typesUncheckedCreateNestedManyWithoutExperiencesInput
   reviews?: Prisma.reviewsUncheckedCreateNestedManyWithoutExperiencesInput
   tickets?: Prisma.ticketsUncheckedCreateNestedManyWithoutExperiencesInput
 }
@@ -1686,6 +1713,7 @@ export type experiencesCreateWithoutCollection_experiencesInput = {
   destination_recommendations?: Prisma.destination_recommendationsCreateNestedManyWithoutExperiencesInput
   experience_availability?: Prisma.experience_availabilityCreateNestedManyWithoutExperiencesInput
   experience_images?: Prisma.experience_imagesCreateNestedManyWithoutExperiencesInput
+  ticket_types?: Prisma.ticket_typesCreateNestedManyWithoutExperiencesInput
   categories: Prisma.categoriesCreateNestedOneWithoutExperiencesInput
   destinations: Prisma.destinationsCreateNestedOneWithoutExperiencesInput
   provider_profiles: Prisma.provider_profilesCreateNestedOneWithoutExperiencesInput
@@ -1730,6 +1758,7 @@ export type experiencesUncheckedCreateWithoutCollection_experiencesInput = {
   destination_recommendations?: Prisma.destination_recommendationsUncheckedCreateNestedManyWithoutExperiencesInput
   experience_availability?: Prisma.experience_availabilityUncheckedCreateNestedManyWithoutExperiencesInput
   experience_images?: Prisma.experience_imagesUncheckedCreateNestedManyWithoutExperiencesInput
+  ticket_types?: Prisma.ticket_typesUncheckedCreateNestedManyWithoutExperiencesInput
   reviews?: Prisma.reviewsUncheckedCreateNestedManyWithoutExperiencesInput
   tickets?: Prisma.ticketsUncheckedCreateNestedManyWithoutExperiencesInput
 }
@@ -1782,6 +1811,7 @@ export type experiencesUpdateWithoutCollection_experiencesInput = {
   destination_recommendations?: Prisma.destination_recommendationsUpdateManyWithoutExperiencesNestedInput
   experience_availability?: Prisma.experience_availabilityUpdateManyWithoutExperiencesNestedInput
   experience_images?: Prisma.experience_imagesUpdateManyWithoutExperiencesNestedInput
+  ticket_types?: Prisma.ticket_typesUpdateManyWithoutExperiencesNestedInput
   categories?: Prisma.categoriesUpdateOneRequiredWithoutExperiencesNestedInput
   destinations?: Prisma.destinationsUpdateOneRequiredWithoutExperiencesNestedInput
   provider_profiles?: Prisma.provider_profilesUpdateOneRequiredWithoutExperiencesNestedInput
@@ -1826,6 +1856,7 @@ export type experiencesUncheckedUpdateWithoutCollection_experiencesInput = {
   destination_recommendations?: Prisma.destination_recommendationsUncheckedUpdateManyWithoutExperiencesNestedInput
   experience_availability?: Prisma.experience_availabilityUncheckedUpdateManyWithoutExperiencesNestedInput
   experience_images?: Prisma.experience_imagesUncheckedUpdateManyWithoutExperiencesNestedInput
+  ticket_types?: Prisma.ticket_typesUncheckedUpdateManyWithoutExperiencesNestedInput
   reviews?: Prisma.reviewsUncheckedUpdateManyWithoutExperiencesNestedInput
   tickets?: Prisma.ticketsUncheckedUpdateManyWithoutExperiencesNestedInput
 }
@@ -1862,6 +1893,7 @@ export type experiencesCreateWithoutDestination_recommendationsInput = {
   collection_experiences?: Prisma.collection_experiencesCreateNestedManyWithoutExperiencesInput
   experience_availability?: Prisma.experience_availabilityCreateNestedManyWithoutExperiencesInput
   experience_images?: Prisma.experience_imagesCreateNestedManyWithoutExperiencesInput
+  ticket_types?: Prisma.ticket_typesCreateNestedManyWithoutExperiencesInput
   categories: Prisma.categoriesCreateNestedOneWithoutExperiencesInput
   destinations: Prisma.destinationsCreateNestedOneWithoutExperiencesInput
   provider_profiles: Prisma.provider_profilesCreateNestedOneWithoutExperiencesInput
@@ -1906,6 +1938,7 @@ export type experiencesUncheckedCreateWithoutDestination_recommendationsInput = 
   collection_experiences?: Prisma.collection_experiencesUncheckedCreateNestedManyWithoutExperiencesInput
   experience_availability?: Prisma.experience_availabilityUncheckedCreateNestedManyWithoutExperiencesInput
   experience_images?: Prisma.experience_imagesUncheckedCreateNestedManyWithoutExperiencesInput
+  ticket_types?: Prisma.ticket_typesUncheckedCreateNestedManyWithoutExperiencesInput
   reviews?: Prisma.reviewsUncheckedCreateNestedManyWithoutExperiencesInput
   tickets?: Prisma.ticketsUncheckedCreateNestedManyWithoutExperiencesInput
 }
@@ -1958,6 +1991,7 @@ export type experiencesUpdateWithoutDestination_recommendationsInput = {
   collection_experiences?: Prisma.collection_experiencesUpdateManyWithoutExperiencesNestedInput
   experience_availability?: Prisma.experience_availabilityUpdateManyWithoutExperiencesNestedInput
   experience_images?: Prisma.experience_imagesUpdateManyWithoutExperiencesNestedInput
+  ticket_types?: Prisma.ticket_typesUpdateManyWithoutExperiencesNestedInput
   categories?: Prisma.categoriesUpdateOneRequiredWithoutExperiencesNestedInput
   destinations?: Prisma.destinationsUpdateOneRequiredWithoutExperiencesNestedInput
   provider_profiles?: Prisma.provider_profilesUpdateOneRequiredWithoutExperiencesNestedInput
@@ -2002,6 +2036,7 @@ export type experiencesUncheckedUpdateWithoutDestination_recommendationsInput = 
   collection_experiences?: Prisma.collection_experiencesUncheckedUpdateManyWithoutExperiencesNestedInput
   experience_availability?: Prisma.experience_availabilityUncheckedUpdateManyWithoutExperiencesNestedInput
   experience_images?: Prisma.experience_imagesUncheckedUpdateManyWithoutExperiencesNestedInput
+  ticket_types?: Prisma.ticket_typesUncheckedUpdateManyWithoutExperiencesNestedInput
   reviews?: Prisma.reviewsUncheckedUpdateManyWithoutExperiencesNestedInput
   tickets?: Prisma.ticketsUncheckedUpdateManyWithoutExperiencesNestedInput
 }
@@ -2039,6 +2074,7 @@ export type experiencesCreateWithoutDestinationsInput = {
   destination_recommendations?: Prisma.destination_recommendationsCreateNestedManyWithoutExperiencesInput
   experience_availability?: Prisma.experience_availabilityCreateNestedManyWithoutExperiencesInput
   experience_images?: Prisma.experience_imagesCreateNestedManyWithoutExperiencesInput
+  ticket_types?: Prisma.ticket_typesCreateNestedManyWithoutExperiencesInput
   categories: Prisma.categoriesCreateNestedOneWithoutExperiencesInput
   provider_profiles: Prisma.provider_profilesCreateNestedOneWithoutExperiencesInput
   subcategories?: Prisma.subcategoriesCreateNestedOneWithoutExperiencesInput
@@ -2082,6 +2118,7 @@ export type experiencesUncheckedCreateWithoutDestinationsInput = {
   destination_recommendations?: Prisma.destination_recommendationsUncheckedCreateNestedManyWithoutExperiencesInput
   experience_availability?: Prisma.experience_availabilityUncheckedCreateNestedManyWithoutExperiencesInput
   experience_images?: Prisma.experience_imagesUncheckedCreateNestedManyWithoutExperiencesInput
+  ticket_types?: Prisma.ticket_typesUncheckedCreateNestedManyWithoutExperiencesInput
   reviews?: Prisma.reviewsUncheckedCreateNestedManyWithoutExperiencesInput
   tickets?: Prisma.ticketsUncheckedCreateNestedManyWithoutExperiencesInput
 }
@@ -2144,6 +2181,7 @@ export type experiencesCreateWithoutExperience_availabilityInput = {
   collection_experiences?: Prisma.collection_experiencesCreateNestedManyWithoutExperiencesInput
   destination_recommendations?: Prisma.destination_recommendationsCreateNestedManyWithoutExperiencesInput
   experience_images?: Prisma.experience_imagesCreateNestedManyWithoutExperiencesInput
+  ticket_types?: Prisma.ticket_typesCreateNestedManyWithoutExperiencesInput
   categories: Prisma.categoriesCreateNestedOneWithoutExperiencesInput
   destinations: Prisma.destinationsCreateNestedOneWithoutExperiencesInput
   provider_profiles: Prisma.provider_profilesCreateNestedOneWithoutExperiencesInput
@@ -2188,6 +2226,7 @@ export type experiencesUncheckedCreateWithoutExperience_availabilityInput = {
   collection_experiences?: Prisma.collection_experiencesUncheckedCreateNestedManyWithoutExperiencesInput
   destination_recommendations?: Prisma.destination_recommendationsUncheckedCreateNestedManyWithoutExperiencesInput
   experience_images?: Prisma.experience_imagesUncheckedCreateNestedManyWithoutExperiencesInput
+  ticket_types?: Prisma.ticket_typesUncheckedCreateNestedManyWithoutExperiencesInput
   reviews?: Prisma.reviewsUncheckedCreateNestedManyWithoutExperiencesInput
   tickets?: Prisma.ticketsUncheckedCreateNestedManyWithoutExperiencesInput
 }
@@ -2240,6 +2279,7 @@ export type experiencesUpdateWithoutExperience_availabilityInput = {
   collection_experiences?: Prisma.collection_experiencesUpdateManyWithoutExperiencesNestedInput
   destination_recommendations?: Prisma.destination_recommendationsUpdateManyWithoutExperiencesNestedInput
   experience_images?: Prisma.experience_imagesUpdateManyWithoutExperiencesNestedInput
+  ticket_types?: Prisma.ticket_typesUpdateManyWithoutExperiencesNestedInput
   categories?: Prisma.categoriesUpdateOneRequiredWithoutExperiencesNestedInput
   destinations?: Prisma.destinationsUpdateOneRequiredWithoutExperiencesNestedInput
   provider_profiles?: Prisma.provider_profilesUpdateOneRequiredWithoutExperiencesNestedInput
@@ -2284,6 +2324,7 @@ export type experiencesUncheckedUpdateWithoutExperience_availabilityInput = {
   collection_experiences?: Prisma.collection_experiencesUncheckedUpdateManyWithoutExperiencesNestedInput
   destination_recommendations?: Prisma.destination_recommendationsUncheckedUpdateManyWithoutExperiencesNestedInput
   experience_images?: Prisma.experience_imagesUncheckedUpdateManyWithoutExperiencesNestedInput
+  ticket_types?: Prisma.ticket_typesUncheckedUpdateManyWithoutExperiencesNestedInput
   reviews?: Prisma.reviewsUncheckedUpdateManyWithoutExperiencesNestedInput
   tickets?: Prisma.ticketsUncheckedUpdateManyWithoutExperiencesNestedInput
 }
@@ -2320,6 +2361,7 @@ export type experiencesCreateWithoutExperience_imagesInput = {
   collection_experiences?: Prisma.collection_experiencesCreateNestedManyWithoutExperiencesInput
   destination_recommendations?: Prisma.destination_recommendationsCreateNestedManyWithoutExperiencesInput
   experience_availability?: Prisma.experience_availabilityCreateNestedManyWithoutExperiencesInput
+  ticket_types?: Prisma.ticket_typesCreateNestedManyWithoutExperiencesInput
   categories: Prisma.categoriesCreateNestedOneWithoutExperiencesInput
   destinations: Prisma.destinationsCreateNestedOneWithoutExperiencesInput
   provider_profiles: Prisma.provider_profilesCreateNestedOneWithoutExperiencesInput
@@ -2364,6 +2406,7 @@ export type experiencesUncheckedCreateWithoutExperience_imagesInput = {
   collection_experiences?: Prisma.collection_experiencesUncheckedCreateNestedManyWithoutExperiencesInput
   destination_recommendations?: Prisma.destination_recommendationsUncheckedCreateNestedManyWithoutExperiencesInput
   experience_availability?: Prisma.experience_availabilityUncheckedCreateNestedManyWithoutExperiencesInput
+  ticket_types?: Prisma.ticket_typesUncheckedCreateNestedManyWithoutExperiencesInput
   reviews?: Prisma.reviewsUncheckedCreateNestedManyWithoutExperiencesInput
   tickets?: Prisma.ticketsUncheckedCreateNestedManyWithoutExperiencesInput
 }
@@ -2416,6 +2459,7 @@ export type experiencesUpdateWithoutExperience_imagesInput = {
   collection_experiences?: Prisma.collection_experiencesUpdateManyWithoutExperiencesNestedInput
   destination_recommendations?: Prisma.destination_recommendationsUpdateManyWithoutExperiencesNestedInput
   experience_availability?: Prisma.experience_availabilityUpdateManyWithoutExperiencesNestedInput
+  ticket_types?: Prisma.ticket_typesUpdateManyWithoutExperiencesNestedInput
   categories?: Prisma.categoriesUpdateOneRequiredWithoutExperiencesNestedInput
   destinations?: Prisma.destinationsUpdateOneRequiredWithoutExperiencesNestedInput
   provider_profiles?: Prisma.provider_profilesUpdateOneRequiredWithoutExperiencesNestedInput
@@ -2460,6 +2504,7 @@ export type experiencesUncheckedUpdateWithoutExperience_imagesInput = {
   collection_experiences?: Prisma.collection_experiencesUncheckedUpdateManyWithoutExperiencesNestedInput
   destination_recommendations?: Prisma.destination_recommendationsUncheckedUpdateManyWithoutExperiencesNestedInput
   experience_availability?: Prisma.experience_availabilityUncheckedUpdateManyWithoutExperiencesNestedInput
+  ticket_types?: Prisma.ticket_typesUncheckedUpdateManyWithoutExperiencesNestedInput
   reviews?: Prisma.reviewsUncheckedUpdateManyWithoutExperiencesNestedInput
   tickets?: Prisma.ticketsUncheckedUpdateManyWithoutExperiencesNestedInput
 }
@@ -2497,6 +2542,7 @@ export type experiencesCreateWithoutProvider_profilesInput = {
   destination_recommendations?: Prisma.destination_recommendationsCreateNestedManyWithoutExperiencesInput
   experience_availability?: Prisma.experience_availabilityCreateNestedManyWithoutExperiencesInput
   experience_images?: Prisma.experience_imagesCreateNestedManyWithoutExperiencesInput
+  ticket_types?: Prisma.ticket_typesCreateNestedManyWithoutExperiencesInput
   categories: Prisma.categoriesCreateNestedOneWithoutExperiencesInput
   destinations: Prisma.destinationsCreateNestedOneWithoutExperiencesInput
   subcategories?: Prisma.subcategoriesCreateNestedOneWithoutExperiencesInput
@@ -2540,6 +2586,7 @@ export type experiencesUncheckedCreateWithoutProvider_profilesInput = {
   destination_recommendations?: Prisma.destination_recommendationsUncheckedCreateNestedManyWithoutExperiencesInput
   experience_availability?: Prisma.experience_availabilityUncheckedCreateNestedManyWithoutExperiencesInput
   experience_images?: Prisma.experience_imagesUncheckedCreateNestedManyWithoutExperiencesInput
+  ticket_types?: Prisma.ticket_typesUncheckedCreateNestedManyWithoutExperiencesInput
   reviews?: Prisma.reviewsUncheckedCreateNestedManyWithoutExperiencesInput
   tickets?: Prisma.ticketsUncheckedCreateNestedManyWithoutExperiencesInput
 }
@@ -2603,6 +2650,7 @@ export type experiencesCreateWithoutReviewsInput = {
   destination_recommendations?: Prisma.destination_recommendationsCreateNestedManyWithoutExperiencesInput
   experience_availability?: Prisma.experience_availabilityCreateNestedManyWithoutExperiencesInput
   experience_images?: Prisma.experience_imagesCreateNestedManyWithoutExperiencesInput
+  ticket_types?: Prisma.ticket_typesCreateNestedManyWithoutExperiencesInput
   categories: Prisma.categoriesCreateNestedOneWithoutExperiencesInput
   destinations: Prisma.destinationsCreateNestedOneWithoutExperiencesInput
   provider_profiles: Prisma.provider_profilesCreateNestedOneWithoutExperiencesInput
@@ -2647,6 +2695,7 @@ export type experiencesUncheckedCreateWithoutReviewsInput = {
   destination_recommendations?: Prisma.destination_recommendationsUncheckedCreateNestedManyWithoutExperiencesInput
   experience_availability?: Prisma.experience_availabilityUncheckedCreateNestedManyWithoutExperiencesInput
   experience_images?: Prisma.experience_imagesUncheckedCreateNestedManyWithoutExperiencesInput
+  ticket_types?: Prisma.ticket_typesUncheckedCreateNestedManyWithoutExperiencesInput
   tickets?: Prisma.ticketsUncheckedCreateNestedManyWithoutExperiencesInput
 }
 
@@ -2699,6 +2748,7 @@ export type experiencesUpdateWithoutReviewsInput = {
   destination_recommendations?: Prisma.destination_recommendationsUpdateManyWithoutExperiencesNestedInput
   experience_availability?: Prisma.experience_availabilityUpdateManyWithoutExperiencesNestedInput
   experience_images?: Prisma.experience_imagesUpdateManyWithoutExperiencesNestedInput
+  ticket_types?: Prisma.ticket_typesUpdateManyWithoutExperiencesNestedInput
   categories?: Prisma.categoriesUpdateOneRequiredWithoutExperiencesNestedInput
   destinations?: Prisma.destinationsUpdateOneRequiredWithoutExperiencesNestedInput
   provider_profiles?: Prisma.provider_profilesUpdateOneRequiredWithoutExperiencesNestedInput
@@ -2743,6 +2793,7 @@ export type experiencesUncheckedUpdateWithoutReviewsInput = {
   destination_recommendations?: Prisma.destination_recommendationsUncheckedUpdateManyWithoutExperiencesNestedInput
   experience_availability?: Prisma.experience_availabilityUncheckedUpdateManyWithoutExperiencesNestedInput
   experience_images?: Prisma.experience_imagesUncheckedUpdateManyWithoutExperiencesNestedInput
+  ticket_types?: Prisma.ticket_typesUncheckedUpdateManyWithoutExperiencesNestedInput
   tickets?: Prisma.ticketsUncheckedUpdateManyWithoutExperiencesNestedInput
 }
 
@@ -2779,6 +2830,7 @@ export type experiencesCreateWithoutSubcategoriesInput = {
   destination_recommendations?: Prisma.destination_recommendationsCreateNestedManyWithoutExperiencesInput
   experience_availability?: Prisma.experience_availabilityCreateNestedManyWithoutExperiencesInput
   experience_images?: Prisma.experience_imagesCreateNestedManyWithoutExperiencesInput
+  ticket_types?: Prisma.ticket_typesCreateNestedManyWithoutExperiencesInput
   categories: Prisma.categoriesCreateNestedOneWithoutExperiencesInput
   destinations: Prisma.destinationsCreateNestedOneWithoutExperiencesInput
   provider_profiles: Prisma.provider_profilesCreateNestedOneWithoutExperiencesInput
@@ -2822,6 +2874,7 @@ export type experiencesUncheckedCreateWithoutSubcategoriesInput = {
   destination_recommendations?: Prisma.destination_recommendationsUncheckedCreateNestedManyWithoutExperiencesInput
   experience_availability?: Prisma.experience_availabilityUncheckedCreateNestedManyWithoutExperiencesInput
   experience_images?: Prisma.experience_imagesUncheckedCreateNestedManyWithoutExperiencesInput
+  ticket_types?: Prisma.ticket_typesUncheckedCreateNestedManyWithoutExperiencesInput
   reviews?: Prisma.reviewsUncheckedCreateNestedManyWithoutExperiencesInput
   tickets?: Prisma.ticketsUncheckedCreateNestedManyWithoutExperiencesInput
 }
@@ -2885,6 +2938,7 @@ export type experiencesCreateWithoutTicketsInput = {
   destination_recommendations?: Prisma.destination_recommendationsCreateNestedManyWithoutExperiencesInput
   experience_availability?: Prisma.experience_availabilityCreateNestedManyWithoutExperiencesInput
   experience_images?: Prisma.experience_imagesCreateNestedManyWithoutExperiencesInput
+  ticket_types?: Prisma.ticket_typesCreateNestedManyWithoutExperiencesInput
   categories: Prisma.categoriesCreateNestedOneWithoutExperiencesInput
   destinations: Prisma.destinationsCreateNestedOneWithoutExperiencesInput
   provider_profiles: Prisma.provider_profilesCreateNestedOneWithoutExperiencesInput
@@ -2929,6 +2983,7 @@ export type experiencesUncheckedCreateWithoutTicketsInput = {
   destination_recommendations?: Prisma.destination_recommendationsUncheckedCreateNestedManyWithoutExperiencesInput
   experience_availability?: Prisma.experience_availabilityUncheckedCreateNestedManyWithoutExperiencesInput
   experience_images?: Prisma.experience_imagesUncheckedCreateNestedManyWithoutExperiencesInput
+  ticket_types?: Prisma.ticket_typesUncheckedCreateNestedManyWithoutExperiencesInput
   reviews?: Prisma.reviewsUncheckedCreateNestedManyWithoutExperiencesInput
 }
 
@@ -2981,6 +3036,7 @@ export type experiencesUpdateWithoutTicketsInput = {
   destination_recommendations?: Prisma.destination_recommendationsUpdateManyWithoutExperiencesNestedInput
   experience_availability?: Prisma.experience_availabilityUpdateManyWithoutExperiencesNestedInput
   experience_images?: Prisma.experience_imagesUpdateManyWithoutExperiencesNestedInput
+  ticket_types?: Prisma.ticket_typesUpdateManyWithoutExperiencesNestedInput
   categories?: Prisma.categoriesUpdateOneRequiredWithoutExperiencesNestedInput
   destinations?: Prisma.destinationsUpdateOneRequiredWithoutExperiencesNestedInput
   provider_profiles?: Prisma.provider_profilesUpdateOneRequiredWithoutExperiencesNestedInput
@@ -3025,7 +3081,188 @@ export type experiencesUncheckedUpdateWithoutTicketsInput = {
   destination_recommendations?: Prisma.destination_recommendationsUncheckedUpdateManyWithoutExperiencesNestedInput
   experience_availability?: Prisma.experience_availabilityUncheckedUpdateManyWithoutExperiencesNestedInput
   experience_images?: Prisma.experience_imagesUncheckedUpdateManyWithoutExperiencesNestedInput
+  ticket_types?: Prisma.ticket_typesUncheckedUpdateManyWithoutExperiencesNestedInput
   reviews?: Prisma.reviewsUncheckedUpdateManyWithoutExperiencesNestedInput
+}
+
+export type experiencesCreateWithoutTicket_typesInput = {
+  id?: string
+  title: string
+  slug: string
+  description: string
+  short_description?: string | null
+  highlights?: Prisma.experiencesCreatehighlightsInput | string[]
+  includes?: Prisma.experiencesCreateincludesInput | string[]
+  excludes?: Prisma.experiencesCreateexcludesInput | string[]
+  requirements?: Prisma.experiencesCreaterequirementsInput | string[]
+  meeting_point?: string | null
+  meeting_point_lat?: number | null
+  meeting_point_lng?: number | null
+  duration_minutes?: number | null
+  max_capacity?: number
+  min_capacity?: number
+  pricing_type?: $Enums.pricing_type
+  price_amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  price_currency?: string
+  cancellation_policy?: $Enums.cancellation_policy
+  status?: $Enums.experience_status
+  is_featured?: boolean
+  average_rating?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  review_count?: number
+  rejection_reason?: string | null
+  published_at?: Date | string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  booking_items?: Prisma.booking_itemsCreateNestedManyWithoutExperiencesInput
+  collection_experiences?: Prisma.collection_experiencesCreateNestedManyWithoutExperiencesInput
+  destination_recommendations?: Prisma.destination_recommendationsCreateNestedManyWithoutExperiencesInput
+  experience_availability?: Prisma.experience_availabilityCreateNestedManyWithoutExperiencesInput
+  experience_images?: Prisma.experience_imagesCreateNestedManyWithoutExperiencesInput
+  categories: Prisma.categoriesCreateNestedOneWithoutExperiencesInput
+  destinations: Prisma.destinationsCreateNestedOneWithoutExperiencesInput
+  provider_profiles: Prisma.provider_profilesCreateNestedOneWithoutExperiencesInput
+  subcategories?: Prisma.subcategoriesCreateNestedOneWithoutExperiencesInput
+  reviews?: Prisma.reviewsCreateNestedManyWithoutExperiencesInput
+  tickets?: Prisma.ticketsCreateNestedManyWithoutExperiencesInput
+}
+
+export type experiencesUncheckedCreateWithoutTicket_typesInput = {
+  id?: string
+  provider_id: string
+  destination_id: string
+  category_id: string
+  subcategory_id?: string | null
+  title: string
+  slug: string
+  description: string
+  short_description?: string | null
+  highlights?: Prisma.experiencesCreatehighlightsInput | string[]
+  includes?: Prisma.experiencesCreateincludesInput | string[]
+  excludes?: Prisma.experiencesCreateexcludesInput | string[]
+  requirements?: Prisma.experiencesCreaterequirementsInput | string[]
+  meeting_point?: string | null
+  meeting_point_lat?: number | null
+  meeting_point_lng?: number | null
+  duration_minutes?: number | null
+  max_capacity?: number
+  min_capacity?: number
+  pricing_type?: $Enums.pricing_type
+  price_amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  price_currency?: string
+  cancellation_policy?: $Enums.cancellation_policy
+  status?: $Enums.experience_status
+  is_featured?: boolean
+  average_rating?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  review_count?: number
+  rejection_reason?: string | null
+  published_at?: Date | string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  booking_items?: Prisma.booking_itemsUncheckedCreateNestedManyWithoutExperiencesInput
+  collection_experiences?: Prisma.collection_experiencesUncheckedCreateNestedManyWithoutExperiencesInput
+  destination_recommendations?: Prisma.destination_recommendationsUncheckedCreateNestedManyWithoutExperiencesInput
+  experience_availability?: Prisma.experience_availabilityUncheckedCreateNestedManyWithoutExperiencesInput
+  experience_images?: Prisma.experience_imagesUncheckedCreateNestedManyWithoutExperiencesInput
+  reviews?: Prisma.reviewsUncheckedCreateNestedManyWithoutExperiencesInput
+  tickets?: Prisma.ticketsUncheckedCreateNestedManyWithoutExperiencesInput
+}
+
+export type experiencesCreateOrConnectWithoutTicket_typesInput = {
+  where: Prisma.experiencesWhereUniqueInput
+  create: Prisma.XOR<Prisma.experiencesCreateWithoutTicket_typesInput, Prisma.experiencesUncheckedCreateWithoutTicket_typesInput>
+}
+
+export type experiencesUpsertWithoutTicket_typesInput = {
+  update: Prisma.XOR<Prisma.experiencesUpdateWithoutTicket_typesInput, Prisma.experiencesUncheckedUpdateWithoutTicket_typesInput>
+  create: Prisma.XOR<Prisma.experiencesCreateWithoutTicket_typesInput, Prisma.experiencesUncheckedCreateWithoutTicket_typesInput>
+  where?: Prisma.experiencesWhereInput
+}
+
+export type experiencesUpdateToOneWithWhereWithoutTicket_typesInput = {
+  where?: Prisma.experiencesWhereInput
+  data: Prisma.XOR<Prisma.experiencesUpdateWithoutTicket_typesInput, Prisma.experiencesUncheckedUpdateWithoutTicket_typesInput>
+}
+
+export type experiencesUpdateWithoutTicket_typesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  short_description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  highlights?: Prisma.experiencesUpdatehighlightsInput | string[]
+  includes?: Prisma.experiencesUpdateincludesInput | string[]
+  excludes?: Prisma.experiencesUpdateexcludesInput | string[]
+  requirements?: Prisma.experiencesUpdaterequirementsInput | string[]
+  meeting_point?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meeting_point_lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  meeting_point_lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  duration_minutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  max_capacity?: Prisma.IntFieldUpdateOperationsInput | number
+  min_capacity?: Prisma.IntFieldUpdateOperationsInput | number
+  pricing_type?: Prisma.Enumpricing_typeFieldUpdateOperationsInput | $Enums.pricing_type
+  price_amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  price_currency?: Prisma.StringFieldUpdateOperationsInput | string
+  cancellation_policy?: Prisma.Enumcancellation_policyFieldUpdateOperationsInput | $Enums.cancellation_policy
+  status?: Prisma.Enumexperience_statusFieldUpdateOperationsInput | $Enums.experience_status
+  is_featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  average_rating?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  review_count?: Prisma.IntFieldUpdateOperationsInput | number
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  published_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  booking_items?: Prisma.booking_itemsUpdateManyWithoutExperiencesNestedInput
+  collection_experiences?: Prisma.collection_experiencesUpdateManyWithoutExperiencesNestedInput
+  destination_recommendations?: Prisma.destination_recommendationsUpdateManyWithoutExperiencesNestedInput
+  experience_availability?: Prisma.experience_availabilityUpdateManyWithoutExperiencesNestedInput
+  experience_images?: Prisma.experience_imagesUpdateManyWithoutExperiencesNestedInput
+  categories?: Prisma.categoriesUpdateOneRequiredWithoutExperiencesNestedInput
+  destinations?: Prisma.destinationsUpdateOneRequiredWithoutExperiencesNestedInput
+  provider_profiles?: Prisma.provider_profilesUpdateOneRequiredWithoutExperiencesNestedInput
+  subcategories?: Prisma.subcategoriesUpdateOneWithoutExperiencesNestedInput
+  reviews?: Prisma.reviewsUpdateManyWithoutExperiencesNestedInput
+  tickets?: Prisma.ticketsUpdateManyWithoutExperiencesNestedInput
+}
+
+export type experiencesUncheckedUpdateWithoutTicket_typesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  provider_id?: Prisma.StringFieldUpdateOperationsInput | string
+  destination_id?: Prisma.StringFieldUpdateOperationsInput | string
+  category_id?: Prisma.StringFieldUpdateOperationsInput | string
+  subcategory_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  short_description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  highlights?: Prisma.experiencesUpdatehighlightsInput | string[]
+  includes?: Prisma.experiencesUpdateincludesInput | string[]
+  excludes?: Prisma.experiencesUpdateexcludesInput | string[]
+  requirements?: Prisma.experiencesUpdaterequirementsInput | string[]
+  meeting_point?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meeting_point_lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  meeting_point_lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  duration_minutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  max_capacity?: Prisma.IntFieldUpdateOperationsInput | number
+  min_capacity?: Prisma.IntFieldUpdateOperationsInput | number
+  pricing_type?: Prisma.Enumpricing_typeFieldUpdateOperationsInput | $Enums.pricing_type
+  price_amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  price_currency?: Prisma.StringFieldUpdateOperationsInput | string
+  cancellation_policy?: Prisma.Enumcancellation_policyFieldUpdateOperationsInput | $Enums.cancellation_policy
+  status?: Prisma.Enumexperience_statusFieldUpdateOperationsInput | $Enums.experience_status
+  is_featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  average_rating?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  review_count?: Prisma.IntFieldUpdateOperationsInput | number
+  rejection_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  published_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  booking_items?: Prisma.booking_itemsUncheckedUpdateManyWithoutExperiencesNestedInput
+  collection_experiences?: Prisma.collection_experiencesUncheckedUpdateManyWithoutExperiencesNestedInput
+  destination_recommendations?: Prisma.destination_recommendationsUncheckedUpdateManyWithoutExperiencesNestedInput
+  experience_availability?: Prisma.experience_availabilityUncheckedUpdateManyWithoutExperiencesNestedInput
+  experience_images?: Prisma.experience_imagesUncheckedUpdateManyWithoutExperiencesNestedInput
+  reviews?: Prisma.reviewsUncheckedUpdateManyWithoutExperiencesNestedInput
+  tickets?: Prisma.ticketsUncheckedUpdateManyWithoutExperiencesNestedInput
 }
 
 export type experiencesCreateManyCategoriesInput = {
@@ -3094,6 +3331,7 @@ export type experiencesUpdateWithoutCategoriesInput = {
   destination_recommendations?: Prisma.destination_recommendationsUpdateManyWithoutExperiencesNestedInput
   experience_availability?: Prisma.experience_availabilityUpdateManyWithoutExperiencesNestedInput
   experience_images?: Prisma.experience_imagesUpdateManyWithoutExperiencesNestedInput
+  ticket_types?: Prisma.ticket_typesUpdateManyWithoutExperiencesNestedInput
   destinations?: Prisma.destinationsUpdateOneRequiredWithoutExperiencesNestedInput
   provider_profiles?: Prisma.provider_profilesUpdateOneRequiredWithoutExperiencesNestedInput
   subcategories?: Prisma.subcategoriesUpdateOneWithoutExperiencesNestedInput
@@ -3137,6 +3375,7 @@ export type experiencesUncheckedUpdateWithoutCategoriesInput = {
   destination_recommendations?: Prisma.destination_recommendationsUncheckedUpdateManyWithoutExperiencesNestedInput
   experience_availability?: Prisma.experience_availabilityUncheckedUpdateManyWithoutExperiencesNestedInput
   experience_images?: Prisma.experience_imagesUncheckedUpdateManyWithoutExperiencesNestedInput
+  ticket_types?: Prisma.ticket_typesUncheckedUpdateManyWithoutExperiencesNestedInput
   reviews?: Prisma.reviewsUncheckedUpdateManyWithoutExperiencesNestedInput
   tickets?: Prisma.ticketsUncheckedUpdateManyWithoutExperiencesNestedInput
 }
@@ -3240,6 +3479,7 @@ export type experiencesUpdateWithoutDestinationsInput = {
   destination_recommendations?: Prisma.destination_recommendationsUpdateManyWithoutExperiencesNestedInput
   experience_availability?: Prisma.experience_availabilityUpdateManyWithoutExperiencesNestedInput
   experience_images?: Prisma.experience_imagesUpdateManyWithoutExperiencesNestedInput
+  ticket_types?: Prisma.ticket_typesUpdateManyWithoutExperiencesNestedInput
   categories?: Prisma.categoriesUpdateOneRequiredWithoutExperiencesNestedInput
   provider_profiles?: Prisma.provider_profilesUpdateOneRequiredWithoutExperiencesNestedInput
   subcategories?: Prisma.subcategoriesUpdateOneWithoutExperiencesNestedInput
@@ -3283,6 +3523,7 @@ export type experiencesUncheckedUpdateWithoutDestinationsInput = {
   destination_recommendations?: Prisma.destination_recommendationsUncheckedUpdateManyWithoutExperiencesNestedInput
   experience_availability?: Prisma.experience_availabilityUncheckedUpdateManyWithoutExperiencesNestedInput
   experience_images?: Prisma.experience_imagesUncheckedUpdateManyWithoutExperiencesNestedInput
+  ticket_types?: Prisma.ticket_typesUncheckedUpdateManyWithoutExperiencesNestedInput
   reviews?: Prisma.reviewsUncheckedUpdateManyWithoutExperiencesNestedInput
   tickets?: Prisma.ticketsUncheckedUpdateManyWithoutExperiencesNestedInput
 }
@@ -3386,6 +3627,7 @@ export type experiencesUpdateWithoutProvider_profilesInput = {
   destination_recommendations?: Prisma.destination_recommendationsUpdateManyWithoutExperiencesNestedInput
   experience_availability?: Prisma.experience_availabilityUpdateManyWithoutExperiencesNestedInput
   experience_images?: Prisma.experience_imagesUpdateManyWithoutExperiencesNestedInput
+  ticket_types?: Prisma.ticket_typesUpdateManyWithoutExperiencesNestedInput
   categories?: Prisma.categoriesUpdateOneRequiredWithoutExperiencesNestedInput
   destinations?: Prisma.destinationsUpdateOneRequiredWithoutExperiencesNestedInput
   subcategories?: Prisma.subcategoriesUpdateOneWithoutExperiencesNestedInput
@@ -3429,6 +3671,7 @@ export type experiencesUncheckedUpdateWithoutProvider_profilesInput = {
   destination_recommendations?: Prisma.destination_recommendationsUncheckedUpdateManyWithoutExperiencesNestedInput
   experience_availability?: Prisma.experience_availabilityUncheckedUpdateManyWithoutExperiencesNestedInput
   experience_images?: Prisma.experience_imagesUncheckedUpdateManyWithoutExperiencesNestedInput
+  ticket_types?: Prisma.ticket_typesUncheckedUpdateManyWithoutExperiencesNestedInput
   reviews?: Prisma.reviewsUncheckedUpdateManyWithoutExperiencesNestedInput
   tickets?: Prisma.ticketsUncheckedUpdateManyWithoutExperiencesNestedInput
 }
@@ -3532,6 +3775,7 @@ export type experiencesUpdateWithoutSubcategoriesInput = {
   destination_recommendations?: Prisma.destination_recommendationsUpdateManyWithoutExperiencesNestedInput
   experience_availability?: Prisma.experience_availabilityUpdateManyWithoutExperiencesNestedInput
   experience_images?: Prisma.experience_imagesUpdateManyWithoutExperiencesNestedInput
+  ticket_types?: Prisma.ticket_typesUpdateManyWithoutExperiencesNestedInput
   categories?: Prisma.categoriesUpdateOneRequiredWithoutExperiencesNestedInput
   destinations?: Prisma.destinationsUpdateOneRequiredWithoutExperiencesNestedInput
   provider_profiles?: Prisma.provider_profilesUpdateOneRequiredWithoutExperiencesNestedInput
@@ -3575,6 +3819,7 @@ export type experiencesUncheckedUpdateWithoutSubcategoriesInput = {
   destination_recommendations?: Prisma.destination_recommendationsUncheckedUpdateManyWithoutExperiencesNestedInput
   experience_availability?: Prisma.experience_availabilityUncheckedUpdateManyWithoutExperiencesNestedInput
   experience_images?: Prisma.experience_imagesUncheckedUpdateManyWithoutExperiencesNestedInput
+  ticket_types?: Prisma.ticket_typesUncheckedUpdateManyWithoutExperiencesNestedInput
   reviews?: Prisma.reviewsUncheckedUpdateManyWithoutExperiencesNestedInput
   tickets?: Prisma.ticketsUncheckedUpdateManyWithoutExperiencesNestedInput
 }
@@ -3623,6 +3868,7 @@ export type ExperiencesCountOutputType = {
   destination_recommendations: number
   experience_availability: number
   experience_images: number
+  ticket_types: number
   reviews: number
   tickets: number
 }
@@ -3633,6 +3879,7 @@ export type ExperiencesCountOutputTypeSelect<ExtArgs extends runtime.Types.Exten
   destination_recommendations?: boolean | ExperiencesCountOutputTypeCountDestination_recommendationsArgs
   experience_availability?: boolean | ExperiencesCountOutputTypeCountExperience_availabilityArgs
   experience_images?: boolean | ExperiencesCountOutputTypeCountExperience_imagesArgs
+  ticket_types?: boolean | ExperiencesCountOutputTypeCountTicket_typesArgs
   reviews?: boolean | ExperiencesCountOutputTypeCountReviewsArgs
   tickets?: boolean | ExperiencesCountOutputTypeCountTicketsArgs
 }
@@ -3680,6 +3927,13 @@ export type ExperiencesCountOutputTypeCountExperience_availabilityArgs<ExtArgs e
  */
 export type ExperiencesCountOutputTypeCountExperience_imagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.experience_imagesWhereInput
+}
+
+/**
+ * ExperiencesCountOutputType without action
+ */
+export type ExperiencesCountOutputTypeCountTicket_typesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ticket_typesWhereInput
 }
 
 /**
@@ -3734,6 +3988,7 @@ export type experiencesSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   destination_recommendations?: boolean | Prisma.experiences$destination_recommendationsArgs<ExtArgs>
   experience_availability?: boolean | Prisma.experiences$experience_availabilityArgs<ExtArgs>
   experience_images?: boolean | Prisma.experiences$experience_imagesArgs<ExtArgs>
+  ticket_types?: boolean | Prisma.experiences$ticket_typesArgs<ExtArgs>
   categories?: boolean | Prisma.categoriesDefaultArgs<ExtArgs>
   destinations?: boolean | Prisma.destinationsDefaultArgs<ExtArgs>
   provider_profiles?: boolean | Prisma.provider_profilesDefaultArgs<ExtArgs>
@@ -3860,6 +4115,7 @@ export type experiencesInclude<ExtArgs extends runtime.Types.Extensions.Internal
   destination_recommendations?: boolean | Prisma.experiences$destination_recommendationsArgs<ExtArgs>
   experience_availability?: boolean | Prisma.experiences$experience_availabilityArgs<ExtArgs>
   experience_images?: boolean | Prisma.experiences$experience_imagesArgs<ExtArgs>
+  ticket_types?: boolean | Prisma.experiences$ticket_typesArgs<ExtArgs>
   categories?: boolean | Prisma.categoriesDefaultArgs<ExtArgs>
   destinations?: boolean | Prisma.destinationsDefaultArgs<ExtArgs>
   provider_profiles?: boolean | Prisma.provider_profilesDefaultArgs<ExtArgs>
@@ -3889,6 +4145,7 @@ export type $experiencesPayload<ExtArgs extends runtime.Types.Extensions.Interna
     destination_recommendations: Prisma.$destination_recommendationsPayload<ExtArgs>[]
     experience_availability: Prisma.$experience_availabilityPayload<ExtArgs>[]
     experience_images: Prisma.$experience_imagesPayload<ExtArgs>[]
+    ticket_types: Prisma.$ticket_typesPayload<ExtArgs>[]
     categories: Prisma.$categoriesPayload<ExtArgs>
     destinations: Prisma.$destinationsPayload<ExtArgs>
     provider_profiles: Prisma.$provider_profilesPayload<ExtArgs>
@@ -4327,6 +4584,7 @@ export interface Prisma__experiencesClient<T, Null = never, ExtArgs extends runt
   destination_recommendations<T extends Prisma.experiences$destination_recommendationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.experiences$destination_recommendationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$destination_recommendationsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   experience_availability<T extends Prisma.experiences$experience_availabilityArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.experiences$experience_availabilityArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$experience_availabilityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   experience_images<T extends Prisma.experiences$experience_imagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.experiences$experience_imagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$experience_imagesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ticket_types<T extends Prisma.experiences$ticket_typesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.experiences$ticket_typesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ticket_typesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   categories<T extends Prisma.categoriesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.categoriesDefaultArgs<ExtArgs>>): Prisma.Prisma__categoriesClient<runtime.Types.Result.GetResult<Prisma.$categoriesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   destinations<T extends Prisma.destinationsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.destinationsDefaultArgs<ExtArgs>>): Prisma.Prisma__destinationsClient<runtime.Types.Result.GetResult<Prisma.$destinationsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   provider_profiles<T extends Prisma.provider_profilesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.provider_profilesDefaultArgs<ExtArgs>>): Prisma.Prisma__provider_profilesClient<runtime.Types.Result.GetResult<Prisma.$provider_profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
@@ -4911,6 +5169,30 @@ export type experiences$experience_imagesArgs<ExtArgs extends runtime.Types.Exte
   take?: number
   skip?: number
   distinct?: Prisma.Experience_imagesScalarFieldEnum | Prisma.Experience_imagesScalarFieldEnum[]
+}
+
+/**
+ * experiences.ticket_types
+ */
+export type experiences$ticket_typesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ticket_types
+   */
+  select?: Prisma.ticket_typesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ticket_types
+   */
+  omit?: Prisma.ticket_typesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ticket_typesInclude<ExtArgs> | null
+  where?: Prisma.ticket_typesWhereInput
+  orderBy?: Prisma.ticket_typesOrderByWithRelationInput | Prisma.ticket_typesOrderByWithRelationInput[]
+  cursor?: Prisma.ticket_typesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Ticket_typesScalarFieldEnum | Prisma.Ticket_typesScalarFieldEnum[]
 }
 
 /**

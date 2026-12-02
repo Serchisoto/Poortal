@@ -1,4 +1,5 @@
 import prisma from '@/lib/prisma'
+import { getSlotsWithOptions } from '@/lib/tickets'
 import { Prisma } from '@/generated/prisma/client'
 import type { Experience, ExperienceSearchResult } from '@/types'
 
@@ -90,26 +91,8 @@ export async function getExperienceById(id: string): Promise<ExperienceWithDetai
 }
 
 export async function getExperienceAvailability(experienceId: string, fromDate?: string) {
-  const today = fromDate || new Date().toISOString().split('T')[0]
-  const rows = await prisma.experience_availability.findMany({
-    where: {
-      experience_id: experienceId,
-      is_blocked: false,
-      date: { gte: new Date(today) },
-    },
-    orderBy: { date: 'asc' },
-  })
-  return rows.map((r) => ({
-    id: r.id,
-    experience_id: r.experience_id,
-    date: r.date.toISOString().split('T')[0],
-    start_time: r.start_time?.toISOString() ?? '',
-    end_time: r.end_time?.toISOString() ?? null,
-    total_spots: r.total_spots,
-    booked_spots: r.booked_spots,
-    price_override: r.price_override ? Number(r.price_override) : null,
-    is_blocked: r.is_blocked,
-  }))
+  // Incluye precio y disponibilidad por subcategoría de boleto (specs.md §5.3)
+  return getSlotsWithOptions(experienceId, fromDate)
 }
 
 export async function getExperiencesByProvider(providerId: string): Promise<Experience[]> {

@@ -273,6 +273,7 @@ export type experience_availabilityWhereInput = {
   created_at?: Prisma.DateTimeFilter<"experience_availability"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"experience_availability"> | Date | string
   booking_items?: Prisma.Booking_itemsListRelationFilter
+  slot_inventory?: Prisma.Slot_inventoryListRelationFilter
   experiences?: Prisma.XOR<Prisma.ExperiencesScalarRelationFilter, Prisma.experiencesWhereInput>
 }
 
@@ -289,6 +290,7 @@ export type experience_availabilityOrderByWithRelationInput = {
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   booking_items?: Prisma.booking_itemsOrderByRelationAggregateInput
+  slot_inventory?: Prisma.slot_inventoryOrderByRelationAggregateInput
   experiences?: Prisma.experiencesOrderByWithRelationInput
 }
 
@@ -308,6 +310,7 @@ export type experience_availabilityWhereUniqueInput = Prisma.AtLeast<{
   created_at?: Prisma.DateTimeFilter<"experience_availability"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"experience_availability"> | Date | string
   booking_items?: Prisma.Booking_itemsListRelationFilter
+  slot_inventory?: Prisma.Slot_inventoryListRelationFilter
   experiences?: Prisma.XOR<Prisma.ExperiencesScalarRelationFilter, Prisma.experiencesWhereInput>
 }, "id">
 
@@ -359,6 +362,7 @@ export type experience_availabilityCreateInput = {
   created_at?: Date | string
   updated_at?: Date | string
   booking_items?: Prisma.booking_itemsCreateNestedManyWithoutExperience_availabilityInput
+  slot_inventory?: Prisma.slot_inventoryCreateNestedManyWithoutExperience_availabilityInput
   experiences: Prisma.experiencesCreateNestedOneWithoutExperience_availabilityInput
 }
 
@@ -375,6 +379,7 @@ export type experience_availabilityUncheckedCreateInput = {
   created_at?: Date | string
   updated_at?: Date | string
   booking_items?: Prisma.booking_itemsUncheckedCreateNestedManyWithoutExperience_availabilityInput
+  slot_inventory?: Prisma.slot_inventoryUncheckedCreateNestedManyWithoutExperience_availabilityInput
 }
 
 export type experience_availabilityUpdateInput = {
@@ -389,6 +394,7 @@ export type experience_availabilityUpdateInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   booking_items?: Prisma.booking_itemsUpdateManyWithoutExperience_availabilityNestedInput
+  slot_inventory?: Prisma.slot_inventoryUpdateManyWithoutExperience_availabilityNestedInput
   experiences?: Prisma.experiencesUpdateOneRequiredWithoutExperience_availabilityNestedInput
 }
 
@@ -405,6 +411,7 @@ export type experience_availabilityUncheckedUpdateInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   booking_items?: Prisma.booking_itemsUncheckedUpdateManyWithoutExperience_availabilityNestedInput
+  slot_inventory?: Prisma.slot_inventoryUncheckedUpdateManyWithoutExperience_availabilityNestedInput
 }
 
 export type experience_availabilityCreateManyInput = {
@@ -517,6 +524,11 @@ export type experience_availabilityOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type Experience_availabilityScalarRelationFilter = {
+  is?: Prisma.experience_availabilityWhereInput
+  isNot?: Prisma.experience_availabilityWhereInput
+}
+
 export type experience_availabilityCreateNestedOneWithoutBooking_itemsInput = {
   create?: Prisma.XOR<Prisma.experience_availabilityCreateWithoutBooking_itemsInput, Prisma.experience_availabilityUncheckedCreateWithoutBooking_itemsInput>
   connectOrCreate?: Prisma.experience_availabilityCreateOrConnectWithoutBooking_itemsInput
@@ -575,6 +587,20 @@ export type experience_availabilityUncheckedUpdateManyWithoutExperiencesNestedIn
   deleteMany?: Prisma.experience_availabilityScalarWhereInput | Prisma.experience_availabilityScalarWhereInput[]
 }
 
+export type experience_availabilityCreateNestedOneWithoutSlot_inventoryInput = {
+  create?: Prisma.XOR<Prisma.experience_availabilityCreateWithoutSlot_inventoryInput, Prisma.experience_availabilityUncheckedCreateWithoutSlot_inventoryInput>
+  connectOrCreate?: Prisma.experience_availabilityCreateOrConnectWithoutSlot_inventoryInput
+  connect?: Prisma.experience_availabilityWhereUniqueInput
+}
+
+export type experience_availabilityUpdateOneRequiredWithoutSlot_inventoryNestedInput = {
+  create?: Prisma.XOR<Prisma.experience_availabilityCreateWithoutSlot_inventoryInput, Prisma.experience_availabilityUncheckedCreateWithoutSlot_inventoryInput>
+  connectOrCreate?: Prisma.experience_availabilityCreateOrConnectWithoutSlot_inventoryInput
+  upsert?: Prisma.experience_availabilityUpsertWithoutSlot_inventoryInput
+  connect?: Prisma.experience_availabilityWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.experience_availabilityUpdateToOneWithWhereWithoutSlot_inventoryInput, Prisma.experience_availabilityUpdateWithoutSlot_inventoryInput>, Prisma.experience_availabilityUncheckedUpdateWithoutSlot_inventoryInput>
+}
+
 export type experience_availabilityCreateWithoutBooking_itemsInput = {
   id?: string
   date: Date | string
@@ -586,6 +612,7 @@ export type experience_availabilityCreateWithoutBooking_itemsInput = {
   is_blocked?: boolean
   created_at?: Date | string
   updated_at?: Date | string
+  slot_inventory?: Prisma.slot_inventoryCreateNestedManyWithoutExperience_availabilityInput
   experiences: Prisma.experiencesCreateNestedOneWithoutExperience_availabilityInput
 }
 
@@ -601,6 +628,7 @@ export type experience_availabilityUncheckedCreateWithoutBooking_itemsInput = {
   is_blocked?: boolean
   created_at?: Date | string
   updated_at?: Date | string
+  slot_inventory?: Prisma.slot_inventoryUncheckedCreateNestedManyWithoutExperience_availabilityInput
 }
 
 export type experience_availabilityCreateOrConnectWithoutBooking_itemsInput = {
@@ -630,6 +658,7 @@ export type experience_availabilityUpdateWithoutBooking_itemsInput = {
   is_blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  slot_inventory?: Prisma.slot_inventoryUpdateManyWithoutExperience_availabilityNestedInput
   experiences?: Prisma.experiencesUpdateOneRequiredWithoutExperience_availabilityNestedInput
 }
 
@@ -645,6 +674,7 @@ export type experience_availabilityUncheckedUpdateWithoutBooking_itemsInput = {
   is_blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  slot_inventory?: Prisma.slot_inventoryUncheckedUpdateManyWithoutExperience_availabilityNestedInput
 }
 
 export type experience_availabilityCreateWithoutExperiencesInput = {
@@ -659,6 +689,7 @@ export type experience_availabilityCreateWithoutExperiencesInput = {
   created_at?: Date | string
   updated_at?: Date | string
   booking_items?: Prisma.booking_itemsCreateNestedManyWithoutExperience_availabilityInput
+  slot_inventory?: Prisma.slot_inventoryCreateNestedManyWithoutExperience_availabilityInput
 }
 
 export type experience_availabilityUncheckedCreateWithoutExperiencesInput = {
@@ -673,6 +704,7 @@ export type experience_availabilityUncheckedCreateWithoutExperiencesInput = {
   created_at?: Date | string
   updated_at?: Date | string
   booking_items?: Prisma.booking_itemsUncheckedCreateNestedManyWithoutExperience_availabilityInput
+  slot_inventory?: Prisma.slot_inventoryUncheckedCreateNestedManyWithoutExperience_availabilityInput
 }
 
 export type experience_availabilityCreateOrConnectWithoutExperiencesInput = {
@@ -718,6 +750,82 @@ export type experience_availabilityScalarWhereInput = {
   updated_at?: Prisma.DateTimeFilter<"experience_availability"> | Date | string
 }
 
+export type experience_availabilityCreateWithoutSlot_inventoryInput = {
+  id?: string
+  date: Date | string
+  start_time: Date | string
+  end_time?: Date | string | null
+  total_spots: number
+  booked_spots?: number
+  price_override?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  is_blocked?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  booking_items?: Prisma.booking_itemsCreateNestedManyWithoutExperience_availabilityInput
+  experiences: Prisma.experiencesCreateNestedOneWithoutExperience_availabilityInput
+}
+
+export type experience_availabilityUncheckedCreateWithoutSlot_inventoryInput = {
+  id?: string
+  experience_id: string
+  date: Date | string
+  start_time: Date | string
+  end_time?: Date | string | null
+  total_spots: number
+  booked_spots?: number
+  price_override?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  is_blocked?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  booking_items?: Prisma.booking_itemsUncheckedCreateNestedManyWithoutExperience_availabilityInput
+}
+
+export type experience_availabilityCreateOrConnectWithoutSlot_inventoryInput = {
+  where: Prisma.experience_availabilityWhereUniqueInput
+  create: Prisma.XOR<Prisma.experience_availabilityCreateWithoutSlot_inventoryInput, Prisma.experience_availabilityUncheckedCreateWithoutSlot_inventoryInput>
+}
+
+export type experience_availabilityUpsertWithoutSlot_inventoryInput = {
+  update: Prisma.XOR<Prisma.experience_availabilityUpdateWithoutSlot_inventoryInput, Prisma.experience_availabilityUncheckedUpdateWithoutSlot_inventoryInput>
+  create: Prisma.XOR<Prisma.experience_availabilityCreateWithoutSlot_inventoryInput, Prisma.experience_availabilityUncheckedCreateWithoutSlot_inventoryInput>
+  where?: Prisma.experience_availabilityWhereInput
+}
+
+export type experience_availabilityUpdateToOneWithWhereWithoutSlot_inventoryInput = {
+  where?: Prisma.experience_availabilityWhereInput
+  data: Prisma.XOR<Prisma.experience_availabilityUpdateWithoutSlot_inventoryInput, Prisma.experience_availabilityUncheckedUpdateWithoutSlot_inventoryInput>
+}
+
+export type experience_availabilityUpdateWithoutSlot_inventoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  start_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  end_time?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  total_spots?: Prisma.IntFieldUpdateOperationsInput | number
+  booked_spots?: Prisma.IntFieldUpdateOperationsInput | number
+  price_override?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  is_blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  booking_items?: Prisma.booking_itemsUpdateManyWithoutExperience_availabilityNestedInput
+  experiences?: Prisma.experiencesUpdateOneRequiredWithoutExperience_availabilityNestedInput
+}
+
+export type experience_availabilityUncheckedUpdateWithoutSlot_inventoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  experience_id?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  start_time?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  end_time?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  total_spots?: Prisma.IntFieldUpdateOperationsInput | number
+  booked_spots?: Prisma.IntFieldUpdateOperationsInput | number
+  price_override?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  is_blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  booking_items?: Prisma.booking_itemsUncheckedUpdateManyWithoutExperience_availabilityNestedInput
+}
+
 export type experience_availabilityCreateManyExperiencesInput = {
   id?: string
   date: Date | string
@@ -743,6 +851,7 @@ export type experience_availabilityUpdateWithoutExperiencesInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   booking_items?: Prisma.booking_itemsUpdateManyWithoutExperience_availabilityNestedInput
+  slot_inventory?: Prisma.slot_inventoryUpdateManyWithoutExperience_availabilityNestedInput
 }
 
 export type experience_availabilityUncheckedUpdateWithoutExperiencesInput = {
@@ -757,6 +866,7 @@ export type experience_availabilityUncheckedUpdateWithoutExperiencesInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   booking_items?: Prisma.booking_itemsUncheckedUpdateManyWithoutExperience_availabilityNestedInput
+  slot_inventory?: Prisma.slot_inventoryUncheckedUpdateManyWithoutExperience_availabilityNestedInput
 }
 
 export type experience_availabilityUncheckedUpdateManyWithoutExperiencesInput = {
@@ -779,10 +889,12 @@ export type experience_availabilityUncheckedUpdateManyWithoutExperiencesInput = 
 
 export type Experience_availabilityCountOutputType = {
   booking_items: number
+  slot_inventory: number
 }
 
 export type Experience_availabilityCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   booking_items?: boolean | Experience_availabilityCountOutputTypeCountBooking_itemsArgs
+  slot_inventory?: boolean | Experience_availabilityCountOutputTypeCountSlot_inventoryArgs
 }
 
 /**
@@ -802,6 +914,13 @@ export type Experience_availabilityCountOutputTypeCountBooking_itemsArgs<ExtArgs
   where?: Prisma.booking_itemsWhereInput
 }
 
+/**
+ * Experience_availabilityCountOutputType without action
+ */
+export type Experience_availabilityCountOutputTypeCountSlot_inventoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.slot_inventoryWhereInput
+}
+
 
 export type experience_availabilitySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -816,6 +935,7 @@ export type experience_availabilitySelect<ExtArgs extends runtime.Types.Extensio
   created_at?: boolean
   updated_at?: boolean
   booking_items?: boolean | Prisma.experience_availability$booking_itemsArgs<ExtArgs>
+  slot_inventory?: boolean | Prisma.experience_availability$slot_inventoryArgs<ExtArgs>
   experiences?: boolean | Prisma.experiencesDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.Experience_availabilityCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["experience_availability"]>
@@ -867,6 +987,7 @@ export type experience_availabilitySelectScalar = {
 export type experience_availabilityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "experience_id" | "date" | "start_time" | "end_time" | "total_spots" | "booked_spots" | "price_override" | "is_blocked" | "created_at" | "updated_at", ExtArgs["result"]["experience_availability"]>
 export type experience_availabilityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   booking_items?: boolean | Prisma.experience_availability$booking_itemsArgs<ExtArgs>
+  slot_inventory?: boolean | Prisma.experience_availability$slot_inventoryArgs<ExtArgs>
   experiences?: boolean | Prisma.experiencesDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.Experience_availabilityCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -881,6 +1002,7 @@ export type $experience_availabilityPayload<ExtArgs extends runtime.Types.Extens
   name: "experience_availability"
   objects: {
     booking_items: Prisma.$booking_itemsPayload<ExtArgs>[]
+    slot_inventory: Prisma.$slot_inventoryPayload<ExtArgs>[]
     experiences: Prisma.$experiencesPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1290,6 +1412,7 @@ readonly fields: experience_availabilityFieldRefs;
 export interface Prisma__experience_availabilityClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   booking_items<T extends Prisma.experience_availability$booking_itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.experience_availability$booking_itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$booking_itemsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  slot_inventory<T extends Prisma.experience_availability$slot_inventoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.experience_availability$slot_inventoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$slot_inventoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   experiences<T extends Prisma.experiencesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.experiencesDefaultArgs<ExtArgs>>): Prisma.Prisma__experiencesClient<runtime.Types.Result.GetResult<Prisma.$experiencesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1753,6 +1876,30 @@ export type experience_availability$booking_itemsArgs<ExtArgs extends runtime.Ty
   take?: number
   skip?: number
   distinct?: Prisma.Booking_itemsScalarFieldEnum | Prisma.Booking_itemsScalarFieldEnum[]
+}
+
+/**
+ * experience_availability.slot_inventory
+ */
+export type experience_availability$slot_inventoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the slot_inventory
+   */
+  select?: Prisma.slot_inventorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the slot_inventory
+   */
+  omit?: Prisma.slot_inventoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.slot_inventoryInclude<ExtArgs> | null
+  where?: Prisma.slot_inventoryWhereInput
+  orderBy?: Prisma.slot_inventoryOrderByWithRelationInput | Prisma.slot_inventoryOrderByWithRelationInput[]
+  cursor?: Prisma.slot_inventoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Slot_inventoryScalarFieldEnum | Prisma.Slot_inventoryScalarFieldEnum[]
 }
 
 /**

@@ -33,12 +33,14 @@ function formatLongDate(dateStr: string) {
 }
 
 function formatShortTime(time: string) {
-  const [h, m] = time.split(':').map(Number)
+  const hhmm = time.includes('T') ? time.slice(11, 16) : time
+    const [h, m] = hhmm.split(':').map(Number)
   return `${h}:${String(m).padStart(2, '0')}`
 }
 
 function formatTime(time: string) {
-  const [h, m] = time.split(':').map(Number)
+  const hhmm = time.includes('T') ? time.slice(11, 16) : time
+    const [h, m] = hhmm.split(':').map(Number)
   const ampm = h >= 12 ? 'pm' : 'am'
   const h12 = h % 12 || 12
   return `${h12}:${String(m).padStart(2, '0')} ${ampm}`

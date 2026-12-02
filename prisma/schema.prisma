@@ -84,6 +84,7 @@ model booking_items {
   payments                payments[]
   reviews                 reviews?
   tickets                 tickets?
+  booking_item_lines      booking_item_lines[]
 
   @@index([booking_id], map: "idx_booking_items_booking")
   @@index([experience_id], map: "idx_booking_items_experience")
@@ -269,19 +270,20 @@ model destinations {
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 model experience_availability {
-  id             String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  experience_id  String          @db.Uuid
-  date           DateTime        @db.Date
-  start_time     DateTime        @db.Time(6)
-  end_time       DateTime?       @db.Time(6)
+  id             String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  experience_id  String           @db.Uuid
+  date           DateTime         @db.Date
+  start_time     DateTime         @db.Time(6)
+  end_time       DateTime?        @db.Time(6)
   total_spots    Int
-  booked_spots   Int             @default(0)
-  price_override Decimal?        @db.Decimal(10, 2)
-  is_blocked     Boolean         @default(false)
-  created_at     DateTime        @default(now()) @db.Timestamptz(6)
-  updated_at     DateTime        @default(now()) @db.Timestamptz(6)
+  booked_spots   Int              @default(0)
+  price_override Decimal?         @db.Decimal(10, 2)
+  is_blocked     Boolean          @default(false)
+  created_at     DateTime         @default(now()) @db.Timestamptz(6)
+  updated_at     DateTime         @default(now()) @db.Timestamptz(6)
   booking_items  booking_items[]
-  experiences    experiences     @relation(fields: [experience_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  slot_inventory slot_inventory[]
+  experiences    experiences      @relation(fields: [experience_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@index([experience_id, date], map: "idx_experience_availability_lookup", where: raw("(is_blocked = false)"))
 }
@@ -337,6 +339,7 @@ model experiences {
   destination_recommendations destination_recommendations[]
   experience_availability     experience_availability[]
   experience_images           experience_images[]
+  ticket_types                ticket_types[]
   categories                  categories                    @relation(fields: [category_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
   destinations                destinations                  @relation(fields: [destination_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
   provider_profiles           provider_profiles             @relation(fields: [provider_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
@@ -667,4 +670,76 @@ enum user_role {
   tourist
   provider
   admin
+}
+
+/// Tipo de boleto de una experiencia (p. ej. Estándar, VIP). specs.md §5.3
+model ticket_types {
+  id                   String                 @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  experience_id        String                 @db.Uuid
+  name_es              String
+  name_en              String?
+  description_es       String?
+  description_en       String?
+  sort_order           Int                    @default(0)
+  is_active            Boolean                @default(true)
+  created_at           DateTime               @default(now()) @db.Timestamptz(6)
+  updated_at           DateTime               @default(now()) @db.Timestamptz(6)
+  experiences          experiences            @relation(fields: [experience_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  ticket_subcategories ticket_subcategories[]
+
+  @@index([experience_id], map: "idx_ticket_types_experience")
+}
+
+/// Subcategoría de un tipo de boleto (p. ej. Adulto, Niño, INAPAM) con precio base.
+model ticket_subcategories {
+  id                 String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  ticket_type_id     String               @db.Uuid
+  name_es            String
+  name_en            String?
+  base_price         Decimal              @db.Decimal(10, 2)
+  min_age            Int?
+  max_age            Int?
+  min_per_order      Int                  @default(0)
+  max_per_order      Int?
+  sort_order         Int                  @default(0)
+  is_active          Boolean              @default(true)
+  created_at         DateTime             @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime             @default(now()) @db.Timestamptz(6)
+  ticket_types       ticket_types         @relation(fields: [ticket_type_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  slot_inventory     slot_inventory[]
+  booking_item_lines booking_item_lines[]
+
+  @@index([ticket_type_id], map: "idx_ticket_subcategories_type")
+}
+
+/// Stock y precio por slot × subcategoría. Sin fila = sin límite propio (solo el cupo del slot) y precio base.
+/// El cupo total compartido del slot es experience_availability.total_spots.
+model slot_inventory {
+  id                      String                  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  availability_id         String                  @db.Uuid
+  subcategory_id          String                  @db.Uuid
+  stock                   Int?
+  booked                  Int                     @default(0)
+  price_override          Decimal?                @db.Decimal(10, 2)
+  created_at              DateTime                @default(now()) @db.Timestamptz(6)
+  updated_at              DateTime                @default(now()) @db.Timestamptz(6)
+  experience_availability experience_availability @relation(fields: [availability_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  ticket_subcategories    ticket_subcategories    @relation(fields: [subcategory_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([availability_id, subcategory_id], map: "uq_slot_inventory")
+}
+
+/// Desglose de un booking_item por subcategoría (2 adultos + 1 niño).
+model booking_item_lines {
+  id                   String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  booking_item_id      String               @db.Uuid
+  subcategory_id       String               @db.Uuid
+  label                String
+  quantity             Int
+  unit_price           Decimal              @db.Decimal(10, 2)
+  created_at           DateTime             @default(now()) @db.Timestamptz(6)
+  booking_items        booking_items        @relation(fields: [booking_item_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  ticket_subcategories ticket_subcategories @relation(fields: [subcategory_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([booking_item_id], map: "idx_booking_item_lines_item")
 }

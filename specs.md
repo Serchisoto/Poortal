@@ -84,8 +84,8 @@ Leyenda: ✅ hecho · 🟡 parcial · ❌ falta
 |--------|--------|-------|
 | Registro rápido → aprobación → perfil completo | ✅ | `provider_status`: `pending_review → approved_incomplete → active` |
 | Documentos (KYC) | 🟡 | El modelo `provider_documents` existe; falta revisar el flujo de carga y de revisión |
-| Wizard de experiencia | 🟡 | `experience-form`; falta la jerarquía de boletos (§5.3) |
-| Gestor de disponibilidad (slots) | 🟡 | Hay 1 precio y 1 stock por slot; no hay tipos de boleto |
+| Wizard de experiencia | 🟡 | `experience-form` + gestor de boletos (F1a). Falta el wizard de 6 pasos (F1b) |
+| Gestor de disponibilidad (slots) | ✅ | Cupo total por slot + stock y precio opcionales por boleto (F1a) |
 | Órdenes: aceptar / rechazar | 🟡 | La acción manual existe; **no hay expiración a 24 h ni reembolso real** |
 | Validador QR en navegador | ✅ | `html5-qrcode` |
 | Notificaciones in-app | ✅ | Falta push/email en todos los eventos |
@@ -365,7 +365,7 @@ Nuevas: `CRON_SECRET`, `QR_SIGNING_SECRET`, `STRIPE_CONNECT_WEBHOOK_SECRET`, `SE
 | Fase | Contenido | Dependencias |
 |------|-----------|--------------|
 | **F0 — Higiene** | README con setup, `.env.example`, quitar `.DS_Store` y `Landing`, CI (lint + typecheck), seeds | — |
-| **F1 — Boletos jerárquicos** | §5.3 + migración §6 + wizard de 6 pasos + selector en el detalle | F0 |
+| **F1 — Boletos jerárquicos** | **F1a ✅:** schema + migración §6, gestor de tipos/subcategorías, inventario por slot, selector en el detalle, reserva atómica con precios del servidor. **F1b:** wizard de 6 pasos, desglose en wallet y órdenes del proveedor, flujos tours/nightlife con selector | F0 |
 | **F2 — Pagos** | Stripe SDK, checkout, webhook, Connect onboarding, captura, reembolsos | F1 |
 | **F3 — Órdenes y jobs** | Ventana de 24 h, recordatorios, auto-accept, cancelaciones con reembolso real | F2 |
 | **F4 — Finanzas y admin** | Liquidaciones, conciliación, disputas, configuración, score, auditoría | F2 |

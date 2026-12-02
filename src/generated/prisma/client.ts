@@ -176,3 +176,24 @@ export type subcategories = Prisma.subcategoriesModel
  * 
  */
 export type tickets = Prisma.ticketsModel
+/**
+ * Model ticket_types
+ * Tipo de boleto de una experiencia (p. ej. Estándar, VIP). specs.md §5.3
+ */
+export type ticket_types = Prisma.ticket_typesModel
+/**
+ * Model ticket_subcategories
+ * Subcategoría de un tipo de boleto (p. ej. Adulto, Niño, INAPAM) con precio base.
+ */
+export type ticket_subcategories = Prisma.ticket_subcategoriesModel
+/**
+ * Model slot_inventory
+ * Stock y precio por slot × subcategoría. Sin fila = sin límite propio (solo el cupo del slot) y precio base.
+ * El cupo total compartido del slot es experience_availability.total_spots.
+ */
+export type slot_inventory = Prisma.slot_inventoryModel
+/**
+ * Model booking_item_lines
+ * Desglose de un booking_item por subcategoría (2 adultos + 1 niño).
+ */
+export type booking_item_lines = Prisma.booking_item_linesModel

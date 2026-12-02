@@ -312,6 +312,7 @@ export type booking_itemsWhereInput = {
   payments?: Prisma.PaymentsListRelationFilter
   reviews?: Prisma.XOR<Prisma.ReviewsNullableScalarRelationFilter, Prisma.reviewsWhereInput> | null
   tickets?: Prisma.XOR<Prisma.TicketsNullableScalarRelationFilter, Prisma.ticketsWhereInput> | null
+  booking_item_lines?: Prisma.Booking_item_linesListRelationFilter
 }
 
 export type booking_itemsOrderByWithRelationInput = {
@@ -338,6 +339,7 @@ export type booking_itemsOrderByWithRelationInput = {
   payments?: Prisma.paymentsOrderByRelationAggregateInput
   reviews?: Prisma.reviewsOrderByWithRelationInput
   tickets?: Prisma.ticketsOrderByWithRelationInput
+  booking_item_lines?: Prisma.booking_item_linesOrderByRelationAggregateInput
 }
 
 export type booking_itemsWhereUniqueInput = Prisma.AtLeast<{
@@ -367,6 +369,7 @@ export type booking_itemsWhereUniqueInput = Prisma.AtLeast<{
   payments?: Prisma.PaymentsListRelationFilter
   reviews?: Prisma.XOR<Prisma.ReviewsNullableScalarRelationFilter, Prisma.reviewsWhereInput> | null
   tickets?: Prisma.XOR<Prisma.TicketsNullableScalarRelationFilter, Prisma.ticketsWhereInput> | null
+  booking_item_lines?: Prisma.Booking_item_linesListRelationFilter
 }, "id">
 
 export type booking_itemsOrderByWithAggregationInput = {
@@ -433,6 +436,7 @@ export type booking_itemsCreateInput = {
   payments?: Prisma.paymentsCreateNestedManyWithoutBooking_itemsInput
   reviews?: Prisma.reviewsCreateNestedOneWithoutBooking_itemsInput
   tickets?: Prisma.ticketsCreateNestedOneWithoutBooking_itemsInput
+  booking_item_lines?: Prisma.booking_item_linesCreateNestedManyWithoutBooking_itemsInput
 }
 
 export type booking_itemsUncheckedCreateInput = {
@@ -455,6 +459,7 @@ export type booking_itemsUncheckedCreateInput = {
   payments?: Prisma.paymentsUncheckedCreateNestedManyWithoutBooking_itemsInput
   reviews?: Prisma.reviewsUncheckedCreateNestedOneWithoutBooking_itemsInput
   tickets?: Prisma.ticketsUncheckedCreateNestedOneWithoutBooking_itemsInput
+  booking_item_lines?: Prisma.booking_item_linesUncheckedCreateNestedManyWithoutBooking_itemsInput
 }
 
 export type booking_itemsUpdateInput = {
@@ -477,6 +482,7 @@ export type booking_itemsUpdateInput = {
   payments?: Prisma.paymentsUpdateManyWithoutBooking_itemsNestedInput
   reviews?: Prisma.reviewsUpdateOneWithoutBooking_itemsNestedInput
   tickets?: Prisma.ticketsUpdateOneWithoutBooking_itemsNestedInput
+  booking_item_lines?: Prisma.booking_item_linesUpdateManyWithoutBooking_itemsNestedInput
 }
 
 export type booking_itemsUncheckedUpdateInput = {
@@ -499,6 +505,7 @@ export type booking_itemsUncheckedUpdateInput = {
   payments?: Prisma.paymentsUncheckedUpdateManyWithoutBooking_itemsNestedInput
   reviews?: Prisma.reviewsUncheckedUpdateOneWithoutBooking_itemsNestedInput
   tickets?: Prisma.ticketsUncheckedUpdateOneWithoutBooking_itemsNestedInput
+  booking_item_lines?: Prisma.booking_item_linesUncheckedUpdateManyWithoutBooking_itemsNestedInput
 }
 
 export type booking_itemsCreateManyInput = {
@@ -885,6 +892,20 @@ export type booking_itemsUpdateOneRequiredWithoutTicketsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.booking_itemsUpdateToOneWithWhereWithoutTicketsInput, Prisma.booking_itemsUpdateWithoutTicketsInput>, Prisma.booking_itemsUncheckedUpdateWithoutTicketsInput>
 }
 
+export type booking_itemsCreateNestedOneWithoutBooking_item_linesInput = {
+  create?: Prisma.XOR<Prisma.booking_itemsCreateWithoutBooking_item_linesInput, Prisma.booking_itemsUncheckedCreateWithoutBooking_item_linesInput>
+  connectOrCreate?: Prisma.booking_itemsCreateOrConnectWithoutBooking_item_linesInput
+  connect?: Prisma.booking_itemsWhereUniqueInput
+}
+
+export type booking_itemsUpdateOneRequiredWithoutBooking_item_linesNestedInput = {
+  create?: Prisma.XOR<Prisma.booking_itemsCreateWithoutBooking_item_linesInput, Prisma.booking_itemsUncheckedCreateWithoutBooking_item_linesInput>
+  connectOrCreate?: Prisma.booking_itemsCreateOrConnectWithoutBooking_item_linesInput
+  upsert?: Prisma.booking_itemsUpsertWithoutBooking_item_linesInput
+  connect?: Prisma.booking_itemsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.booking_itemsUpdateToOneWithWhereWithoutBooking_item_linesInput, Prisma.booking_itemsUpdateWithoutBooking_item_linesInput>, Prisma.booking_itemsUncheckedUpdateWithoutBooking_item_linesInput>
+}
+
 export type booking_itemsCreateWithoutBookingsInput = {
   id?: string
   status?: $Enums.booking_item_status
@@ -904,6 +925,7 @@ export type booking_itemsCreateWithoutBookingsInput = {
   payments?: Prisma.paymentsCreateNestedManyWithoutBooking_itemsInput
   reviews?: Prisma.reviewsCreateNestedOneWithoutBooking_itemsInput
   tickets?: Prisma.ticketsCreateNestedOneWithoutBooking_itemsInput
+  booking_item_lines?: Prisma.booking_item_linesCreateNestedManyWithoutBooking_itemsInput
 }
 
 export type booking_itemsUncheckedCreateWithoutBookingsInput = {
@@ -925,6 +947,7 @@ export type booking_itemsUncheckedCreateWithoutBookingsInput = {
   payments?: Prisma.paymentsUncheckedCreateNestedManyWithoutBooking_itemsInput
   reviews?: Prisma.reviewsUncheckedCreateNestedOneWithoutBooking_itemsInput
   tickets?: Prisma.ticketsUncheckedCreateNestedOneWithoutBooking_itemsInput
+  booking_item_lines?: Prisma.booking_item_linesUncheckedCreateNestedManyWithoutBooking_itemsInput
 }
 
 export type booking_itemsCreateOrConnectWithoutBookingsInput = {
@@ -993,6 +1016,7 @@ export type booking_itemsCreateWithoutCancellationsInput = {
   payments?: Prisma.paymentsCreateNestedManyWithoutBooking_itemsInput
   reviews?: Prisma.reviewsCreateNestedOneWithoutBooking_itemsInput
   tickets?: Prisma.ticketsCreateNestedOneWithoutBooking_itemsInput
+  booking_item_lines?: Prisma.booking_item_linesCreateNestedManyWithoutBooking_itemsInput
 }
 
 export type booking_itemsUncheckedCreateWithoutCancellationsInput = {
@@ -1014,6 +1038,7 @@ export type booking_itemsUncheckedCreateWithoutCancellationsInput = {
   payments?: Prisma.paymentsUncheckedCreateNestedManyWithoutBooking_itemsInput
   reviews?: Prisma.reviewsUncheckedCreateNestedOneWithoutBooking_itemsInput
   tickets?: Prisma.ticketsUncheckedCreateNestedOneWithoutBooking_itemsInput
+  booking_item_lines?: Prisma.booking_item_linesUncheckedCreateNestedManyWithoutBooking_itemsInput
 }
 
 export type booking_itemsCreateOrConnectWithoutCancellationsInput = {
@@ -1051,6 +1076,7 @@ export type booking_itemsUpdateWithoutCancellationsInput = {
   payments?: Prisma.paymentsUpdateManyWithoutBooking_itemsNestedInput
   reviews?: Prisma.reviewsUpdateOneWithoutBooking_itemsNestedInput
   tickets?: Prisma.ticketsUpdateOneWithoutBooking_itemsNestedInput
+  booking_item_lines?: Prisma.booking_item_linesUpdateManyWithoutBooking_itemsNestedInput
 }
 
 export type booking_itemsUncheckedUpdateWithoutCancellationsInput = {
@@ -1072,6 +1098,7 @@ export type booking_itemsUncheckedUpdateWithoutCancellationsInput = {
   payments?: Prisma.paymentsUncheckedUpdateManyWithoutBooking_itemsNestedInput
   reviews?: Prisma.reviewsUncheckedUpdateOneWithoutBooking_itemsNestedInput
   tickets?: Prisma.ticketsUncheckedUpdateOneWithoutBooking_itemsNestedInput
+  booking_item_lines?: Prisma.booking_item_linesUncheckedUpdateManyWithoutBooking_itemsNestedInput
 }
 
 export type booking_itemsCreateWithoutExperience_availabilityInput = {
@@ -1093,6 +1120,7 @@ export type booking_itemsCreateWithoutExperience_availabilityInput = {
   payments?: Prisma.paymentsCreateNestedManyWithoutBooking_itemsInput
   reviews?: Prisma.reviewsCreateNestedOneWithoutBooking_itemsInput
   tickets?: Prisma.ticketsCreateNestedOneWithoutBooking_itemsInput
+  booking_item_lines?: Prisma.booking_item_linesCreateNestedManyWithoutBooking_itemsInput
 }
 
 export type booking_itemsUncheckedCreateWithoutExperience_availabilityInput = {
@@ -1114,6 +1142,7 @@ export type booking_itemsUncheckedCreateWithoutExperience_availabilityInput = {
   payments?: Prisma.paymentsUncheckedCreateNestedManyWithoutBooking_itemsInput
   reviews?: Prisma.reviewsUncheckedCreateNestedOneWithoutBooking_itemsInput
   tickets?: Prisma.ticketsUncheckedCreateNestedOneWithoutBooking_itemsInput
+  booking_item_lines?: Prisma.booking_item_linesUncheckedCreateNestedManyWithoutBooking_itemsInput
 }
 
 export type booking_itemsCreateOrConnectWithoutExperience_availabilityInput = {
@@ -1161,6 +1190,7 @@ export type booking_itemsCreateWithoutExperiencesInput = {
   payments?: Prisma.paymentsCreateNestedManyWithoutBooking_itemsInput
   reviews?: Prisma.reviewsCreateNestedOneWithoutBooking_itemsInput
   tickets?: Prisma.ticketsCreateNestedOneWithoutBooking_itemsInput
+  booking_item_lines?: Prisma.booking_item_linesCreateNestedManyWithoutBooking_itemsInput
 }
 
 export type booking_itemsUncheckedCreateWithoutExperiencesInput = {
@@ -1182,6 +1212,7 @@ export type booking_itemsUncheckedCreateWithoutExperiencesInput = {
   payments?: Prisma.paymentsUncheckedCreateNestedManyWithoutBooking_itemsInput
   reviews?: Prisma.reviewsUncheckedCreateNestedOneWithoutBooking_itemsInput
   tickets?: Prisma.ticketsUncheckedCreateNestedOneWithoutBooking_itemsInput
+  booking_item_lines?: Prisma.booking_item_linesUncheckedCreateNestedManyWithoutBooking_itemsInput
 }
 
 export type booking_itemsCreateOrConnectWithoutExperiencesInput = {
@@ -1229,6 +1260,7 @@ export type booking_itemsCreateWithoutPaymentsInput = {
   cancellations?: Prisma.cancellationsCreateNestedManyWithoutBooking_itemsInput
   reviews?: Prisma.reviewsCreateNestedOneWithoutBooking_itemsInput
   tickets?: Prisma.ticketsCreateNestedOneWithoutBooking_itemsInput
+  booking_item_lines?: Prisma.booking_item_linesCreateNestedManyWithoutBooking_itemsInput
 }
 
 export type booking_itemsUncheckedCreateWithoutPaymentsInput = {
@@ -1250,6 +1282,7 @@ export type booking_itemsUncheckedCreateWithoutPaymentsInput = {
   cancellations?: Prisma.cancellationsUncheckedCreateNestedManyWithoutBooking_itemsInput
   reviews?: Prisma.reviewsUncheckedCreateNestedOneWithoutBooking_itemsInput
   tickets?: Prisma.ticketsUncheckedCreateNestedOneWithoutBooking_itemsInput
+  booking_item_lines?: Prisma.booking_item_linesUncheckedCreateNestedManyWithoutBooking_itemsInput
 }
 
 export type booking_itemsCreateOrConnectWithoutPaymentsInput = {
@@ -1287,6 +1320,7 @@ export type booking_itemsUpdateWithoutPaymentsInput = {
   cancellations?: Prisma.cancellationsUpdateManyWithoutBooking_itemsNestedInput
   reviews?: Prisma.reviewsUpdateOneWithoutBooking_itemsNestedInput
   tickets?: Prisma.ticketsUpdateOneWithoutBooking_itemsNestedInput
+  booking_item_lines?: Prisma.booking_item_linesUpdateManyWithoutBooking_itemsNestedInput
 }
 
 export type booking_itemsUncheckedUpdateWithoutPaymentsInput = {
@@ -1308,6 +1342,7 @@ export type booking_itemsUncheckedUpdateWithoutPaymentsInput = {
   cancellations?: Prisma.cancellationsUncheckedUpdateManyWithoutBooking_itemsNestedInput
   reviews?: Prisma.reviewsUncheckedUpdateOneWithoutBooking_itemsNestedInput
   tickets?: Prisma.ticketsUncheckedUpdateOneWithoutBooking_itemsNestedInput
+  booking_item_lines?: Prisma.booking_item_linesUncheckedUpdateManyWithoutBooking_itemsNestedInput
 }
 
 export type booking_itemsCreateWithoutProvider_profilesInput = {
@@ -1329,6 +1364,7 @@ export type booking_itemsCreateWithoutProvider_profilesInput = {
   payments?: Prisma.paymentsCreateNestedManyWithoutBooking_itemsInput
   reviews?: Prisma.reviewsCreateNestedOneWithoutBooking_itemsInput
   tickets?: Prisma.ticketsCreateNestedOneWithoutBooking_itemsInput
+  booking_item_lines?: Prisma.booking_item_linesCreateNestedManyWithoutBooking_itemsInput
 }
 
 export type booking_itemsUncheckedCreateWithoutProvider_profilesInput = {
@@ -1350,6 +1386,7 @@ export type booking_itemsUncheckedCreateWithoutProvider_profilesInput = {
   payments?: Prisma.paymentsUncheckedCreateNestedManyWithoutBooking_itemsInput
   reviews?: Prisma.reviewsUncheckedCreateNestedOneWithoutBooking_itemsInput
   tickets?: Prisma.ticketsUncheckedCreateNestedOneWithoutBooking_itemsInput
+  booking_item_lines?: Prisma.booking_item_linesUncheckedCreateNestedManyWithoutBooking_itemsInput
 }
 
 export type booking_itemsCreateOrConnectWithoutProvider_profilesInput = {
@@ -1397,6 +1434,7 @@ export type booking_itemsCreateWithoutReviewsInput = {
   cancellations?: Prisma.cancellationsCreateNestedManyWithoutBooking_itemsInput
   payments?: Prisma.paymentsCreateNestedManyWithoutBooking_itemsInput
   tickets?: Prisma.ticketsCreateNestedOneWithoutBooking_itemsInput
+  booking_item_lines?: Prisma.booking_item_linesCreateNestedManyWithoutBooking_itemsInput
 }
 
 export type booking_itemsUncheckedCreateWithoutReviewsInput = {
@@ -1418,6 +1456,7 @@ export type booking_itemsUncheckedCreateWithoutReviewsInput = {
   cancellations?: Prisma.cancellationsUncheckedCreateNestedManyWithoutBooking_itemsInput
   payments?: Prisma.paymentsUncheckedCreateNestedManyWithoutBooking_itemsInput
   tickets?: Prisma.ticketsUncheckedCreateNestedOneWithoutBooking_itemsInput
+  booking_item_lines?: Prisma.booking_item_linesUncheckedCreateNestedManyWithoutBooking_itemsInput
 }
 
 export type booking_itemsCreateOrConnectWithoutReviewsInput = {
@@ -1455,6 +1494,7 @@ export type booking_itemsUpdateWithoutReviewsInput = {
   cancellations?: Prisma.cancellationsUpdateManyWithoutBooking_itemsNestedInput
   payments?: Prisma.paymentsUpdateManyWithoutBooking_itemsNestedInput
   tickets?: Prisma.ticketsUpdateOneWithoutBooking_itemsNestedInput
+  booking_item_lines?: Prisma.booking_item_linesUpdateManyWithoutBooking_itemsNestedInput
 }
 
 export type booking_itemsUncheckedUpdateWithoutReviewsInput = {
@@ -1476,6 +1516,7 @@ export type booking_itemsUncheckedUpdateWithoutReviewsInput = {
   cancellations?: Prisma.cancellationsUncheckedUpdateManyWithoutBooking_itemsNestedInput
   payments?: Prisma.paymentsUncheckedUpdateManyWithoutBooking_itemsNestedInput
   tickets?: Prisma.ticketsUncheckedUpdateOneWithoutBooking_itemsNestedInput
+  booking_item_lines?: Prisma.booking_item_linesUncheckedUpdateManyWithoutBooking_itemsNestedInput
 }
 
 export type booking_itemsCreateWithoutTicketsInput = {
@@ -1497,6 +1538,7 @@ export type booking_itemsCreateWithoutTicketsInput = {
   cancellations?: Prisma.cancellationsCreateNestedManyWithoutBooking_itemsInput
   payments?: Prisma.paymentsCreateNestedManyWithoutBooking_itemsInput
   reviews?: Prisma.reviewsCreateNestedOneWithoutBooking_itemsInput
+  booking_item_lines?: Prisma.booking_item_linesCreateNestedManyWithoutBooking_itemsInput
 }
 
 export type booking_itemsUncheckedCreateWithoutTicketsInput = {
@@ -1518,6 +1560,7 @@ export type booking_itemsUncheckedCreateWithoutTicketsInput = {
   cancellations?: Prisma.cancellationsUncheckedCreateNestedManyWithoutBooking_itemsInput
   payments?: Prisma.paymentsUncheckedCreateNestedManyWithoutBooking_itemsInput
   reviews?: Prisma.reviewsUncheckedCreateNestedOneWithoutBooking_itemsInput
+  booking_item_lines?: Prisma.booking_item_linesUncheckedCreateNestedManyWithoutBooking_itemsInput
 }
 
 export type booking_itemsCreateOrConnectWithoutTicketsInput = {
@@ -1555,6 +1598,7 @@ export type booking_itemsUpdateWithoutTicketsInput = {
   cancellations?: Prisma.cancellationsUpdateManyWithoutBooking_itemsNestedInput
   payments?: Prisma.paymentsUpdateManyWithoutBooking_itemsNestedInput
   reviews?: Prisma.reviewsUpdateOneWithoutBooking_itemsNestedInput
+  booking_item_lines?: Prisma.booking_item_linesUpdateManyWithoutBooking_itemsNestedInput
 }
 
 export type booking_itemsUncheckedUpdateWithoutTicketsInput = {
@@ -1576,6 +1620,111 @@ export type booking_itemsUncheckedUpdateWithoutTicketsInput = {
   cancellations?: Prisma.cancellationsUncheckedUpdateManyWithoutBooking_itemsNestedInput
   payments?: Prisma.paymentsUncheckedUpdateManyWithoutBooking_itemsNestedInput
   reviews?: Prisma.reviewsUncheckedUpdateOneWithoutBooking_itemsNestedInput
+  booking_item_lines?: Prisma.booking_item_linesUncheckedUpdateManyWithoutBooking_itemsNestedInput
+}
+
+export type booking_itemsCreateWithoutBooking_item_linesInput = {
+  id?: string
+  status?: $Enums.booking_item_status
+  quantity?: number
+  unit_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  service_date: Date | string
+  service_time?: Date | string | null
+  provider_message?: string | null
+  responded_at?: Date | string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  experience_availability?: Prisma.experience_availabilityCreateNestedOneWithoutBooking_itemsInput
+  bookings: Prisma.bookingsCreateNestedOneWithoutBooking_itemsInput
+  experiences: Prisma.experiencesCreateNestedOneWithoutBooking_itemsInput
+  provider_profiles: Prisma.provider_profilesCreateNestedOneWithoutBooking_itemsInput
+  cancellations?: Prisma.cancellationsCreateNestedManyWithoutBooking_itemsInput
+  payments?: Prisma.paymentsCreateNestedManyWithoutBooking_itemsInput
+  reviews?: Prisma.reviewsCreateNestedOneWithoutBooking_itemsInput
+  tickets?: Prisma.ticketsCreateNestedOneWithoutBooking_itemsInput
+}
+
+export type booking_itemsUncheckedCreateWithoutBooking_item_linesInput = {
+  id?: string
+  booking_id: string
+  experience_id: string
+  availability_id?: string | null
+  provider_id: string
+  status?: $Enums.booking_item_status
+  quantity?: number
+  unit_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  service_date: Date | string
+  service_time?: Date | string | null
+  provider_message?: string | null
+  responded_at?: Date | string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  cancellations?: Prisma.cancellationsUncheckedCreateNestedManyWithoutBooking_itemsInput
+  payments?: Prisma.paymentsUncheckedCreateNestedManyWithoutBooking_itemsInput
+  reviews?: Prisma.reviewsUncheckedCreateNestedOneWithoutBooking_itemsInput
+  tickets?: Prisma.ticketsUncheckedCreateNestedOneWithoutBooking_itemsInput
+}
+
+export type booking_itemsCreateOrConnectWithoutBooking_item_linesInput = {
+  where: Prisma.booking_itemsWhereUniqueInput
+  create: Prisma.XOR<Prisma.booking_itemsCreateWithoutBooking_item_linesInput, Prisma.booking_itemsUncheckedCreateWithoutBooking_item_linesInput>
+}
+
+export type booking_itemsUpsertWithoutBooking_item_linesInput = {
+  update: Prisma.XOR<Prisma.booking_itemsUpdateWithoutBooking_item_linesInput, Prisma.booking_itemsUncheckedUpdateWithoutBooking_item_linesInput>
+  create: Prisma.XOR<Prisma.booking_itemsCreateWithoutBooking_item_linesInput, Prisma.booking_itemsUncheckedCreateWithoutBooking_item_linesInput>
+  where?: Prisma.booking_itemsWhereInput
+}
+
+export type booking_itemsUpdateToOneWithWhereWithoutBooking_item_linesInput = {
+  where?: Prisma.booking_itemsWhereInput
+  data: Prisma.XOR<Prisma.booking_itemsUpdateWithoutBooking_item_linesInput, Prisma.booking_itemsUncheckedUpdateWithoutBooking_item_linesInput>
+}
+
+export type booking_itemsUpdateWithoutBooking_item_linesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.Enumbooking_item_statusFieldUpdateOperationsInput | $Enums.booking_item_status
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  unit_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  service_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  service_time?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  provider_message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responded_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  experience_availability?: Prisma.experience_availabilityUpdateOneWithoutBooking_itemsNestedInput
+  bookings?: Prisma.bookingsUpdateOneRequiredWithoutBooking_itemsNestedInput
+  experiences?: Prisma.experiencesUpdateOneRequiredWithoutBooking_itemsNestedInput
+  provider_profiles?: Prisma.provider_profilesUpdateOneRequiredWithoutBooking_itemsNestedInput
+  cancellations?: Prisma.cancellationsUpdateManyWithoutBooking_itemsNestedInput
+  payments?: Prisma.paymentsUpdateManyWithoutBooking_itemsNestedInput
+  reviews?: Prisma.reviewsUpdateOneWithoutBooking_itemsNestedInput
+  tickets?: Prisma.ticketsUpdateOneWithoutBooking_itemsNestedInput
+}
+
+export type booking_itemsUncheckedUpdateWithoutBooking_item_linesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  booking_id?: Prisma.StringFieldUpdateOperationsInput | string
+  experience_id?: Prisma.StringFieldUpdateOperationsInput | string
+  availability_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider_id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.Enumbooking_item_statusFieldUpdateOperationsInput | $Enums.booking_item_status
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  unit_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  service_date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  service_time?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  provider_message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responded_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cancellations?: Prisma.cancellationsUncheckedUpdateManyWithoutBooking_itemsNestedInput
+  payments?: Prisma.paymentsUncheckedUpdateManyWithoutBooking_itemsNestedInput
+  reviews?: Prisma.reviewsUncheckedUpdateOneWithoutBooking_itemsNestedInput
+  tickets?: Prisma.ticketsUncheckedUpdateOneWithoutBooking_itemsNestedInput
 }
 
 export type booking_itemsCreateManyBookingsInput = {
@@ -1614,6 +1763,7 @@ export type booking_itemsUpdateWithoutBookingsInput = {
   payments?: Prisma.paymentsUpdateManyWithoutBooking_itemsNestedInput
   reviews?: Prisma.reviewsUpdateOneWithoutBooking_itemsNestedInput
   tickets?: Prisma.ticketsUpdateOneWithoutBooking_itemsNestedInput
+  booking_item_lines?: Prisma.booking_item_linesUpdateManyWithoutBooking_itemsNestedInput
 }
 
 export type booking_itemsUncheckedUpdateWithoutBookingsInput = {
@@ -1635,6 +1785,7 @@ export type booking_itemsUncheckedUpdateWithoutBookingsInput = {
   payments?: Prisma.paymentsUncheckedUpdateManyWithoutBooking_itemsNestedInput
   reviews?: Prisma.reviewsUncheckedUpdateOneWithoutBooking_itemsNestedInput
   tickets?: Prisma.ticketsUncheckedUpdateOneWithoutBooking_itemsNestedInput
+  booking_item_lines?: Prisma.booking_item_linesUncheckedUpdateManyWithoutBooking_itemsNestedInput
 }
 
 export type booking_itemsUncheckedUpdateManyWithoutBookingsInput = {
@@ -1690,6 +1841,7 @@ export type booking_itemsUpdateWithoutExperience_availabilityInput = {
   payments?: Prisma.paymentsUpdateManyWithoutBooking_itemsNestedInput
   reviews?: Prisma.reviewsUpdateOneWithoutBooking_itemsNestedInput
   tickets?: Prisma.ticketsUpdateOneWithoutBooking_itemsNestedInput
+  booking_item_lines?: Prisma.booking_item_linesUpdateManyWithoutBooking_itemsNestedInput
 }
 
 export type booking_itemsUncheckedUpdateWithoutExperience_availabilityInput = {
@@ -1711,6 +1863,7 @@ export type booking_itemsUncheckedUpdateWithoutExperience_availabilityInput = {
   payments?: Prisma.paymentsUncheckedUpdateManyWithoutBooking_itemsNestedInput
   reviews?: Prisma.reviewsUncheckedUpdateOneWithoutBooking_itemsNestedInput
   tickets?: Prisma.ticketsUncheckedUpdateOneWithoutBooking_itemsNestedInput
+  booking_item_lines?: Prisma.booking_item_linesUncheckedUpdateManyWithoutBooking_itemsNestedInput
 }
 
 export type booking_itemsUncheckedUpdateManyWithoutExperience_availabilityInput = {
@@ -1766,6 +1919,7 @@ export type booking_itemsUpdateWithoutExperiencesInput = {
   payments?: Prisma.paymentsUpdateManyWithoutBooking_itemsNestedInput
   reviews?: Prisma.reviewsUpdateOneWithoutBooking_itemsNestedInput
   tickets?: Prisma.ticketsUpdateOneWithoutBooking_itemsNestedInput
+  booking_item_lines?: Prisma.booking_item_linesUpdateManyWithoutBooking_itemsNestedInput
 }
 
 export type booking_itemsUncheckedUpdateWithoutExperiencesInput = {
@@ -1787,6 +1941,7 @@ export type booking_itemsUncheckedUpdateWithoutExperiencesInput = {
   payments?: Prisma.paymentsUncheckedUpdateManyWithoutBooking_itemsNestedInput
   reviews?: Prisma.reviewsUncheckedUpdateOneWithoutBooking_itemsNestedInput
   tickets?: Prisma.ticketsUncheckedUpdateOneWithoutBooking_itemsNestedInput
+  booking_item_lines?: Prisma.booking_item_linesUncheckedUpdateManyWithoutBooking_itemsNestedInput
 }
 
 export type booking_itemsUncheckedUpdateManyWithoutExperiencesInput = {
@@ -1842,6 +1997,7 @@ export type booking_itemsUpdateWithoutProvider_profilesInput = {
   payments?: Prisma.paymentsUpdateManyWithoutBooking_itemsNestedInput
   reviews?: Prisma.reviewsUpdateOneWithoutBooking_itemsNestedInput
   tickets?: Prisma.ticketsUpdateOneWithoutBooking_itemsNestedInput
+  booking_item_lines?: Prisma.booking_item_linesUpdateManyWithoutBooking_itemsNestedInput
 }
 
 export type booking_itemsUncheckedUpdateWithoutProvider_profilesInput = {
@@ -1863,6 +2019,7 @@ export type booking_itemsUncheckedUpdateWithoutProvider_profilesInput = {
   payments?: Prisma.paymentsUncheckedUpdateManyWithoutBooking_itemsNestedInput
   reviews?: Prisma.reviewsUncheckedUpdateOneWithoutBooking_itemsNestedInput
   tickets?: Prisma.ticketsUncheckedUpdateOneWithoutBooking_itemsNestedInput
+  booking_item_lines?: Prisma.booking_item_linesUncheckedUpdateManyWithoutBooking_itemsNestedInput
 }
 
 export type booking_itemsUncheckedUpdateManyWithoutProvider_profilesInput = {
@@ -1890,11 +2047,13 @@ export type booking_itemsUncheckedUpdateManyWithoutProvider_profilesInput = {
 export type Booking_itemsCountOutputType = {
   cancellations: number
   payments: number
+  booking_item_lines: number
 }
 
 export type Booking_itemsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cancellations?: boolean | Booking_itemsCountOutputTypeCountCancellationsArgs
   payments?: boolean | Booking_itemsCountOutputTypeCountPaymentsArgs
+  booking_item_lines?: boolean | Booking_itemsCountOutputTypeCountBooking_item_linesArgs
 }
 
 /**
@@ -1919,6 +2078,13 @@ export type Booking_itemsCountOutputTypeCountCancellationsArgs<ExtArgs extends r
  */
 export type Booking_itemsCountOutputTypeCountPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.paymentsWhereInput
+}
+
+/**
+ * Booking_itemsCountOutputType without action
+ */
+export type Booking_itemsCountOutputTypeCountBooking_item_linesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.booking_item_linesWhereInput
 }
 
 
@@ -1946,6 +2112,7 @@ export type booking_itemsSelect<ExtArgs extends runtime.Types.Extensions.Interna
   payments?: boolean | Prisma.booking_items$paymentsArgs<ExtArgs>
   reviews?: boolean | Prisma.booking_items$reviewsArgs<ExtArgs>
   tickets?: boolean | Prisma.booking_items$ticketsArgs<ExtArgs>
+  booking_item_lines?: boolean | Prisma.booking_items$booking_item_linesArgs<ExtArgs>
   _count?: boolean | Prisma.Booking_itemsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["booking_items"]>
 
@@ -2021,6 +2188,7 @@ export type booking_itemsInclude<ExtArgs extends runtime.Types.Extensions.Intern
   payments?: boolean | Prisma.booking_items$paymentsArgs<ExtArgs>
   reviews?: boolean | Prisma.booking_items$reviewsArgs<ExtArgs>
   tickets?: boolean | Prisma.booking_items$ticketsArgs<ExtArgs>
+  booking_item_lines?: boolean | Prisma.booking_items$booking_item_linesArgs<ExtArgs>
   _count?: boolean | Prisma.Booking_itemsCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type booking_itemsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2047,6 +2215,7 @@ export type $booking_itemsPayload<ExtArgs extends runtime.Types.Extensions.Inter
     payments: Prisma.$paymentsPayload<ExtArgs>[]
     reviews: Prisma.$reviewsPayload<ExtArgs> | null
     tickets: Prisma.$ticketsPayload<ExtArgs> | null
+    booking_item_lines: Prisma.$booking_item_linesPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2466,6 +2635,7 @@ export interface Prisma__booking_itemsClient<T, Null = never, ExtArgs extends ru
   payments<T extends Prisma.booking_items$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.booking_items$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$paymentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviews<T extends Prisma.booking_items$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.booking_items$reviewsArgs<ExtArgs>>): Prisma.Prisma__reviewsClient<runtime.Types.Result.GetResult<Prisma.$reviewsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   tickets<T extends Prisma.booking_items$ticketsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.booking_items$ticketsArgs<ExtArgs>>): Prisma.Prisma__ticketsClient<runtime.Types.Result.GetResult<Prisma.$ticketsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  booking_item_lines<T extends Prisma.booking_items$booking_item_linesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.booking_items$booking_item_linesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$booking_item_linesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3013,6 +3183,30 @@ export type booking_items$ticketsArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   include?: Prisma.ticketsInclude<ExtArgs> | null
   where?: Prisma.ticketsWhereInput
+}
+
+/**
+ * booking_items.booking_item_lines
+ */
+export type booking_items$booking_item_linesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the booking_item_lines
+   */
+  select?: Prisma.booking_item_linesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the booking_item_lines
+   */
+  omit?: Prisma.booking_item_linesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.booking_item_linesInclude<ExtArgs> | null
+  where?: Prisma.booking_item_linesWhereInput
+  orderBy?: Prisma.booking_item_linesOrderByWithRelationInput | Prisma.booking_item_linesOrderByWithRelationInput[]
+  cursor?: Prisma.booking_item_linesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Booking_item_linesScalarFieldEnum | Prisma.Booking_item_linesScalarFieldEnum[]
 }
 
 /**

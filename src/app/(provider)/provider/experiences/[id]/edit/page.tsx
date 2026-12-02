@@ -9,6 +9,8 @@ import type { Experience } from '@/types'
 import { ExperienceForm } from '@/components/provider/experience-form'
 import { AvailabilityManager } from '@/components/provider/availability-manager'
 import { ExperienceStatusCard } from '@/components/provider/experience-status-card'
+import { TicketTypesManager } from '@/components/provider/ticket-types-manager'
+import { getTicketCatalog } from '@/lib/tickets'
 
 export const metadata = {
   title: 'Editar Experiencia',
@@ -45,18 +47,28 @@ export default async function EditExperiencePage({
   const today = new Date()
   today.setHours(0, 0, 0, 0)
 
-  const [categories, destinations, availabilityRows, imageRows] = await Promise.all([
+  const [categories, destinations, availabilityRows, imageRows, catalog] = await Promise.all([
     getCategories(),
     getDestinations(),
     prisma.experience_availability.findMany({
       where: { experience_id: id, date: { gte: today } },
-      orderBy: { date: 'asc' },
+      orderBy: [{ date: 'asc' }, { start_time: 'asc' }],
+      include: { slot_inventory: true },
     }),
     prisma.experience_images.findMany({
       where: { experience_id: id },
       orderBy: { sort_order: 'asc' },
     }),
+    getTicketCatalog(id),
   ])
+
+  const subcategories = catalog.flatMap((t) =>
+    t.subcategories.map((s) => ({
+      id: s.id,
+      label: catalog.length > 1 ? `${t.name_es} · ${s.name_es}` : s.name_es,
+      basePrice: s.base_price,
+    }))
+  )
 
   const availability = availabilityRows.map((r) => ({
     id: r.id,
@@ -65,8 +77,13 @@ export default async function EditExperiencePage({
     end_time: r.end_time?.toISOString().slice(11, 16) ?? null,
     total_spots: r.total_spots,
     booked_spots: r.booked_spots,
-    price_override: r.price_override ? Number(r.price_override) : null,
     is_blocked: r.is_blocked,
+    inventory: r.slot_inventory.map((i) => ({
+      subcategoryId: i.subcategory_id,
+      stock: i.stock,
+      booked: i.booked,
+      priceOverride: i.price_override != null ? Number(i.price_override) : null,
+    })),
   }))
 
   return (
@@ -97,9 +114,16 @@ export default async function EditExperiencePage({
           }))}
         />
 
+        <TicketTypesManager
+          experienceId={id}
+          catalog={catalog}
+          currency={experience.price_currency}
+        />
+
         <AvailabilityManager
           experienceId={id}
           availability={availability}
+          subcategories={subcategories}
         />
       </div>
     </div>
