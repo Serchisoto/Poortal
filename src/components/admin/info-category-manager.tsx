@@ -224,14 +224,14 @@ export function InfoCategoryManager({
         }
     }
 
-    const handleCreate = async (data: any) => {
+    const handleCreate = async (data: Parameters<React.ComponentProps<typeof InfoCategoryForm>['onSubmit']>[0]) => {
         startTransition(async () => {
             const result = await createInfoCategory({ ...data, destination_id: destinationId })
             setSubmitState(result)
         })
     }
 
-    const handleUpdate = async (data: any) => {
+    const handleUpdate = async (data: Parameters<React.ComponentProps<typeof InfoCategoryForm>['onSubmit']>[0]) => {
         if (!editingCategory) return
         startTransition(async () => {
             const result = await updateInfoCategory(editingCategory.id, data, destinationId)

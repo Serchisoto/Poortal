@@ -62,5 +62,5 @@ landing/          # landing estática (Cloudflare Worker)
 ## Flujo de trabajo
 
 - Ramas + PR hacia `main`; no se sube directo a `main`.
-- CI (GitHub Actions) corre typecheck y lint en cada PR. El lint aún no bloquea: hay errores previos por limpiar.
+- CI (GitHub Actions) corre typecheck y lint en cada PR; ambos bloquean el merge.
 - Gestor de paquetes: **pnpm** (`pnpm-lock.yaml`).

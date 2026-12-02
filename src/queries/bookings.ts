@@ -1,4 +1,5 @@
 import prisma from '@/lib/prisma'
+import type { Prisma } from '@/generated/prisma/client'
 import type { Booking, BookingItem } from '@/types'
 
 export type BookingItemWithDetails = BookingItem & {
@@ -18,7 +19,7 @@ export async function getProviderBookingItems(
       ...(status !== undefined
         ? { status: Array.isArray(status) ? { in: status } : status }
         : {}),
-    } as any,
+    } as Prisma.booking_itemsWhereInput,
     include: {
       bookings: {
         select: {

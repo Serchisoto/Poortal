@@ -87,7 +87,7 @@ export function QRValidator({ todayCount, usedCount }: Props) {
   const [log, setLog] = useState<ScanLog[]>([])
   const [isPending, startTransition] = useTransition()
   const [cameraActive, setCameraActive] = useState(false)
-  const scannerRef = useRef<any>(null)
+  const scannerRef = useRef<import('html5-qrcode').Html5QrcodeScanner | null>(null)
   const lastScanRef = useRef<{ code: string; ts: number } | null>(null)
   const scannerContainerId = 'qr-scanner-container'
 

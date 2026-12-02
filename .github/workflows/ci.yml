@@ -21,6 +21,4 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
       - name: Lint
-        # Hay errores de lint previos; no bloquea hasta limpiarlos.
-        continue-on-error: true
         run: pnpm lint

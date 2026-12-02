@@ -1,4 +1,5 @@
 import prisma from '@/lib/prisma'
+import type { booking_item_status } from '@/generated/prisma/enums'
 
 const PLATFORM_FEE_RATE = 0.15
 
@@ -46,7 +47,7 @@ export async function getMonthlyBookingStats(
   const items = await prisma.booking_items.findMany({
     where: {
       provider_id: providerId,
-      status: { in: ['confirmed', 'completed'] as any[] },
+      status: { in: ['confirmed', 'completed'] as booking_item_status[] },
       created_at: { gte: startDate },
     },
     select: { subtotal: true, created_at: true },
@@ -84,7 +85,7 @@ export async function getExperienceStats(providerId: string): Promise<Experience
   const items = await prisma.booking_items.findMany({
     where: {
       provider_id: providerId,
-      status: { in: ['confirmed', 'completed'] as any[] },
+      status: { in: ['confirmed', 'completed'] as booking_item_status[] },
     },
     select: {
       subtotal: true,

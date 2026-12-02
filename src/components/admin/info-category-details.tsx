@@ -258,7 +258,7 @@ export function InfoCategoryDetails({ category, destinationId }: Props) {
         }
     }
 
-    const handleCreate = async (data: any) => {
+    const handleCreate = async (data: Parameters<React.ComponentProps<typeof InfoItemForm>['onSubmit']>[0]) => {
         startTransition(async () => {
             const result = await createInfoItem({ ...data, category_id: category.id }, destinationId)
             if (result.success) {
@@ -270,7 +270,7 @@ export function InfoCategoryDetails({ category, destinationId }: Props) {
         })
     }
 
-    const handleUpdate = async (data: any) => {
+    const handleUpdate = async (data: Parameters<React.ComponentProps<typeof InfoItemForm>['onSubmit']>[0]) => {
         if (!editingItem) return
         startTransition(async () => {
             const result = await updateInfoItem(editingItem.id, data, destinationId)
